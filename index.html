@@ -3,9 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>رصد الدرجات — ست براق</title>
-<meta name="description" content="إدخال درجات الطالبات بسرعة: أزرار، صوت، تصوير، ومزامنة مع Google Sheets">
+<title>رصد الدرجات</title>
+<meta name="description" content="إدخال درجات الطلاب بسرعة: أزرار، صوت، تصوير، ومزامنة مع Google Sheets">
 <meta name="theme-color" content="#a3416a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الدرجات">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Aref+Ruqaa:wght@400;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
@@ -111,27 +116,13 @@ main{padding:16px 0 40px}
 .keypad .mod.on{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
 .keypad .act{font-size:15px;background:var(--surface-2)}
 .keypad .act.danger{color:var(--danger)}
-table.annual{border-collapse:collapse;width:100%;font-size:14px}
-table.annual th,table.annual td{border-bottom:1px solid var(--border);padding:7px 6px;text-align:center;white-space:nowrap}
-table.annual th{background:var(--surface-2);position:sticky;top:0;font-size:12px}
-table.annual td.nm,table.annual th.nm{text-align:start;position:sticky;inset-inline-start:0;background:var(--surface)}
-table.annual th.nm{background:var(--surface-2)}
-table.annual td.yr{font-weight:700;color:var(--accent)}
-table.annual .miss{color:var(--muted)}
-@media (max-width:560px){table.annual .sec,table.annual .no{display:none}table.annual th,table.annual td{padding:7px 4px;font-size:13px}table.annual td.nm{max-width:110px;overflow:hidden;text-overflow:ellipsis}}
-table.annual tr.fail td.yr{color:var(--danger)}
-table.annual td.yr.miss{color:var(--muted);font-weight:600}
-.annual-wrap{overflow:auto;max-height:58vh;border:1px solid var(--border);border-radius:10px}
-.keypad .digits{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:ltr}
-.keypad .digits .ok{grid-row:span 2;height:auto;background:var(--accent);color:#fff;border-color:var(--accent);font-size:20px}
-.keypad .digits .zero{grid-column:span 3}
 .tools-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .tools-row .btn{flex:1 1 140px}
 .btn.live{background:var(--danger);border-color:var(--danger);color:#fff}
 .voice{margin-top:10px;border:1px dashed var(--border);border-radius:10px;padding:10px;font-size:14px}
 .voice .interim{color:var(--muted);min-height:1.5em}
 .voice ul{list-style:none;margin:6px 0 0;padding:0;max-height:160px;overflow:auto}
-@media (max-width:700px){.voice ul{max-height:96px}}
+@media (max-width:700px){.voice ul{max-height:140px}}
 .voice li{padding:3px 0;border-bottom:1px solid var(--border)}
 .voice li.err{color:var(--danger)}
 .neighbors{display:flex;flex-direction:column}
@@ -335,10 +326,18 @@ label.f + input, label.f + select{width:100%}
 @media (max-width:560px){body.has-term .brand{display:none}}
 .year{border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:10px}
 .year.cur{border-color:var(--accent)}
-.year .halves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
-.year .halves .btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 4px;min-width:0;white-space:normal}
-.year .halves b{font-size:14px;line-height:1.3;text-align:center}
+.year .halves{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.year .halves .btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px}
 .year .halves small{font-size:11px;opacity:.75}
+.year .dept{border-top:1px dashed var(--border);margin-top:10px;padding-top:8px}
+.year .dept.cur>.row b{color:var(--accent)}
+.dept-bar{display:flex;flex:1;min-width:0;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.dept-bar[hidden]{display:none}
+header.top .wrap:has(> .dept-bar[hidden]){display:none}
+.dept-bar::-webkit-scrollbar{display:none}
+.dept-bar button{flex:none;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:5px 14px;font-size:14px;font-weight:600;white-space:nowrap}
+.dept-bar button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.dept-bar button.add{color:var(--accent);border-style:dashed}
 .scard .grades{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
 .scard .grades label{font-size:13px;color:var(--muted);display:block;margin-bottom:2px}
 .scard .grades input{width:100%;text-align:center;font-size:18px}
@@ -363,7 +362,7 @@ label.f + input, label.f + select{width:100%}
 <header class="top">
   <div class="wrap">
     <div class="brand">رصد الدرجات<small id="courseName"></small></div>
-    <button class="term-btn" id="termBtn" hidden title="السنة الدراسية والجزء"></button>
+    <button class="term-btn" id="termBtn" hidden title="السنة الدراسية والقسم ونصف السنة"></button>
     <div class="grow"></div>
     <div class="status" id="status">…</div>
     <button class="btn small" id="btnRefresh" title="تحديث البيانات" aria-label="تحديث">⟳</button>
@@ -376,6 +375,9 @@ label.f + input, label.f + select{width:100%}
       <button data-view="settings">⚙️ الإعدادات</button>
     </nav>
   </div>
+  <div class="wrap">
+    <div class="dept-bar" id="deptBar" role="tablist" aria-label="الأقسام" hidden></div>
+  </div>
 </header>
 
 <main class="wrap">
@@ -384,7 +386,7 @@ label.f + input, label.f + select{width:100%}
     <div class="welcome stack">
       <div class="card">
         <h2>أهلاً 👋</h2>
-        <p class="muted" style="margin-top:0">لربط التطبيق بجدول Google المشترك، الصقي رابط الخادم ورمز الفريق (من دليل التشغيل)، أو افتحي «رابط المشاركة» الذي أرسله لك زميلك.</p>
+        <p class="muted" style="margin-top:0">لربط التطبيق بجدول Google المشترك، الصق رابط الخادم ورمز الفريق (من دليل التشغيل)، أو افتح «رابط المشاركة» الذي أرسله لك زميلك.</p>
         <label class="f" for="wUrl">رابط الخادم (Web app URL)</label>
         <input id="wUrl" dir="ltr" placeholder="https://script.google.com/macros/s/…/exec">
         <label class="f" for="wCode">رمز الفريق</label>
@@ -397,7 +399,7 @@ label.f + input, label.f + select{width:100%}
         <p class="small" id="wMsg"></p>
       </div>
       <div class="card">
-        <h3>أو جرّبي بدون خادم</h3>
+        <h3>أو جرّب بدون خادم</h3>
         <p class="muted small" style="margin-top:0">تُحفظ البيانات في هذا المتصفح فقط (بلا مزامنة). مناسب للتجربة أو لمستخدم واحد، ويمكن التصدير إلى Excel في أي وقت.</p>
         <button class="btn" id="wLocal">استخدام على هذا الجهاز فقط</button>
       </div>
@@ -409,22 +411,22 @@ label.f + input, label.f + select{width:100%}
     <div class="chips" id="fieldChips" role="tablist" aria-label="الحقول"></div>
     <div class="row" style="margin-top:10px">
       <div class="seg" role="group" aria-label="طريقة الإدخال">
-        <button data-mode="col" class="on" title="حقل واحد لكل الطالبات">عمودي</button>
-        <button data-mode="row" title="كل حقول الطالبة ثم التالية">صفّي</button>
+        <button data-mode="col" class="on" title="حقل واحد لكل الطلاب">عمودي</button>
+        <button data-mode="row" title="كل حقول الطالب ثم التالي">صفّي</button>
       </div>
-      <select id="sectionFilter" aria-label="القاعة" hidden></select>
-      <button class="btn small" id="btnFirstEmpty" title="انتقلي إلى أول طالبة بدون درجة في هذا الحقل">⤓ أول فارغ</button>
-      <button class="btn small" id="btnAddStudent" title="إضافة طالبة جديدة">➕ طالبة</button>
+      <select id="sectionFilter" aria-label="الشعبة" hidden></select>
+      <button class="btn small" id="btnFirstEmpty" title="انتقل إلى أول طالب بدون درجة في هذا الحقل">⤓ أول فارغ</button>
+      <button class="btn small" id="btnAddStudent" title="إضافة طالب جديد">➕ طالب</button>
     </div>
     <div class="entry-grid">
       <div>
         <div class="search">
-          <input id="search" type="search" placeholder="🔎 اكتبي الاسم أو الرقم للقفز إلى الطالبة" autocomplete="off" aria-label="بحث">
+          <input id="search" type="search" placeholder="🔎 اكتب الاسم أو الرقم للقفز إلى الطالب" autocomplete="off" aria-label="بحث">
           <div class="results" id="searchResults" hidden></div>
         </div>
         <div class="card current" id="currentCard" style="margin-top:10px">
-          <div class="cur-meta"><span id="curPos"></span><span id="curNum"></span><span id="curSection"></span><span class="grow"></span><button class="btn small" id="btnCard" title="تعديل الاسم والدرجات والملاحظات">📝 بطاقة الطالبة</button></div>
-          <div class="cur-name name-link" id="curName" title="اضغطي لفتح بطاقة الطالبة">—</div>
+          <div class="cur-meta"><span id="curPos"></span><span id="curNum"></span><span id="curSection"></span><span class="grow"></span><button class="btn small" id="btnCard" title="تعديل الاسم والدرجات والملاحظات">📝 بطاقة الطالب</button></div>
+          <div class="cur-name name-link" id="curName" title="اضغط لفتح بطاقة الطالب">—</div>
           <div class="cur-value"><span id="curFieldLabel"></span><b id="curValue" class="empty">—</b><small class="muted" id="curWho"></small></div>
           <div class="rowvals" id="rowVals" hidden></div>
           <div class="entry-input">
@@ -449,7 +451,7 @@ label.f + input, label.f + select{width:100%}
         <div class="tools-row">
           <button class="btn" id="btnMic">🎤 إدخال بالصوت</button>
           <button class="btn" id="btnSpeak">🔊 مراجعة صوتية</button>
-          <button class="btn" id="btnCamera" hidden>📷 صوّري الورقة</button>
+          <button class="btn" id="btnCamera" hidden>📷 صوّر الورقة</button>
         </div>
         <div class="voice" id="speakPanel" hidden>
           <div class="row">
@@ -462,7 +464,7 @@ label.f + input, label.f + select{width:100%}
         </div>
       </div>
       <div class="card">
-        <div class="row"><h3 class="grow" style="margin:0">الطالبات حول الحالية</h3><span class="muted small" id="neighborsInfo"></span></div>
+        <div class="row"><h3 class="grow" style="margin:0">الطلاب حول الحالي</h3><span class="muted small" id="neighborsInfo"></span></div>
         <div class="neighbors" id="neighbors"></div>
       </div>
     </div>
@@ -472,7 +474,7 @@ label.f + input, label.f + select{width:100%}
   <section id="view-grid" hidden>
     <div class="row">
       <input id="gridSearch" type="search" class="grow" placeholder="🔎 تصفية بالاسم أو الرقم" aria-label="تصفية">
-      <select id="gridSection" aria-label="القاعة" hidden></select>
+      <select id="gridSection" aria-label="الشعبة" hidden></select>
       <select id="gridSort" aria-label="الترتيب">
         <option value="order">ترتيب القائمة</option>
         <option value="name">الاسم</option>
@@ -480,9 +482,9 @@ label.f + input, label.f + select{width:100%}
         <option value="total">المجموع ↓</option>
       </select>
       <label class="row small"><input type="checkbox" id="gridMissing"> النواقص فقط</label>
-      <button class="btn small" id="gridAdd">➕ طالبة جديدة</button>
+      <button class="btn small" id="gridAdd">➕ طالب جديد</button>
     </div>
-    <div class="hint">انقري خانة واكتبي. <span class="kbd">Enter</span> للأسفل، والأسهم للتنقل. يمكنك <b>لصق عمود أو جدول كامل من Excel</b> في أي خانة. اضغطي <b>اسم الطالبة</b> لتعديله أو حذفه أو كتابة ملاحظة عنه.</div>
+    <div class="hint">انقر خانة واكتب. <span class="kbd">Enter</span> للأسفل، والأسهم للتنقل. يمكنك <b>لصق عمود أو جدول كامل من Excel</b> في أي خانة. اضغط <b>اسم الطالب</b> لتعديله أو حذفه أو كتابة ملاحظة عنه.</div>
     <div class="table-wrap"><table class="grid" id="grid"></table></div>
     <div class="muted small" id="gridInfo" style="margin-top:6px"></div>
   </section>
@@ -492,19 +494,19 @@ label.f + input, label.f + select{width:100%}
     <div class="cols2">
       <div class="stack">
         <div class="card" id="importCard">
-          <h2>📥 استيراد الطالبات</h2>
-          <p class="muted small" style="margin-top:0">انسخي الأعمدة من Excel (الرقم، الاسم، والقاعة اختيارياً) والصقيها هنا، أو ارفعي ملف Excel. إذا احتوى الملف أعمدة بأسماء الحقول (إنشاء، شهري…) تُستورد الدرجات أيضاً.</p>
-          <textarea id="importText" placeholder="الصقي هنا…"></textarea>
+          <h2>📥 استيراد الطلاب</h2>
+          <p class="muted small" style="margin-top:0">انسخ الأعمدة من Excel (الرقم، الاسم، والشعبة اختيارياً) والصقها هنا، أو ارفع ملف Excel. إذا احتوى الملف أعمدة بأسماء الحقول (ميد، كوز…) تُستورد الدرجات أيضاً.</p>
+          <textarea id="importText" placeholder="الصق هنا…"></textarea>
           <div class="row" style="margin-top:8px">
             <label class="btn small">📄 رفع ملف Excel / CSV<input type="file" id="importFile" accept=".xlsx,.xls,.csv,.ods" hidden></label>
             <button class="btn small" id="importParse">معاينة</button>
-            <button class="btn small" id="toolsAdd">➕ إضافة طالبة يدوياً</button>
+            <button class="btn small" id="toolsAdd">➕ إضافة طالب يدوياً</button>
           </div>
           <div id="importPreview"></div>
         </div>
         <div class="card">
           <h2>🪣 تعبئة جماعية</h2>
-          <p class="muted small" style="margin-top:0">مثلاً: أعطي الجميع 30 في اليومي، ثم عدّلي الاستثناءات فقط.</p>
+          <p class="muted small" style="margin-top:0">مثلاً: أعطِ الجميع 10 في التقارير، ثم عدّل الاستثناءات فقط.</p>
           <div class="row">
             <select id="bfField" aria-label="الحقل"></select>
             <input id="bfValue" inputmode="decimal" placeholder="الدرجة" style="width:100px" aria-label="الدرجة">
@@ -512,7 +514,7 @@ label.f + input, label.f + select{width:100%}
               <option value="empty">الفارغ فقط</option>
               <option value="all">الكل (يستبدل الموجود)</option>
             </select>
-            <select id="bfSection" aria-label="القاعة" hidden></select>
+            <select id="bfSection" aria-label="الشعبة" hidden></select>
             <button class="btn primary" id="bfGo">تعبئة</button>
           </div>
         </div>
@@ -525,29 +527,24 @@ label.f + input, label.f + select{width:100%}
         <div class="card">
           <h2>📤 التصدير والطباعة</h2>
           <div class="row">
-            <select id="exSection" aria-label="القاعة" hidden></select>
+            <select id="exSection" aria-label="الشعبة" hidden></select>
             <button class="btn primary" id="exXlsx">⬇️ ملف Excel</button>
             <button class="btn" id="exCsv">CSV</button>
             <button class="btn" id="exPrint">🖨️ طباعة كشف</button>
           </div>
           <p class="muted small" id="exNote"></p>
         </div>
-        <div class="card" id="annualCard">
-          <h2>📘 السعي السنوي</h2>
-          <p class="muted small" style="margin-top:0">يجمع أجزاء السنة الثلاثة لكل طالبة: (قبل نصف السنة + امتحان نصف السنة + بعد نصف السنة) ÷ 3، مع التقدير، ويُصدَّر إلى Excel.</p>
-          <button class="btn primary" id="btnAnnual">عرض السعي السنوي</button>
-        </div>
         <div class="card">
           <h2>🔁 تحقق مزدوج من الورقة</h2>
-          <p class="muted small" style="margin-top:0">أعيدي إدخال حقل من الورقة دون أن تري الدرجات المحفوظة، فيعرض لكِ البرنامج الاختلافات فقط لتصحيحها. أدقّ طريقة لاكتشاف أخطاء الإدخال.</p>
+          <p class="muted small" style="margin-top:0">أعد إدخال حقل من الورقة دون أن ترى الدرجات المحفوظة، فيعرض لك البرنامج الاختلافات فقط لتصحيحها. أدقّ طريقة لاكتشاف أخطاء الإدخال.</p>
           <div class="row">
             <select id="vfField" aria-label="الحقل"></select>
-            <select id="vfSection" aria-label="القاعة" hidden></select>
-            <button class="btn primary" id="vfGo">ابدئي التحقق</button>
+            <select id="vfSection" aria-label="الشعبة" hidden></select>
+            <button class="btn primary" id="vfGo">ابدأ التحقق</button>
           </div>
         </div>
         <div class="card">
-          <div class="row"><h2 class="grow" style="margin:0">📊 إحصائيات</h2><select id="stSection" aria-label="القاعة" hidden></select></div>
+          <div class="row"><h2 class="grow" style="margin:0">📊 إحصائيات</h2><select id="stSection" aria-label="الشعبة" hidden></select></div>
           <div id="stats" style="margin-top:8px"></div>
         </div>
         <div class="card">
@@ -598,7 +595,7 @@ label.f + input, label.f + select{width:100%}
           </select>
           <label class="f" for="sVoice">صوت القراءة</label>
           <select id="sVoice"></select>
-          <label class="row small" style="margin-top:10px"><input type="checkbox" id="sReadNum"> اقرئي رقم الطالبة أيضاً في المراجعة</label>
+          <label class="row small" style="margin-top:10px"><input type="checkbox" id="sReadNum"> اقرأ رقم الطالب أيضاً في المراجعة</label>
           <label class="row small"><input type="checkbox" id="sVibrate" checked> اهتزاز خفيف عند الحفظ (الجوال)</label>
           <p class="muted small" id="voiceSupport"></p>
         </div>
@@ -619,7 +616,7 @@ label.f + input, label.f + select{width:100%}
         </div>
         <div class="card">
           <h2>🎓 النجاح والتقدير</h2>
-          <p class="muted small" style="margin-top:0">يُحفظ للجزء المفتوح حالياً. يظهر في الجدول والإحصائيات وملف Excel.</p>
+          <p class="muted small" style="margin-top:0">يُحفظ لنصف السنة المفتوح حالياً. يظهر في الجدول والإحصائيات وملف Excel.</p>
           <div class="row" style="gap:10px">
             <div class="grow"><label class="f" for="pmPass">درجة النجاح من المجموع</label><input id="pmPass" inputmode="decimal"></div>
             <div class="grow"><label class="f" for="pmRound">تقريب المجموع</label>
@@ -867,17 +864,12 @@ const S = {
   rowField: 0, flushing: false, polling: false, lastActivity: Date.now()
 };
 let backend = null;
-// ثلاثة أجزاء لكل سنة دراسية، ولكل جزء حقوله ودرجاته العظمى (مجموع كل جزء 100)
-const PARTS = [1, 2, 3];
-const HALF_LABELS = { 1: 'قبل نصف السنة', 2: 'امتحان نصف السنة', 3: 'بعد نصف السنة' };
-const TERM_FIELDS = [{ key: 'insha', label: 'إنشاء', max: 10 }, { key: 'monthly', label: 'شهري', max: 60 }, { key: 'daily', label: 'يومي', max: 30 }];
-const PART_FIELDS = { 1: TERM_FIELDS, 2: [{ key: 'oral', label: 'شفهي', max: 30 }, { key: 'written', label: 'تحريري', max: 70 }], 3: TERM_FIELDS };
-const DEFAULT_COURSE = 'اللغة الإنكليزية';
-/** «1» ← «قاعة 1»، و«قاعة 2» تبقى كما هي */
-/** العدد مع المعدود: طالبة واحدة، طالبتان، 3–10 طالبات، 11 فأكثر طالبة */
-function stuCount(n) { n = Number(n) || 0; if (n === 1) return 'طالبة واحدة'; if (n === 2) return 'طالبتان'; return n + ((n % 100 >= 3 && n % 100 <= 10) ? ' طالبات' : ' طالبة'); }
-function secLabel(x) { x = String(x); return /^قاع/.test(x) ? x : 'قاعة ' + x; }
-const isPart = h => h === '1' || h === '2' || h === '3';
+const HALF_LABELS = { 1: 'قبل نصف السنة', 2: 'بعد نصف السنة' };
+/** معرّف الملف المفتوح: "السنة:النصف" للقسم الأول (d0)، و"السنة:النصف:القسم" لبقية الأقسام */
+function parseTerm(t) { const [y, h, d] = String(t || '').split(':'); return { y, h, d: d || 'd0' }; }
+function makeTerm(y, h, d) { return y + ':' + h + (d && d !== 'd0' ? ':' + d : ''); }
+function yearDepts(yr) { return yr && yr.depts && yr.depts.length ? yr.depts : [{ id: 'd0', name: '', h1: yr ? yr.h1 : '', h2: yr ? yr.h2 : '' }]; }
+function deptName(d) { return (d && d.name) || 'القسم الأول'; }
 function defaultYearName() { const d = new Date(), y = d.getFullYear(); return d.getMonth() >= 7 ? y + '-' + (y + 1) : (y - 1) + '-' + y; }
 /** طابور التعديلات منفصل لكل خادم ولكل نصف سنة، فلا يضيع شيء عند التبديل */
 function qKey() { return 'grades.q:' + (backend ? (backend.kind === 'local' ? 'local' : backend.url) : '-') + '|' + (prefs.term || ''); }
@@ -890,11 +882,11 @@ function pendingElsewhere() {
 
 // ====================== الخادم ======================
 const ERR_AR = {
-  bad_code: 'رمز الفريق غير صحيح', not_setup: 'الخادم غير مُعدّ بعد (شغّل setup)', no_students: 'لا توجد طالبات بعد',
-  no_key: 'لم يُضبط مفتاح التصوير في الخادم', api_refused: 'رفض الذكاء الاصطناعي قراءة الصورة', api_truncated: 'الورقة طويلة جداً، صوّري نصفها',
-  api_bad_json: 'تعذّر فهم رد الذكاء الاصطناعي', bad_field: 'حقل غير صالح', unknown_action: 'الخادم قديم: الصقي Code.gs الجديد وانشري «إصداراً جديداً»',
-  dup_num: 'توجد طالبة أخرى بنفس الرقم', no_student: 'الطالبة غير موجودة (ربما حُذفت)', bad_student: 'اكتبي الاسم أو الرقم على الأقل',
-  dup_year: 'توجد سنة بهذا الاسم', bad_name: 'اكتبي اسماً', no_year: 'السنة غير موجودة', storage_full: 'ذاكرة المتصفح ممتلئة — صدّري نسخة Excel ثم امسح بيانات قديمة',
+  bad_code: 'رمز الفريق غير صحيح', not_setup: 'الخادم غير مُعدّ بعد (شغّل setup)', no_students: 'لا يوجد طلاب بعد',
+  no_key: 'لم يُضبط مفتاح التصوير في الخادم', api_refused: 'رفض الذكاء الاصطناعي قراءة الصورة', api_truncated: 'الورقة طويلة جداً، صوّر نصفها',
+  api_bad_json: 'تعذّر فهم رد الذكاء الاصطناعي', bad_field: 'حقل غير صالح', unknown_action: 'الخادم قديم: الصق Code.gs الجديد وانشر «إصداراً جديداً»',
+  dup_num: 'يوجد طالب آخر بنفس الرقم', no_student: 'الطالب غير موجود (ربما حُذف)', bad_student: 'اكتب الاسم أو الرقم على الأقل',
+  dup_year: 'توجد سنة بهذا الاسم', bad_name: 'اكتب اسماً', no_year: 'السنة غير موجودة', dup_dept: 'يوجد قسم بهذا الاسم في هذه السنة', no_dept: 'القسم غير موجود', storage_full: 'ذاكرة المتصفح ممتلئة — صدّر نسخة Excel ثم امسح بيانات قديمة',
   timeout: 'انتهت مهلة الاتصال — ستُعاد المحاولة'
 };
 function errText(e) {
@@ -902,7 +894,7 @@ function errText(e) {
   if (ERR_AR[c]) return ERR_AR[c];
   if (/Failed to fetch|NetworkError|Load failed/i.test(c)) return 'لا يوجد اتصال بالخادم';
   if (/lock|Lock timeout/i.test(c)) return 'الخادم مشغول — ستُعاد المحاولة';
-  if (/too many times|Service invoked|quota|Bandwidth/i.test(c)) return 'تجاوزت حد Google اليومي — حاولي لاحقاً';
+  if (/too many times|Service invoked|quota|Bandwidth/i.test(c)) return 'تجاوزت حد Google اليومي — حاول لاحقاً';
   if (/^HTTP 5\d\d/.test(c)) return 'خطأ مؤقت في خادم Google — ستُعاد المحاولة';
   if (/abort/i.test(c)) return ERR_AR.timeout;
   return c;
@@ -923,11 +915,11 @@ class RemoteBackend {
     finally { clearTimeout(tm); }
     if (!res.ok) throw new Error('HTTP ' + res.status);
     let j;
-    try { j = await res.json(); } catch (e) { throw new Error('رد غير مفهوم من الخادم — تأكدي أن النشر بصلاحية Anyone'); }
+    try { j = await res.json(); } catch (e) { throw new Error('رد غير مفهوم من الخادم — تأكد أن النشر بصلاحية Anyone'); }
     if (!j.ok) { const er = new Error(j.error || 'error'); er.code = j.error; throw er; }
     return j;
   }
-  load(t) { return this.call('load', t ? { t } : undefined); }
+  load() { return this.call('load'); }
   changes(since) { return this.call('changes', { since }); }
   setGrades(changes) { return this.call('setGrades', { changes }); }
   importStudents(rows, mode) { return this.call('importStudents', { rows, mode }); }
@@ -936,6 +928,8 @@ class RemoteBackend {
   years() { return this.call('years'); }
   createYear(name) { return this.call('createYear', { name }); }
   renameYear(id, name) { return this.call('renameYear', { id, name }); }
+  createDept(year, name) { return this.call('createDept', { year, name }); }
+  renameDept(year, id, name) { return this.call('renameDept', { year, id, name }); }
   addStudent(student) { return this.call('addStudent', { student }); }
   updateStudent(student) { return this.call('updateStudent', { student }); }
   deleteStudent(id) { return this.call('deleteStudent', { id }); }
@@ -943,23 +937,26 @@ class RemoteBackend {
 class LocalBackend {
   constructor() { this.kind = 'local'; }
   key(t) { return 'grades.local:' + (t || prefs.term || 'y0:1'); }
-  blank(h) {
-    return { course: DEFAULT_COURSE, pass: 0, round: '', fields: JSON.parse(JSON.stringify(PART_FIELDS[h] || TERM_FIELDS)), students: [], log: [], logBase: 0, sv: 0 };
+  blank() {
+    return { course: 'المادة', pass: 0, round: '', fields: [
+      { key: 'mid', label: 'ميد', max: 10 }, { key: 'quiz', label: 'كوز', max: 10 }, { key: 'reports', label: 'تقارير', max: 10 },
+      { key: 'project', label: 'مشروع', max: 10 }, { key: 'hw', label: 'واجب', max: 10 }], students: [], log: [], logBase: 0, sv: 0 };
   }
-  db(t) {
-    let d = LS.get(this.key(t), null);
+  db() {
+    let d = LS.get(this.key(), null);
     if (d) { d.logBase = d.logBase || 0; return d; }
-    const [y, h] = String(t || prefs.term || 'y0:1').split(':');
-    d = this.blank(h);
-    // جزء جديد: تُنسخ أسماء الطالبات (بلا درجات) من أول جزء موجود في السنة نفسها
-    // و«بعد نصف السنة» يأخذ حقول «قبل نصف السنة» لأنه مثله
-    const src = PARTS.filter(p => String(p) !== h).map(p => LS.get(this.key(y + ':' + p), null)).find(Boolean);
-    if (src) {
-      d.course = src.course; d.round = src.round || '';
-      d.students = src.students.map(s => ({ id: 's' + Math.random().toString(36).slice(2, 12), num: s.num, name: s.name, section: s.section, g: {}, note: '', at: '', by: '' }));
+    d = this.blank();
+    // بعد نصف السنة: ننسخ الطلاب والحقول من قبل نصف السنة للقسم نفسه (بلا درجات)
+    const { y, h, d: dp } = parseTerm(prefs.term || 'y0:1');
+    const o = h === '2' ? LS.get(this.key(makeTerm(y, 1, dp)), null) : null;
+    if (o) {
+      d.fields = o.fields; d.course = o.course; d.pass = o.pass || 0; d.round = o.round || '';
+      d.students = o.students.map(s => ({ id: 's' + Math.random().toString(36).slice(2, 12), num: s.num, name: s.name, section: s.section, g: {}, note: '', at: '', by: '' }));
+    } else if (dp !== 'd0') {
+      // قسم جديد: المادة والحقول من القسم الأول (بلا طلاب)
+      const m = LS.get(this.key(makeTerm(y, 1)), null) || LS.get(this.key(makeTerm(y, 2)), null);
+      if (m) { d.fields = m.fields; d.course = m.course; d.pass = m.pass || 0; d.round = m.round || ''; }
     }
-    const p1 = LS.get(this.key(y + ':1'), null);
-    if (h === '3' && p1) { d.fields = JSON.parse(JSON.stringify(p1.fields)); d.pass = p1.pass || 0; }
     return d;
   }
   save(d) {
@@ -967,25 +964,53 @@ class LocalBackend {
     if (!LS.set(this.key(), d)) { const er = new Error('storage_full'); er.code = 'storage_full'; throw er; }
   }
   ver(d) { return d.logBase + d.log.length; }
-  async years() {
+  rawYears() {
     let ys = LS.get('grades.years', null);
     if (!ys) { ys = [{ id: 'y0', name: defaultYearName() }]; LS.set('grades.years', ys); }
-    return { ok: true, years: ys.map(y => { const o = { id: y.id, name: y.name }; PARTS.forEach(p => { o['h' + p] = LS.get(this.key(y.id + ':' + p), null) ? 'local' : ''; }); return o; }) };
+    return ys;
+  }
+  async years() {
+    const has = t => LS.get(this.key(t), null) ? 'local' : '';
+    return { ok: true, depts: true, years: this.rawYears().map(y => {
+      const depts = [{ id: 'd0', name: y.dname || '' }].concat(y.depts || []).map(d => ({ id: d.id, name: d.name, h1: has(makeTerm(y.id, 1, d.id)), h2: has(makeTerm(y.id, 2, d.id)) }));
+      return { id: y.id, name: y.name, h1: depts[0].h1, h2: depts[0].h2, depts };
+    }) };
   }
   async createYear(name) {
     name = String(name || '').trim(); if (!name) throw Object.assign(new Error('bad_name'), { code: 'bad_name' });
-    const ys = (await this.years()).years.map(y => ({ id: y.id, name: y.name }));
+    const ys = this.rawYears();
     if (ys.some(y => y.name === name)) throw Object.assign(new Error('dup_year'), { code: 'dup_year' });
-    const id = 'y' + Math.random().toString(36).slice(2, 10);
-    ys.push({ id, name }); LS.set('grades.years', ys);
+    const id = 'y' + Math.random().toString(36).slice(2, 10), prev = ys[ys.length - 1];
+    ys.push({ id, name, dname: prev ? prev.dname || '' : '', depts: prev ? (prev.depts || []).map(d => ({ id: d.id, name: d.name })) : [] });
+    LS.set('grades.years', ys);
     return { ok: true, id };
   }
   async renameYear(id, name) {
-    const ys = (await this.years()).years.map(y => ({ id: y.id, name: y.id === id ? String(name).trim() : y.name }));
+    const ys = this.rawYears(); const y = ys.find(x => x.id === id);
+    if (y) y.name = String(name).trim();
     LS.set('grades.years', ys); return { ok: true };
   }
-  async load(t) {
-    const d = this.db(t); const who = {};
+  async createDept(year, name) {
+    name = String(name || '').trim().slice(0, 40); if (!name) throw Object.assign(new Error('bad_name'), { code: 'bad_name' });
+    const ys = this.rawYears(); const y = ys.find(x => x.id === year);
+    if (!y) throw Object.assign(new Error('no_year'), { code: 'no_year' });
+    if ([y.dname || ''].concat((y.depts || []).map(d => d.name)).includes(name)) throw Object.assign(new Error('dup_dept'), { code: 'dup_dept' });
+    const id = 'd' + Math.random().toString(36).slice(2, 10);
+    (y.depts = y.depts || []).push({ id, name }); LS.set('grades.years', ys);
+    return { ok: true, id };
+  }
+  async renameDept(year, id, name) {
+    name = String(name || '').trim().slice(0, 40); if (!name) throw Object.assign(new Error('bad_name'), { code: 'bad_name' });
+    const ys = this.rawYears(); const y = ys.find(x => x.id === year);
+    if (!y) throw Object.assign(new Error('no_year'), { code: 'no_year' });
+    const names = [y.dname || ''].concat((y.depts || []).map(d => d.name));
+    const d = id === 'd0' ? null : (y.depts || []).find(x => x.id === id);
+    if (name !== (d ? d.name : y.dname || '') && names.includes(name)) throw Object.assign(new Error('dup_dept'), { code: 'dup_dept' });
+    if (d) d.name = name; else y.dname = name;
+    LS.set('grades.years', ys); return { ok: true };
+  }
+  async load() {
+    const d = this.db(); const who = {};
     d.log.forEach(l => { if (!l.f.startsWith('__')) who[l.id + '|' + l.f] = { by: l.by, at: l.at }; });
     return { ok: true, course: d.course, fields: d.fields, pass: d.pass || 0, round: d.round || '', students: d.students, who, v: this.ver(d), sv: d.sv, ocr: false };
   }
@@ -1131,7 +1156,7 @@ function sections() { return [...new Set(S.students.map(s => s.section).filter(B
 function fillSectionSelect(sel, value, allLabel) {
   const secs = sections();
   sel.hidden = !secs.length;
-  sel.replaceChildren(el('option', { value: '', text: allLabel || 'كل القاعات' }), ...secs.map(s => el('option', { value: s, text: secLabel(s) })));
+  sel.replaceChildren(el('option', { value: '', text: allLabel || 'كل الشعب' }), ...secs.map(s => el('option', { value: s, text: 'شعبة ' + s })));
   sel.value = secs.includes(value) ? value : '';
 }
 function fieldByKey(k) { return S.fields.find(f => f.key === k); }
@@ -1164,7 +1189,7 @@ async function fullLoad(quiet) {
     if (!fieldByKey(prefs.fieldKey) && S.fields[0]) prefs.fieldKey = S.fields[0].key;
     if (prefs.lastCourse !== S.course) { prefs.lastCourse = S.course; savePrefs(); }
     renderAll();
-    if (!quiet && !S.students.length) { showView('tools'); toast('ابدئي باستيراد قائمة الطالبات 👇'); }
+    if (!quiet && !S.students.length) { showView('tools'); toast('ابدأ باستيراد قائمة الطلاب 👇'); }
   } catch (e) {
     S.online = false; S.lastError = errText(e);
     toast('تعذّر التحميل: ' + S.lastError, { error: true, ms: 5000 });
@@ -1213,13 +1238,13 @@ async function flush(force) {
     const now = Date.now(); batch.forEach(b => { S.recent[cellKey(b.id, b.f)] = now; });
     S.online = true; S.lastError = ''; S.backoff = 0; S.retryAt = 0;
     if (r.rejected && r.rejected.length) {
-      toast('رفض الخادم ' + r.rejected.length + ' قيمة (خارج المدى أو طالبة محذوفة) — سيُعاد التحميل', { error: true });
+      toast('رفض الخادم ' + r.rejected.length + ' قيمة (خارج المدى أو طالب محذوف) — سيُعاد التحميل', { error: true });
       fullLoad(true);
     }
   } catch (e) {
     S.online = false; S.lastError = errText(e);
     S.backoff = Math.min(60000, S.backoff ? S.backoff * 2 : 2000); S.retryAt = Date.now() + S.backoff;
-    if (e.code === 'bad_code') toast('رمز الفريق غير صحيح — راجعي الإعدادات', { error: true });
+    if (e.code === 'bad_code') toast('رمز الفريق غير صحيح — راجع الإعدادات', { error: true });
     if (e.code === 'storage_full') toast(ERR_AR.storage_full, { error: true, ms: 8000 });
   } finally {
     batch.forEach(b => S.inflight.delete(b));
@@ -1266,7 +1291,7 @@ function setStatus(kind, text) {
   if (!backend) { st.className = 'status'; st.textContent = 'غير متصل'; return; }
   if (kind) { st.className = 'status ' + kind; st.textContent = text; return; }
   const n = S.queue.length;
-  if (backend.kind === 'local') { st.className = 'status ok'; st.textContent = '💾 على هذا الجهاز ⇄'; st.title = 'اضغطي للاتصال بجدول Google'; st.style.cursor = 'pointer'; return; }
+  if (backend.kind === 'local') { st.className = 'status ok'; st.textContent = '💾 على هذا الجهاز ⇄'; st.title = 'اضغط للاتصال بجدول Google'; st.style.cursor = 'pointer'; return; }
   st.title = S.lastError || ''; st.style.cursor = '';
   if (!S.online) { st.className = 'status bad'; st.textContent = '⚠ ' + (n ? n + ' معلّقة — ' : '') + (S.lastError || 'غير متصل'); return; }
   if (n) { st.className = 'status busy'; st.textContent = '⟳ جارٍ الحفظ (' + n + ')'; return; }
@@ -1276,14 +1301,12 @@ function setStatus(kind, text) {
 // ====================== النتيجة: المجموع والنجاح والتقدير ======================
 function sumMax() { return S.fields.reduce((a, f) => a + Number(f.max), 0); }
 function passMark() { return S.pass > 0 ? S.pass : sumMax() / 2; }
-function roundBy(x, r) {
-  if (r === 'half') return Math.round(x * 2) / 2;
-  if (r === 'int') return Math.round(x);
-  if (r === 'ceil') return Math.ceil(x - 1e-9);
+function applyRound(x) {
+  if (S.round === 'half') return Math.round(x * 2) / 2;
+  if (S.round === 'int') return Math.round(x);
+  if (S.round === 'ceil') return Math.ceil(x - 1e-9);
   return Math.round(x * 100) / 100;
 }
-function applyRound(x) { return roundBy(x, S.round); }
-function bandOf(pct, pass) { return !pass ? 'راسب' : pct >= 90 ? 'امتياز' : pct >= 80 ? 'جيد جداً' : pct >= 70 ? 'جيد' : pct >= 60 ? 'متوسط' : 'مقبول'; }
 /** {filled, complete, total, max, status: ''|'inc'|'pass'|'fail', band, label} */
 function studentResult(s) {
   const n = S.fields.length, max = sumMax();
@@ -1348,6 +1371,7 @@ function showView(v) {
   ['welcome', 'entry', 'grid', 'tools', 'settings'].forEach(x => { $('view-' + x).hidden = x !== v; });
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
   $('tabs').hidden = v === 'welcome';
+  renderDeptBar();
   if (v === 'grid') renderGrid();
   if (v === 'tools') renderTools();
   if (v === 'settings') renderSettings();
@@ -1396,7 +1420,7 @@ function moveCur(delta) {
 function gotoFirstEmpty() {
   const f = curField(); const list = visibleStudents();
   const s = list.find(x => x.g[f.key] === undefined);
-  if (!s) { toast('كل الطالبات لديهن درجة في «' + f.label + '» ✓'); return; }
+  if (!s) { toast('كل الطلاب لديهم درجة في «' + f.label + '» ✓'); return; }
   prefs.curId = s.id; savePrefs(); renderEntry(); focusInputSoon();
 }
 function renderChips() {
@@ -1417,24 +1441,14 @@ function renderKeypad() {
   const f = prefs.entryMode === 'col' ? curField() : S.fields[S.rowField];
   const max = f ? f.max : 10;
   const keys = [];
-  const big = max > 20;
-  if (!big) {
+  if (max <= 20) {
     for (let i = 0; i <= max; i++) keys.push(el('button', { text: String(i), 'aria-label': 'درجة ' + i, onclick: () => keypadNum(i) }));
-    keys.push(
-      el('button', { class: 'mod' + (fracMod === 0.25 ? ' on' : ''), text: 'و ¼', title: 'اضغطه ثم الرقم: و¼ ثم 7 = 7.25', onclick: () => setMod(0.25) }),
-      el('button', { class: 'mod' + (fracMod === 0.5 ? ' on' : ''), text: 'و ½', title: 'اضغطه ثم الرقم: و½ ثم 7 = 7.5', onclick: () => setMod(0.5) }),
-      el('button', { class: 'mod' + (fracMod === 0.75 ? ' on' : ''), text: 'و ¾', title: 'اضغطه ثم الرقم: و¾ ثم 7 = 7.75', onclick: () => setMod(0.75) }));
-  } else {
-    // درجة من 30 أو 60 أو 70: لوحة أرقام مثل الحاسبة — تكتبين الرقم ثم «حفظ»
-    const dig = d => el('button', { text: d, 'aria-label': d, onclick: () => padType(d) });
-    keys.push(el('div', { class: 'digits' },
-      ...['7', '8', '9'].map(dig), el('button', { class: 'act', text: '⌫', 'aria-label': 'حذف آخر رقم', onclick: padBack }),
-      ...['4', '5', '6'].map(dig), el('button', { class: 'mod', text: '.5', title: 'نصف درجة: 45 ثم .5 = 45.5', onclick: () => padType('.5') }),
-      ...['1', '2', '3'].map(dig), el('button', { class: 'ok', text: 'حفظ ✓', onclick: padSave }),
-      el('button', { class: 'zero', text: '0', 'aria-label': '0', onclick: () => padType('0') })));
   }
   keys.push(
-    el('button', { class: 'act', text: 'تخطٍّ ⤵', onclick: () => { $('gradeInput').value = ''; advance(); } }),
+    el('button', { class: 'mod' + (fracMod === 0.25 ? ' on' : ''), text: 'و ¼', title: 'اضغطه ثم الرقم: و¼ ثم 7 = 7.25', onclick: () => setMod(0.25) }),
+    el('button', { class: 'mod' + (fracMod === 0.5 ? ' on' : ''), text: 'و ½', title: 'اضغطه ثم الرقم: و½ ثم 7 = 7.5', onclick: () => setMod(0.5) }),
+    el('button', { class: 'mod' + (fracMod === 0.75 ? ' on' : ''), text: 'و ¾', title: 'اضغطه ثم الرقم: و¾ ثم 7 = 7.75', onclick: () => setMod(0.75) }),
+    el('button', { class: 'act', text: 'تخطٍّ ⤵', onclick: () => { advance(); } }),
     el('button', { class: 'act danger', text: 'مسح ✕', onclick: () => commitValue(null) }),
     el('button', { class: 'act', text: '↶ تراجع', onclick: undo }),
     el('button', { class: 'act', text: '▲ السابق', onclick: () => { if (prefs.entryMode === 'row' && S.rowField > 0) { S.rowField--; renderEntry(); } else moveCur(-1); } })
@@ -1442,19 +1456,6 @@ function renderKeypad() {
   kp.replaceChildren(...keys);
 }
 function setMod(m) { fracMod = fracMod === m ? 0 : m; renderKeypad(); }
-function padType(d) {
-  const inp = $('gradeInput'), f = activeField();
-  let v = inp.value.trim();
-  if (d === '.5') { if (!v || v.includes('.')) return; v += '.5'; }
-  else { if (v.includes('.')) return; v = (v === '0' ? '' : v) + d; }
-  if (f && Number(v) > f.max) { shake($('currentCard')); toast('أعلى درجة في ' + f.label + ' هي ' + f.max, { error: true, ms: 1800 }); return; }
-  inp.value = v; vibrate();
-}
-function padBack() { const inp = $('gradeInput'); inp.value = /\.5$/.test(inp.value) ? inp.value.slice(0, -2) : inp.value.slice(0, -1); }
-function padSave() {
-  if (!$('gradeInput').value.trim()) { shake($('currentCard')); toast('اكتبي الدرجة أولاً، أو اضغطي «تخطٍّ»', { ms: 2000 }); return; }
-  submitInput();
-}
 function keypadNum(i) {
   const v = i + fracMod;
   fracMod = 0;
@@ -1485,7 +1486,7 @@ function advance() {
   }
   const list = visibleStudents(); const s = curStudent();
   const i = list.indexOf(s);
-  if (i >= list.length - 1) { renderEntry(); toast('وصلتِ إلى آخر طالبة ✓'); return; }
+  if (i >= list.length - 1) { renderEntry(); toast('وصلت إلى آخر طالب ✓'); return; }
   prefs.curId = list[i + 1].id;
   savePrefs();
   renderEntry();
@@ -1502,16 +1503,16 @@ function renderEntry() {
   const f = activeField();
   $('btnCamera').hidden = !S.ocr;
   if (!s || !f) {
-    $('curName').textContent = S.students.length ? '—' : 'لا توجد طالبات بعد';
+    $('curName').textContent = S.students.length ? '—' : 'لا يوجد طلاب بعد';
     $('curPos').textContent = ''; $('curNum').textContent = ''; $('curSection').textContent = '';
     $('curValue').textContent = '—'; $('curFieldLabel').textContent = ''; $('curWho').textContent = '';
-    $('neighbors').replaceChildren(el('p', { class: 'muted', text: 'استوردي قائمة الطالبات من «أدوات»، أو أضيفي طالبة بزر «➕ طالبة».' }));
+    $('neighbors').replaceChildren(el('p', { class: 'muted', text: 'استورد قائمة الطلاب من «أدوات»، أو أضف طالباً بزر «➕ طالب».' }));
     return;
   }
   const idx = list.indexOf(s);
   $('curPos').textContent = (idx + 1) + ' / ' + list.length;
   $('curNum').textContent = s.num ? 'رقم ' + s.num : '';
-  $('curSection').textContent = s.section ? secLabel(s.section) : '';
+  $('curSection').textContent = s.section ? 'شعبة ' + s.section : '';
   $('curName').textContent = s.name || '(بدون اسم)';
   if (s.note) $('curName').append(el('span', { class: 'note-dot', title: s.note, text: '📝' }));
   $('curFieldLabel').textContent = f.label + ' (من ' + f.max + '):';
@@ -1527,7 +1528,7 @@ function renderEntry() {
       class: i === S.rowField ? 'on' : '', onclick: () => { S.rowField = i; renderEntry(); focusInputSoon(); }
     }, ff.label + ': ', el('b', { text: fmtGrade(s.g[ff.key]) }))));
   }
-  $('gradeInput').placeholder = prefs.entryMode === 'row' ? 'درجة ' + f.label + ' — أو كلها: ' + S.fields.map(x => Math.round(x.max * 0.8)).join(' ') : 'درجة ' + f.label + ' ثم Enter';
+  $('gradeInput').placeholder = prefs.entryMode === 'row' ? 'درجة ' + f.label + ' — أو كلها: 8 7 9 10 6' : 'درجة ' + f.label + ' ثم Enter';
   $('hintKeys').hidden = isTouch;
   renderNeighbors(list, idx, f);
 }
@@ -1576,7 +1577,7 @@ function submitInput() {
   }
   const v = parseGradeText(raw);
   if (v === undefined) { inp.value = ''; advance(); return; }
-  if (Number.isNaN(v)) { shake($('currentCard')); toast('لم أفهم «' + raw + '» — اكتبي رقماً مثل 7 أو 7.5', { error: true }); return; }
+  if (Number.isNaN(v)) { shake($('currentCard')); toast('لم أفهم «' + raw + '» — اكتب رقماً مثل 7 أو 7.5', { error: true }); return; }
   if (commitValue(v)) inp.value = '';
 }
 
@@ -1596,7 +1597,7 @@ function openStudentCard(s) {
     inp.addEventListener('input', updTot);
     return el('div', {}, el('label', { text: f.label + ' /' + f.max }), inp);
   }));
-  const noteTa = el('textarea', { id: 'scNote', value: s ? s.note || '' : '', placeholder: 'مثلاً: غابت عن الشهري بعذر، تحتاج متابعة في الإنشاء…', maxlength: '2000' });
+  const noteTa = el('textarea', { id: 'scNote', value: s ? s.note || '' : '', placeholder: 'مثلاً: غاب عن الامتحان بعذر، يحتاج متابعة في التقارير…', maxlength: '2000' });
   const tot = el('div', { class: 'tot' });
   function readGrades() {
     const out = {}; let bad = 0;
@@ -1621,13 +1622,13 @@ function openStudentCard(s) {
     el('label', { class: 'f', for: 'scName', text: 'الاسم' }), nameIn,
     el('div', { class: 'row', style: 'gap:10px' },
       el('div', { class: 'grow' }, el('label', { class: 'f', for: 'scNum', text: 'الرقم' }), numIn),
-      el('div', { class: 'grow' }, el('label', { class: 'f', for: 'scSec', text: 'القاعة (اختياري)' }), secIn)),
+      el('div', { class: 'grow' }, el('label', { class: 'f', for: 'scSec', text: 'الشعبة (اختياري)' }), secIn)),
     el('label', { class: 'f', text: 'الدرجات (اتركها فارغة لمسح الدرجة)' }), grades, tot,
-    el('label', { class: 'f', for: 'scNote', text: '📝 ملاحظات لمتابعة الطالبة' }), noteTa);
+    el('label', { class: 'f', for: 'scNote', text: '📝 ملاحظات لمتابعة الطالب' }), noteTa);
   updTot();
   const acts = [{ label: 'إغلاق' }];
-  if (!isNew) acts.push({ label: '🗑 حذف الطالبة', danger: true, run: async () => {
-    const ok = await confirmDlg('حذف طالبة', 'ستُحذف «' + (s.name || s.num) + '» مع كل درجاتها وملاحظاتها من ' + (termLabel(prefs.term) || 'هذا الملف') + '. لا يمكن التراجع.', 'حذف', true);
+  if (!isNew) acts.push({ label: '🗑 حذف الطالب', danger: true, run: async () => {
+    const ok = await confirmDlg('حذف طالب', 'سيُحذف «' + (s.name || s.num) + '» مع كل درجاته وملاحظاته من ' + (termLabel(prefs.term) || 'هذا الملف') + '. لا يمكن التراجع.', 'حذف', true);
     if (!ok) return true;
     try {
       S.queue = S.queue.filter(q => q.id !== s.id || S.inflight.has(q)); saveQueue();
@@ -1664,7 +1665,7 @@ function openStudentCard(s) {
       toast(isNew ? 'أُضيف «' + (name || num) + '» ✓' : 'حُفظ ✓' + (n ? ' (' + n + ' درجة)' : ''));
     } catch (e) { toast('فشل الحفظ: ' + errText(e), { error: true }); setStatus(); return true; }
   } });
-  showModal(isNew ? '➕ طالبة جديدة' : '📝 بطاقة الطالبة', body, acts);
+  showModal(isNew ? '➕ طالب جديد' : '📝 بطاقة الطالب', body, acts);
   setTimeout(() => (isNew ? nameIn : noteTa).focus(), 40);
 }
 
@@ -1695,8 +1696,8 @@ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let rec = null, listening = false;
 function voiceHelpText() {
   return prefs.voiceMode === 'seq'
-    ? 'اقرئي الدرجات بالترتيب: «ثمانية… سبعة ونص… عشرة». كل رقم يذهب للطالبة الحالية ثم ينتقل للتالية. قولي «تراجع» أو «تخطي» أو «السابق» أو «توقف».'
-    : 'قولي الاسم ثم الدرجة: «أحمد علي ثمانية» أو «رقم 25 سبعة ونص». قولي «تراجع» أو «توقف».';
+    ? 'اقرأ الدرجات بالترتيب: «ثمانية… سبعة ونص… عشرة». كل رقم يذهب للطالب الحالي ثم ينتقل للتالي. قل «تراجع» أو «تخطي» أو «السابق» أو «توقف».'
+    : 'قل الاسم ثم الدرجة: «أحمد علي ثمانية» أو «رقم 25 سبعة ونص». قل «تراجع» أو «توقف».';
 }
 function voiceLog(text, isErr, extraNode) {
   const li = el('li', { class: isErr ? 'err' : '' }, text, extraNode || null);
@@ -1705,7 +1706,7 @@ function voiceLog(text, isErr, extraNode) {
   while (ul.children.length > 30) ul.lastChild.remove();
 }
 function startVoice() {
-  if (!SR) { toast(isIOS() ? 'الإدخال بالصوت غير متاح على الآيفون — استخدمي الأزرار أو الكتابة' : 'المتصفح لا يدعم التعرف على الكلام — استخدمي Chrome أو Edge', { error: true, ms: 5000 }); return; }
+  if (!SR) { toast(isIOS() ? 'الإدخال بالصوت غير متاح على الآيفون — استخدمي الأزرار أو الكتابة' : 'المتصفح لا يدعم التعرف على الكلام — استخدم Chrome أو Edge', { error: true, ms: 5000 }); return; }
   stopSpeak();
   rec = new SR();
   rec.lang = prefs.lang || 'ar-IQ';
@@ -1730,7 +1731,7 @@ function startVoice() {
   rec.onend = () => { if (listening) { try { rec.start(); } catch (e) { setTimeout(() => { try { listening && rec.start(); } catch (x) {} }, 300); } } else updateMicUI(); };
   try { rec.start(); listening = true; } catch (e) { listening = false; }
   updateMicUI();
-  if (listening && innerWidth < 760) { // الهاتف: اسم الطالبة الحالية وسجل الصوت معاً على الشاشة
+  if (listening && innerWidth < 760) { // الهاتف: اسم الطالب الحالي وسجل الصوت معاً على الشاشة
     const hb = (document.querySelector('header.top') || { getBoundingClientRect: () => ({ bottom: 0 }) }).getBoundingClientRect().bottom;
     scrollTo({ top: Math.max(0, scrollY + $('currentCard').getBoundingClientRect().top - hb - 8), behavior: 'smooth' });
   }
@@ -1771,7 +1772,7 @@ function handleVoice(text) {
   if (words[0] === 'رقم' && p.nums.length >= 2) {
     const num = String(p.nums[0]);
     target = visibleStudents().find(s => normalizeAr(s.num) === num || normalizeAr(s.num).endsWith(num));
-    if (!target) { voiceLog('«' + text + '» ← لا توجد طالبة رقمها ' + num, true); return; }
+    if (!target) { voiceLog('«' + text + '» ← لا يوجد طالب رقمه ' + num, true); return; }
   } else {
     const cands = matchNames(words.join(' '), visibleStudents());
     if (!cands.length) { voiceLog('«' + text + '» ← لم أجد الاسم', true); return; }
@@ -1780,7 +1781,7 @@ function handleVoice(text) {
         class: 'btn small', text: c.s.name + (c.s.num ? ' (' + c.s.num + ')' : ''),
         onclick: () => { prefs.curId = c.s.id; savePrefs(); renderEntry(); if (commitValue(grade, { stay: true })) voiceLog('✓ ' + c.s.name + ': ' + fmtGrade(grade)); box.remove(); }
       })));
-      voiceLog('«' + text + '» ← أي طالبة؟ ', true, box);
+      voiceLog('«' + text + '» ← أي طالب؟ ', true, box);
       return;
     }
     target = cands[0].s;
@@ -1880,7 +1881,7 @@ function renderGrid() {
   const frag = document.createDocumentFragment();
   list.forEach((s, r) => {
     const tr = el('tr', {}, el('td', { class: 't muted small', text: String(s._i + 1) }), el('td', { class: 't small', text: s.num }),
-      el('td', { class: 't name sticky name-link', title: 'اضغطي للتعديل' + (s.section ? ' · ' + secLabel(s.section) : '') + (s.note ? '\n📝 ' + s.note : ''), onclick: () => openStudentCard(s) },
+      el('td', { class: 't name sticky name-link', title: 'اضغط للتعديل' + (s.section ? ' · شعبة ' + s.section : '') + (s.note ? '\n📝 ' + s.note : ''), onclick: () => openStudentCard(s) },
         s.name, s.note ? el('span', { class: 'note-dot', text: '📝' }) : null));
     S.fields.forEach((f, c) => {
       const inp = el('input', { class: 'cell', inputmode: 'decimal', autocomplete: 'off', 'aria-label': s.name + ' — ' + f.label, dataset: { r: String(r), c: String(c) } });
@@ -1896,7 +1897,7 @@ function renderGrid() {
   });
   tbody.append(frag);
   $('grid').replaceChildren(thead, tbody);
-  $('gridInfo').textContent = stuCount(list.length) + (list.length !== S.students.length ? ' (من ' + S.students.length + ')' : '');
+  $('gridInfo').textContent = list.length + ' طالب' + (list.length !== S.students.length ? ' (من ' + S.students.length + ')' : '');
 }
 function fillCell(inp, s, f) {
   const v = s.g[f.key];
@@ -1971,7 +1972,7 @@ function renderTools() {
   bf.replaceChildren(...S.fields.map(f => el('option', { value: f.key, text: f.label + ' /' + f.max })));
   if (fieldByKey(keep)) bf.value = keep;
   fillSectionSelect($('bfSection'), $('bfSection').value);
-  fillSectionSelect($('exSection'), $('exSection').value, 'كل القاعات (ورقة لكل قاعة)');
+  fillSectionSelect($('exSection'), $('exSection').value, 'كل الشعب (ورقة لكل شعبة)');
   const vf = $('vfField'); const vk = vf.value;
   vf.replaceChildren(...S.fields.map(f => el('option', { value: f.key, text: f.label })));
   if (fieldByKey(vk)) vf.value = vk;
@@ -1980,12 +1981,12 @@ function renderTools() {
   $('exNote').textContent = 'جدول Google نفسه هو أيضاً ملف التسليم: افتحه ثم File ← Download ← Microsoft Excel.';
   const oi = $('ocrInfo');
   if (S.ocr) {
-    oi.replaceChildren(el('p', { class: 'muted small', style: 'margin-top:0', text: 'صوّري كشف الدرجات الورقي فيقرؤه الذكاء الاصطناعي ويملأ الدرجات، ثم تراجعها قبل الحفظ.' }),
-      el('button', { class: 'btn primary', text: '📷 صوّري الورقة', onclick: openOcr }));
+    oi.replaceChildren(el('p', { class: 'muted small', style: 'margin-top:0', text: 'صوّر كشف الدرجات الورقي فيقرؤه الذكاء الاصطناعي ويملأ الدرجات، ثم تراجعها قبل الحفظ.' }),
+      el('button', { class: 'btn primary', text: '📷 صوّر الورقة', onclick: openOcr }));
   } else {
     oi.replaceChildren(el('div', { class: 'note', text: backend && backend.kind === 'local'
       ? 'هذه الميزة تحتاج الاتصال بالخادم (Google Sheet) مع مفتاح API.'
-      : 'الميزة غير مفعّلة. لتفعيلها: افتحي جدول Google ← قائمة «رصد الدرجات» ← «تعيين مفتاح تصوير الأوراق». التكلفة بضعة سنتات تقريباً لكل صورة.' }));
+      : 'الميزة غير مفعّلة. لتفعيلها: افتح جدول Google ← قائمة «رصد الدرجات» ← «تعيين مفتاح تصوير الأوراق». التكلفة بضعة سنتات تقريباً لكل صورة.' }));
   }
   renderMissing();
   renderStats();
@@ -1997,14 +1998,14 @@ function histEl(vals, max, bins) {
   vals.forEach(v => { counts[Math.min(n - 1, Math.round(v / w))]++; });
   const top = Math.max(1, ...counts);
   return el('div', {},
-    el('div', { class: 'hist' }, ...counts.map((c, i) => el('i', { style: 'height:' + (c / top * 100) + '%', title: fmtGrade(i * w) + ': ' + stuCount(c) }))),
+    el('div', { class: 'hist' }, ...counts.map((c, i) => el('i', { style: 'height:' + (c / top * 100) + '%', title: fmtGrade(i * w) + ': ' + c + ' طالب' }))),
     el('div', { class: 'hist-l' }, ...counts.map((_, i) => el('span', { text: (n <= 12 || i % 2 === 0) ? fmtGrade(i * w) : '' }))));
 }
 function renderStats() {
   const box = $('stats'); if (!box || !S.loaded) return;
   const sec = $('stSection').value;
   const list = sec ? S.students.filter(s => s.section === sec) : S.students;
-  if (!list.length) { box.replaceChildren(el('p', { class: 'muted small', text: 'لا توجد طالبات بعد.' })); return; }
+  if (!list.length) { box.replaceChildren(el('p', { class: 'muted small', text: 'لا يوجد طلاب بعد.' })); return; }
   const statBox = (title, vals, max, bins) => {
     if (!vals.length) return el('div', { class: 'stbox' }, el('b', { text: title }), el('span', { class: 'muted small', text: '  — لا درجات بعد' }));
     const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
@@ -2033,13 +2034,13 @@ function startVerify() {
   const f = fieldByKey($('vfField').value); if (!f) return;
   const sec = $('vfSection').value;
   const list = sec ? S.students.filter(s => s.section === sec) : S.students.slice();
-  if (!list.length) { toast('لا توجد طالبات'); return; }
+  if (!list.length) { toast('لا يوجد طلاب'); return; }
   let i = 0; const diffs = []; let checked = 0, mod = 0;
   const box = el('div', { class: 'vbox' });
   const prog = el('div', { class: 'muted small' }), meta = el('div', { class: 'muted small' }), nm = el('div', { class: 'vname' });
   const inp = el('input', { class: 'vin', inputmode: 'decimal', autocomplete: 'off', 'aria-label': 'الدرجة من الورقة' });
   const keys = el('div', { class: 'vkeys' });
-  const info = el('p', { class: 'small muted', text: 'اكتبي الدرجة كما في الورقة ثم Enter. لا تظهر الدرجة المحفوظة حتى لا تتأثر بها. اتركي الخانة فارغة واضغطي Enter إذا كانت فارغة في الورقة.' });
+  const info = el('p', { class: 'small muted', text: 'اكتب الدرجة كما في الورقة ثم Enter. لا تظهر الدرجة المحفوظة حتى لا تتأثر بها. اترك الخانة فارغة واضغط Enter إذا كانت فارغة في الورقة.' });
   const drawKeys = () => keys.replaceChildren(
     ...(f.max <= 20 ? Array.from({ length: Math.round(f.max) + 1 }, (_, k) => el('button', { text: String(k), onclick: () => { submit(k + mod); } })) : []),
     el('button', { class: mod === 0.5 ? 'on' : '', text: 'و ½', onclick: () => { mod = mod === 0.5 ? 0 : 0.5; drawKeys(); } }),
@@ -2050,7 +2051,7 @@ function startVerify() {
     if (i >= list.length) return finish();
     const s = list[i];
     prog.textContent = f.label + ' · ' + (i + 1) + ' / ' + list.length + ' · اختلافات: ' + diffs.length;
-    meta.textContent = [s.num ? 'رقم ' + s.num : '', s.section ? secLabel(s.section) : ''].filter(Boolean).join(' · ');
+    meta.textContent = [s.num ? 'رقم ' + s.num : '', s.section ? 'شعبة ' + s.section : ''].filter(Boolean).join(' · ');
     nm.textContent = s.name;
     inp.value = ''; mod = 0; drawKeys();
     if (!isTouch) inp.focus();
@@ -2079,7 +2080,7 @@ function startVerify() {
   function finish() {
     dlg.actions.replaceChildren();
     if (!diffs.length) {
-      box.replaceChildren(el('p', { style: 'font-size:20px', text: '✓ تطابق كامل' }), el('p', { class: 'muted', text: 'تحققت من ' + stuCount(checked) + ' في «' + f.label + '» ولم يظهر أي اختلاف.' }));
+      box.replaceChildren(el('p', { style: 'font-size:20px', text: '✓ تطابق كامل' }), el('p', { class: 'muted', text: 'تحققت من ' + checked + ' طالب في «' + f.label + '» ولم يظهر أي اختلاف.' }));
       dlg.actions.append(el('button', { class: 'btn primary', text: 'إغلاق', onclick: dlg.close }));
       return;
     }
@@ -2091,9 +2092,9 @@ function startVerify() {
       return el('tr', {}, el('td', { text: d.s.name }), el('td', { text: d.cur === null ? '—' : fmtGrade(d.cur) }), el('td', { text: d.v === null ? '—' : fmtGrade(d.v) }), el('td', {}, pick));
     });
     box.replaceChildren(
-      el('p', {}, 'تحققت من ' + stuCount(checked) + '، ووُجد ', el('b', { text: String(diffs.length) }), ' اختلاف. راجعي الورقة واختاري القيمة الصحيحة لكل طالبة:'),
+      el('p', {}, 'تحققت من ' + checked + ' طالب، ووُجد ', el('b', { text: String(diffs.length) }), ' اختلاف. راجع الورقة واختر القيمة الصحيحة لكل طالب:'),
       el('div', { class: 'preview', style: 'max-height:50vh;text-align:start' }, el('table', { class: 'ocr-table' },
-        el('thead', {}, el('tr', {}, el('th', { text: 'الطالبة' }), el('th', { text: 'المحفوظ' }), el('th', { text: 'الورقة الآن' }), el('th', { text: 'اعتماد' }))), el('tbody', {}, ...rows))));
+        el('thead', {}, el('tr', {}, el('th', { text: 'الطالب' }), el('th', { text: 'المحفوظ' }), el('th', { text: 'الورقة الآن' }), el('th', { text: 'اعتماد' }))), el('tbody', {}, ...rows))));
     dlg.actions.append(
       el('button', { class: 'btn', text: 'إغلاق دون تغيير', onclick: dlg.close }),
       el('button', { class: 'btn primary', text: 'تطبيق الاختيارات', onclick: () => {
@@ -2122,7 +2123,7 @@ function renderMissing() {
   const ml = $('missingList');
   if (!list.length) { ml.replaceChildren(); return; }
   if (!miss.length) { ml.replaceChildren(el('p', { class: 'small', text: 'لا نواقص — كل الدرجات مُدخلة ✓' })); return; }
-  ml.replaceChildren(el('p', { class: 'small muted', text: stuCount(miss.length) + ' ينقصهن حقل أو أكثر' + (miss.length > 60 ? ' (أول 60):' : ':') }),
+  ml.replaceChildren(el('p', { class: 'small muted', text: miss.length + ' طالب ينقصهم حقل أو أكثر' + (miss.length > 60 ? ' (أول 60):' : ':') }),
     ...miss.slice(0, 60).map(s => {
       const mf = S.fields.filter(f => s.g[f.key] === undefined);
       return el('div', { class: 'stat' }, el('span', {}, el('span', { class: 'muted small', text: (s.num || '') + ' ' }), s.name),
@@ -2135,11 +2136,11 @@ async function bulkFill() {
   const f = fieldByKey($('bfField').value);
   const v = parseGradeText($('bfValue').value);
   if (!f) return;
-  if (v === undefined || v === null || isNaN(v) || v < 0 || v > f.max) { toast('اكتبي درجة صالحة (0–' + f.max + ')', { error: true }); return; }
+  if (v === undefined || v === null || isNaN(v) || v < 0 || v > f.max) { toast('اكتب درجة صالحة (0–' + f.max + ')', { error: true }); return; }
   const scope = $('bfScope').value, sec = $('bfSection').value;
   const targets = S.students.filter(s => (!sec || s.section === sec) && (scope === 'all' || s.g[f.key] === undefined) && s.g[f.key] !== v);
-  if (!targets.length) { toast('لا توجد طالبات ينطبق عليهن ذلك'); return; }
-  const ok = await confirmDlg('تعبئة جماعية', 'ستُعطى ' + stuCount(targets.length) + ' الدرجة ' + fmtGrade(v) + ' في «' + f.label + '»' + (sec ? ' (' + secLabel(sec) + ')' : '') + (scope === 'all' ? '، مع استبدال الدرجات الموجودة' : '') + '. يمكنك التراجع بعدها.', 'تعبئة');
+  if (!targets.length) { toast('لا يوجد طلاب ينطبق عليهم ذلك'); return; }
+  const ok = await confirmDlg('تعبئة جماعية', 'سيُعطى ' + targets.length + ' طالباً الدرجة ' + fmtGrade(v) + ' في «' + f.label + '»' + (sec ? ' (شعبة ' + sec + ')' : '') + (scope === 'all' ? '، مع استبدال الدرجات الموجودة' : '') + '. يمكنك التراجع بعدها.', 'تعبئة');
   if (!ok) return;
   const n = applyBatch(targets.map(s => ({ id: s.id, f: f.key, val: v })));
   toast('تمت تعبئة ' + n + ' درجة', { action: undoAction() });
@@ -2157,10 +2158,9 @@ function parsePasted(text) {
   return lines.map(l => sep ? l.split(sep) : l.trim().split(/\s{2,}/)).map(r => r.map(c => String(c).trim()));
 }
 // «الواجبات»/«واجب»/«homework» ← نفس الجذر، حتى تُطابق العناوين الشائعة أسماء الحقول
-const FIELD_ALIASES = { 'تعبير': 'انشاء', 'composition': 'انشاء', 'essay': 'انشاء', 'writing': 'انشاء',
-  'شهر': 'شهري', 'امتحان شهري': 'شهري', 'monthly': 'شهري', 'month': 'شهري', 'monthly exam': 'شهري',
-  'daily': 'يومي', 'يوميات': 'يومي', 'شفوي': 'شفهي', 'oral': 'شفهي', 'speaking': 'شفهي',
-  'كتابي': 'تحريري', 'written': 'تحريري', 'writen': 'تحريري' };
+const FIELD_ALIASES = { 'مشاريع': 'مشروع', 'تقرير': 'تقارير', 'كويز': 'كوز', 'quiz': 'كوز', 'quizzes': 'كوز',
+  'mid': 'ميد', 'midterm': 'ميد', 'ميدتيرم': 'ميد', 'نصف الفصل': 'ميد', 'homework': 'واجب', 'hw': 'واجب', 'assignment': 'واجب', 'assignments': 'واجب',
+  'report': 'تقارير', 'reports': 'تقارير', 'project': 'مشروع', 'projects': 'مشروع' };
 function fieldStem(s) {
   s = String(s).trim().replace(/^ال(?=..)/, '').replace(/(ات|ين|ون)$/, '').replace(/ه$/, '');
   return FIELD_ALIASES[s] || s;
@@ -2180,7 +2180,7 @@ function guessMapping(m) {
     else if (/^(ت|م|#|تسلسل|التسلسل|seq|no\.?)$/.test(hh)) { hasHeader = true; }
     else if (/(^|\s)(الاسم|اسم|name)(\s|$)/.test(hh)) { if (!map.includes('name')) map[i] = 'name'; hasHeader = true; }
     else if (/(^|\s)(الرقم|رقم)(\s|$)|الجامعي|^id$|student ?id|^number$|^student number$/.test(hh)) { if (!map.includes('num')) map[i] = 'num'; hasHeader = true; }
-    else if (/^(الشعبه|شعبه|section|المجموعه|مجموعه|group|كروب|القسم|قسم|القاعه|قاعه|room|hall|class|الصف|صف)$/.test(hh)) { if (!map.includes('section')) map[i] = 'section'; hasHeader = true; }
+    else if (/^(الشعبه|شعبه|section|المجموعه|مجموعه|group|كروب|القسم|قسم)$/.test(hh)) { if (!map.includes('section')) map[i] = 'section'; hasHeader = true; }
     else if (/^(المجموع|التقدير|الحاله|ملاحظات|total)$/.test(hh)) { hasHeader = true; }
   });
   if (!map.includes('name')) {
@@ -2207,7 +2207,7 @@ function renderImportPreview(hasHeader) {
   const box = $('importPreview');
   if (!importMatrix || !importMatrix.length) { box.replaceChildren(el('p', { class: 'muted small', text: 'لا توجد بيانات.' })); return; }
   const ncols = importMap.length;
-  const opts = [['', 'تجاهل'], ['num', 'الرقم'], ['name', 'الاسم'], ['section', 'القاعة'], ...S.fields.map(f => ['g:' + f.key, 'درجة: ' + f.label])];
+  const opts = [['', 'تجاهل'], ['num', 'الرقم'], ['name', 'الاسم'], ['section', 'الشعبة'], ...S.fields.map(f => ['g:' + f.key, 'درجة: ' + f.label])];
   const headerChk = el('input', { type: 'checkbox' }); headerChk.checked = !!hasHeader;
   const selRow = el('tr', {}, ...importMap.map((m, i) => {
     const sel = el('select', { 'aria-label': 'العمود ' + (i + 1) }, ...opts.map(([v, t]) => el('option', { value: v, text: t })));
@@ -2217,17 +2217,17 @@ function renderImportPreview(hasHeader) {
   const rows = importMatrix.slice(0, 8).map(r => el('tr', {}, ...Array.from({ length: ncols }, (_, i) => el('td', { text: r[i] || '' }))));
   const mode = el('select', { 'aria-label': 'طريقة الاستيراد' },
     el('option', { value: 'append', text: 'إضافة (وتحديث الموجود بنفس الرقم)' }),
-    el('option', { value: 'replace', text: 'استبدال كل الطالبات الحاليات' }));
+    el('option', { value: 'replace', text: 'استبدال كل الطلاب الحاليين' }));
   if (!S.students.length) mode.value = 'append';
   box.replaceChildren(
-    el('p', { class: 'small', style: 'margin:10px 0 0' }, 'حدّدي معنى كل عمود (تم التخمين تلقائياً). عدد الأسطر: ', el('b', { text: String(importMatrix.length - (headerChk.checked ? 1 : 0)) })),
+    el('p', { class: 'small', style: 'margin:10px 0 0' }, 'حدّد معنى كل عمود (تم التخمين تلقائياً). عدد الأسطر: ', el('b', { text: String(importMatrix.length - (headerChk.checked ? 1 : 0)) })),
     el('label', { class: 'row small' }, headerChk, ' السطر الأول عناوين أعمدة'),
     el('div', { class: 'preview' }, el('table', {}, el('thead', {}, selRow), el('tbody', {}, ...rows))),
     el('div', { class: 'row', style: 'margin-top:8px' }, mode, el('button', { class: 'btn primary', text: 'استيراد', onclick: () => doImport(headerChk.checked, mode.value) })));
   headerChk.addEventListener('change', () => renderImportPreview(headerChk.checked));
 }
 async function doImport(hasHeader, mode) {
-  if (!importMap.includes('name') && !importMap.includes('num')) { toast('حدّدي عمود الاسم أو الرقم على الأقل', { error: true }); return; }
+  if (!importMap.includes('name') && !importMap.includes('num')) { toast('حدّد عمود الاسم أو الرقم على الأقل', { error: true }); return; }
   const body = importMatrix.slice(hasHeader ? 1 : 0);
   const rows = body.map(r => {
     const o = { g: {} };
@@ -2243,7 +2243,7 @@ async function doImport(hasHeader, mode) {
   }).filter(o => o.name || o.num);
   if (!rows.length) { toast('لا توجد أسطر صالحة', { error: true }); return; }
   if (mode === 'replace' && S.students.length) {
-    const ok = await confirmDlg('استبدال الطالبات', 'ستُحذف ' + stuCount(S.students.length) + ' حالياً مع درجاتهن، وتُستورد ' + stuCount(rows.length) + ' من الملف. لا يمكن التراجع عن ذلك.', 'استبدال', true);
+    const ok = await confirmDlg('استبدال الطلاب', 'سيُحذف ' + S.students.length + ' طالباً حالياً مع درجاتهم، ويُستورد ' + rows.length + ' طالباً جديداً. لا يمكن التراجع عن ذلك.', 'استبدال', true);
     if (!ok) return;
   }
   if (mode === 'append') {
@@ -2274,7 +2274,7 @@ function startImportFromMatrix(m) {
 
 // ---------- التصدير ----------
 function exportRows(list, withNotes) {
-  const header = ['ت', 'الرقم', 'الاسم', 'القاعة', ...S.fields.map(f => f.label + ' (' + f.max + ')'), 'المجموع (' + sumMax() + ')', 'التقدير'];
+  const header = ['ت', 'الرقم', 'الاسم', 'الشعبة', ...S.fields.map(f => f.label + ' (' + f.max + ')'), 'المجموع (' + sumMax() + ')', 'التقدير'];
   if (withNotes) header.push('ملاحظات');
   const rows = list.map((s, i) => {
     const vals = S.fields.map(f => s.g[f.key] === undefined ? '' : s.g[f.key]);
@@ -2307,10 +2307,10 @@ async function exportXlsx() {
       used.add(nm);
       X.utils.book_append_sheet(wb, ws, nm);
     };
-    if (sec) addSheet(secLabel(sec), S.students.filter(s => s.section === sec));
+    if (sec) addSheet('شعبة ' + sec, S.students.filter(s => s.section === sec));
     else {
       addSheet('الكل', S.students);
-      sections().forEach(x => addSheet(secLabel(x), S.students.filter(s => s.section === x)));
+      sections().forEach(x => addSheet('شعبة ' + x, S.students.filter(s => s.section === x)));
     }
     X.writeFile(wb, exportName('xlsx'));
   } catch (e) { toast(errText(e), { error: true }); }
@@ -2331,8 +2331,8 @@ function printSheet() {
   pa.replaceChildren(...groups.map(([name, list], gi) => {
     const rows = exportRows(list);
     return el('div', { style: gi ? 'break-before:page' : '' },
-      el('h1', { text: 'كشف درجات' + (S.course ? ' — ' + S.course : '') + (name ? ' — ' + secLabel(name) : '') }),
-      el('div', { style: 'margin-bottom:6px', text: 'التاريخ: ' + new Date().toLocaleDateString('ar') + '   ·   عدد الطالبات: ' + list.length }),
+      el('h1', { text: 'كشف درجات' + (S.course ? ' — ' + S.course : '') + (name ? ' — شعبة ' + name : '') }),
+      el('div', { style: 'margin-bottom:6px', text: 'التاريخ: ' + new Date().toLocaleDateString('ar') + '   ·   عدد الطلاب: ' + list.length }),
       el('table', {}, el('thead', {}, el('tr', {}, ...rows[0].filter((_, i) => i !== 3).map(h => el('th', { text: h })))),
         el('tbody', {}, ...rows.slice(1).map(r => el('tr', {}, ...r.filter((_, i) => i !== 3).map((c, i) => el('td', { class: i === 2 ? 'nm' : '', text: String(c) })))))));
   }));
@@ -2353,11 +2353,11 @@ async function compressImage(file, maxDim) {
 }
 function openOcr() {
   const fileInp = el('input', { type: 'file', accept: 'image/*', capture: 'environment', hidden: true });
-  const pick = el('label', { class: 'btn primary' }, '📷 التقط صورة / اختاري صورة', fileInp);
-  const secSel = el('select', { 'aria-label': 'القاعة' }); fillSectionSelect(secSel, prefs.section, 'كل الطالبات');
+  const pick = el('label', { class: 'btn primary' }, '📷 التقط صورة / اختر صورة', fileInp);
+  const secSel = el('select', { 'aria-label': 'الشعبة' }); fillSectionSelect(secSel, prefs.section, 'كل الطلاب');
   const area = el('div', { style: 'margin-top:10px' });
   const body = el('div', {},
-    el('p', { class: 'muted small', style: 'margin-top:0', text: 'صوّري الكشف من الأعلى بإضاءة جيدة، ويُفضّل ألا تتجاوز الصورة 30–40 طالبة. لن يُحفظ شيء قبل مراجعتك. تُرسل الصورة وقائمة أسماء الطلاب وأرقامهم إلى خدمة Anthropic لقراءتها.' }),
+    el('p', { class: 'muted small', style: 'margin-top:0', text: 'صوّر الكشف من الأعلى بإضاءة جيدة، ويُفضّل ألا تتجاوز الصورة 30–40 طالباً. لن يُحفظ شيء قبل مراجعتك. تُرسل الصورة وقائمة أسماء الطلاب وأرقامهم إلى خدمة Anthropic لقراءتها.' }),
     el('div', { class: 'row' }, pick, secSel), area);
   const dlg = showModal('📷 تصوير كشف ورقي', body, [{ label: 'إغلاق' }]);
   fileInp.addEventListener('change', async () => {
@@ -2383,7 +2383,7 @@ function renderOcrReview(area, rows, dlg) {
   const tbody = el('tbody');
   rows.forEach(r => {
     const chk = el('input', { type: 'checkbox', 'aria-label': 'اعتماد الصف' });
-    const sel = el('select', { 'aria-label': 'الطالبة' }, el('option', { value: '', text: '— اختاري الطالبة —' }),
+    const sel = el('select', { 'aria-label': 'الطالب' }, el('option', { value: '', text: '— اختر الطالب —' }),
       ...studentsSorted.map(s => el('option', { value: s.id, text: s.name + (s.num ? ' (' + s.num + ')' : '') })));
     if (r.student_id && S.byId[r.student_id]) sel.value = r.student_id;
     const inputs = {};
@@ -2406,9 +2406,9 @@ function renderOcrReview(area, rows, dlg) {
       el('td', { class: 'small' }, el('div', { text: r.written_name || '' }), el('div', { class: 'muted', text: r.written_number || '' })),
       el('td', {}, sel), ...cells));
   });
-  const table = el('table', { class: 'ocr-table' }, el('thead', {}, el('tr', {}, el('th', { text: '✓' }), el('th', { text: 'المكتوب' }), el('th', { text: 'الطالبة' }), ...S.fields.map(f => el('th', { text: f.label })))), tbody);
+  const table = el('table', { class: 'ocr-table' }, el('thead', {}, el('tr', {}, el('th', { text: '✓' }), el('th', { text: 'المكتوب' }), el('th', { text: 'الطالب' }), ...S.fields.map(f => el('th', { text: f.label })))), tbody);
   area.replaceChildren(
-    el('p', { class: 'small' }, 'قُرئ ', el('b', { text: String(rows.length) }), ' صفاً. الخانات ', el('span', { style: 'background:var(--warn-soft);padding:0 4px;border-radius:4px', text: 'الصفراء' }), ' مشكوك فيها — راجعها ثم حدّدي صفها بنفسك. الصفوف غير المطابقة أو المشكوك فيها غير محددة.'),
+    el('p', { class: 'small' }, 'قُرئ ', el('b', { text: String(rows.length) }), ' صفاً. الخانات ', el('span', { style: 'background:var(--warn-soft);padding:0 4px;border-radius:4px', text: 'الصفراء' }), ' مشكوك فيها — راجعها ثم حدّد صفها بنفسك. الصفوف غير المطابقة أو المشكوك فيها غير محددة.'),
     el('div', { class: 'preview', style: 'max-height:50vh' }, table),
     el('div', { class: 'row', style: 'margin-top:10px' }, el('button', { class: 'btn primary', text: 'حفظ الصفوف المحددة', onclick: () => {
       const items = []; let bad = 0;
@@ -2446,7 +2446,7 @@ function renderSettings() {
   $('sIntro').checked = prefs.intro !== false;
   fillVoices();
   const sup = [];
-  sup.push(SR ? '✓ الإدخال بالصوت مدعوم في هذا المتصفح' : (isIOS() ? '✗ الإدخال بالصوت غير متاح على الآيفون' : '✗ الإدخال بالصوت غير مدعوم هنا (استخدمي Chrome أو Edge)'));
+  sup.push(SR ? '✓ الإدخال بالصوت مدعوم في هذا المتصفح' : (isIOS() ? '✗ الإدخال بالصوت غير متاح على الآيفون' : '✗ الإدخال بالصوت غير مدعوم هنا (استخدم Chrome أو Edge)'));
   sup.push(synth ? (arabicVoices().length ? '✓ يوجد صوت عربي للقراءة' : '⚠ لا يوجد صوت عربي مثبت على الجهاز') : '✗ القراءة الصوتية غير مدعومة');
   $('voiceSupport').textContent = sup.join(' · ');
   $('pmPass').value = S.pass > 0 ? fmtGrade(S.pass) : ''; $('pmPass').placeholder = 'الافتراضي ' + fmtGrade(sumMax() / 2);
@@ -2497,8 +2497,8 @@ function shareLink(name) {
 async function connectRemote(url, code, name, msgEl) {
   url = url.trim(); code = code.trim(); name = name.trim();
   if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)) { msgEl.textContent = 'الرابط يجب أن يبدأ بـ https://script.google.com/'; return false; }
-  if (!code) { msgEl.textContent = 'اكتبي رمز الفريق'; return false; }
-  if (!name) { msgEl.textContent = 'اكتبي اسمك'; return false; }
+  if (!code) { msgEl.textContent = 'اكتب رمز الفريق'; return false; }
+  if (!name) { msgEl.textContent = 'اكتب اسمك'; return false; }
   msgEl.replaceChildren(el('span', { class: 'spinner' }), ' جارٍ الاتصال…');
   const b = new RemoteBackend(url, code);
   try { await b.call('ping'); }
@@ -2542,15 +2542,19 @@ async function loadYears() {
     else S.years = LS.get(cacheKey, null); // بلا إنترنت: آخر قائمة معروفة
   }
   if (S.years && S.years.length) {
-    const [y, h] = String(prefs.term).split(':');
-    if (!S.years.some(x => x.id === y) || !isPart(h)) { prefs.term = S.years[0].id + ':1'; savePrefs(); }
+    const { y, h, d } = parseTerm(prefs.term);
+    const yr = S.years.find(x => x.id === y);
+    if (!yr || (h !== '1' && h !== '2') || !yearDepts(yr).some(x => x.id === d)) { prefs.term = makeTerm(S.years[0].id, 1); savePrefs(); }
   }
   renderTermBtn();
 }
+/** «القسم · النصف · السنة» إن كان في السنة أكثر من قسم أو للقسم اسم، وإلا «السنة · النصف» كما كان */
 function termLabel(t) {
-  const [y, h] = String(t || '').split(':');
+  const { y, h, d } = parseTerm(t);
   const yr = (S.years || []).find(x => x.id === y);
-  return yr ? yr.name + ' · ' + HALF_LABELS[h] : '';
+  if (!yr) return '';
+  const ds = yearDepts(yr), dp = ds.find(x => x.id === d);
+  return ds.length > 1 || (dp && dp.name) ? deptName(dp) + ' · ' + HALF_LABELS[h] + ' · ' + yr.name : yr.name + ' · ' + HALF_LABELS[h];
 }
 function renderTermBtn() {
   const b = $('termBtn');
@@ -2558,6 +2562,38 @@ function renderTermBtn() {
   b.hidden = !lab;
   b.textContent = '📅 ' + lab;
   document.body.classList.toggle('has-term', !!lab);
+  renderDeptBar();
+}
+/** شريط الأقسام: ضغطة واحدة للانتقال إلى قسم آخر في السنة نفسها ونصف السنة نفسه */
+function renderDeptBar() {
+  const bar = $('deptBar');
+  const { y, h, d } = parseTerm(prefs.term);
+  const yr = (S.years || []).find(x => x.id === y);
+  const ds = yr ? yearDepts(yr) : [];
+  bar.hidden = !yr || ds.length < 2 || $('tabs').hidden;
+  if (bar.hidden) return;
+  bar.replaceChildren(...ds.map(x => el('button', { class: x.id === d ? 'on' : '', role: 'tab', 'aria-selected': x.id === d ? 'true' : 'false', text: deptName(x),
+    onclick: () => { if (x.id !== d) switchTerm(makeTerm(y, h, x.id)); } })),
+    el('button', { class: 'add', text: '➕ قسم', title: 'إضافة قسم جديد لهذه السنة', onclick: () => addDept(yr) }));
+  const on = bar.querySelector('.on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
+async function addDept(yr, after) {
+  const ds = yearDepts(yr);
+  try {
+    // أول قسم إضافي: نسمّي القسم الحالي أولاً حتى يتميّز عن الجديد
+    if (ds.length === 1 && !ds[0].name) {
+      const cur = prompt('ما اسم القسم الحالي (الذي فيه طلابك الآن)؟', '');
+      if (cur === null) return;
+      if (cur.trim()) await backend.renameDept(yr.id, 'd0', cur.trim());
+    }
+    const nm = prompt('اسم القسم الجديد', '');
+    if (!nm || !nm.trim()) { await loadYears(); if (after) after(); return; }
+    const r = await backend.createDept(yr.id, nm.trim());
+    await loadYears();
+    if (after) after();
+    const { h } = parseTerm(prefs.term);
+    await switchTerm(makeTerm(yr.id, parseTerm(prefs.term).y === yr.id ? h : 1, r.id));
+  } catch (e) { toast(errText(e), { error: true }); }
 }
 async function switchTerm(t) {
   if (t === prefs.term) return;
@@ -2572,39 +2608,56 @@ async function switchTerm(t) {
   showView('entry');
   setStatus('busy', 'جارٍ فتح ' + termLabel(t) + '…');
   await fullLoad(true);
-  toast('📅 ' + termLabel(t) + (left ? ' — بقيت ' + left + ' تعديلات من الجزء السابق وستُرسل عند العودة إليه' : ''), { ms: 4000 });
+  toast('📅 ' + termLabel(t) + (left ? ' — بقيت ' + left + ' تعديلات في الملف السابق وستُرسل عند العودة إليه' : ''), { ms: 4000 });
 }
 /** نصف السنة الذي فُتح صار له ملف — حتى لا يظهر «جديد» دون إعادة طلب السنوات */
 function markTermMade(t) {
-  const [y, h] = String(t || '').split(':');
+  const { y, h, d } = parseTerm(t);
   const yr = (S.years || []).find(x => x.id === y);
-  if (yr && isPart(h) && !yr['h' + h]) yr['h' + h] = 'open';
+  if (!yr || (h !== '1' && h !== '2')) return;
+  if (d === 'd0' && !yr['h' + h]) yr['h' + h] = 'open';
+  const dp = (yr.depts || []).find(x => x.id === d);
+  if (dp && !dp['h' + h]) dp['h' + h] = 'open';
 }
 function openTermPicker() {
   markTermMade(prefs.term);
   if (!S.years) return;
   const list = el('div');
   const draw = () => {
+    const cur = parseTerm(prefs.term);
     list.replaceChildren(...S.years.slice().reverse().map(y => {
-      const cur = String(prefs.term).split(':')[0] === y.id;
-      const half = h => {
-        const t = y.id + ':' + h, on = prefs.term === t, made = !!y['h' + h];
+      const ds = yearDepts(y), multi = ds.length > 1 || !!ds[0].name;
+      const half = (dp, h) => {
+        const t = makeTerm(y.id, h, dp.id), on = prefs.term === t, made = !!dp['h' + h];
         return el('button', { class: 'btn' + (on ? ' primary' : ''), onclick: () => { dlg.close(); switchTerm(t); } },
           el('b', { text: HALF_LABELS[h] }), el('small', { text: on ? 'مفتوح الآن' : (made ? 'فتح' : 'جديد — يُنشأ عند فتحه') }));
       };
-      return el('div', { class: 'year' + (cur ? ' cur' : '') },
+      const deptBlock = dp => {
+        const halves = el('div', { class: 'halves' }, half(dp, 1), half(dp, 2));
+        if (!multi) return halves;
+        return el('div', { class: 'dept' + (cur.y === y.id && cur.d === dp.id ? ' cur' : '') },
+          el('div', { class: 'row' }, el('b', { class: 'grow', text: '🏛️ ' + deptName(dp) }),
+            el('button', { class: 'btn small', text: '✏️', title: 'تسمية القسم', 'aria-label': 'تسمية القسم', onclick: async () => {
+              const nm = prompt('اسم القسم', dp.name || '');
+              if (!nm || !nm.trim() || nm.trim() === dp.name) return;
+              try { await backend.renameDept(y.id, dp.id, nm.trim()); await loadYears(); draw(); renderTermBtn(); } catch (e) { toast(errText(e), { error: true }); }
+            } })),
+          halves);
+      };
+      return el('div', { class: 'year' + (cur.y === y.id ? ' cur' : '') },
         el('div', { class: 'row' }, el('b', { class: 'grow', text: '📅 ' + y.name }),
           el('button', { class: 'btn small', text: '✏️ تسمية', onclick: async () => {
             const nm = prompt('اسم السنة الدراسية', y.name);
             if (!nm || !nm.trim() || nm.trim() === y.name) return;
-            try { await backend.renameYear(y.id, nm.trim()); await loadYears(); draw(); } catch (e) { toast(errText(e), { error: true }); }
+            try { await backend.renameYear(y.id, nm.trim()); await loadYears(); draw(); renderTermBtn(); } catch (e) { toast(errText(e), { error: true }); }
           } })),
-        el('div', { class: 'halves' }, ...PARTS.map(half)));
+        ...ds.map(deptBlock),
+        el('div', { class: 'row', style: 'margin-top:8px' }, el('button', { class: 'btn small', text: '➕ قسم جديد', onclick: () => { dlg.close(); addDept(y); } })));
     }));
   };
   const nameIn = el('input', { placeholder: 'مثلاً ' + defaultYearName(), 'aria-label': 'اسم السنة الجديدة' });
   const body = el('div', {},
-    el('p', { class: 'muted small', style: 'margin-top:0', text: 'لكل سنة ثلاثة أجزاء: قبل نصف السنة (إنشاء، شهري، يومي)، وامتحان نصف السنة (شفهي، تحريري)، وبعد نصف السنة (مثل قبله). لكل جزء ملف مستقل، وعند فتحه أول مرة تُنسخ إليه أسماء الطالبات تلقائياً (بلا درجات).' }),
+    el('p', { class: 'muted small', style: 'margin-top:0', text: 'في كل سنة يمكنكِ إضافة أقسام بالأسماء التي تريدينها، ولكل قسم نصفان، ولكل نصف ملف مستقل بطلابه ودرجاته وملاحظاته وإحصاءاته. عند فتح «بعد نصف السنة» أول مرة تُنسخ إليه أسماء طلاب القسم من «قبل نصف السنة» (بلا درجات). والسنة الجديدة تبدأ بأسماء أقسام آخر سنة.' }),
     list,
     el('div', { class: 'card', style: 'margin-top:6px' }, el('b', { text: '➕ سنة دراسية جديدة' }),
       el('div', { class: 'row', style: 'margin-top:8px' }, nameIn, el('button', { class: 'btn primary', text: 'إنشاء', onclick: async () => {
@@ -2630,10 +2683,20 @@ function bindEvents() {
   document.querySelectorAll('#tabs button').forEach(b => b.addEventListener('click', () => showView(b.dataset.view)));
   $('status').addEventListener('click', () => { if (backend && backend.kind === 'local') $('sSwitch').click(); });
   $('termBtn').addEventListener('click', openTermPicker);
-  $('btnAnnual').addEventListener('click', openAnnual);
   $('btnRefresh').addEventListener('click', async () => { await flush(true); await loadYears(); await fullLoad(true); toast('تم التحديث'); });
   // welcome
   $('wConnect').addEventListener('click', () => connectRemote($('wUrl').value, $('wCode').value, $('wName').value, $('wMsg')));
+  // لصق «الرابط الجاهز» كاملاً في خانة الخادم (مثلاً داخل تطبيق الآيفون المثبَّت، وتخزينه منفصل عن Safari)
+  $('wUrl').addEventListener('input', () => {
+    const v = $('wUrl').value.trim(), i = v.indexOf('#');
+    if (i < 0 || !/[#&]s=/.test(v)) return;
+    const p = new URLSearchParams(v.slice(i + 1)), su = p.get('s'), k = p.get('k'), n = (p.get('n') || '').trim();
+    if (!su || !k) return;
+    $('wUrl').value = su; $('wCode').value = k;
+    if (n && !$('wName').value.trim()) $('wName').value = n;
+    if ($('wName').value.trim()) connectRemote(su, k, $('wName').value, $('wMsg'));
+    else $('wName').focus();
+  });
   $('wLocal').addEventListener('click', useLocal);
   // entry
   document.querySelectorAll('#view-entry .seg [data-mode]').forEach(b => b.addEventListener('click', () => { prefs.entryMode = b.dataset.mode; S.rowField = 0; savePrefs(); renderEntry(); focusInputSoon(); }));
@@ -2695,7 +2758,7 @@ function bindEvents() {
     else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); }
   });
   // tools
-  $('importParse').addEventListener('click', () => { const t = $('importText').value; if (!t.trim()) { toast('الصقي البيانات أولاً'); return; } startImportFromMatrix(parsePasted(t)); });
+  $('importParse').addEventListener('click', () => { const t = $('importText').value; if (!t.trim()) { toast('الصق البيانات أولاً'); return; } startImportFromMatrix(parsePasted(t)); });
   $('importText').addEventListener('paste', () => setTimeout(() => { const t = $('importText').value; if (t.trim()) startImportFromMatrix(parsePasted(t)); }, 0));
   $('importFile').addEventListener('change', async e => {
     const file = e.target.files[0]; if (!file) return;
@@ -2715,7 +2778,7 @@ function bindEvents() {
   // settings
   $('sSave').addEventListener('click', async () => {
     const name = $('sName').value.trim();
-    if (!name) { toast('اكتبي اسمك', { error: true }); return; }
+    if (!name) { toast('اكتب اسمك', { error: true }); return; }
     if (backend && backend.kind === 'remote') {
       const msg = el('span');
       if (await connectRemote($('sUrl').value, $('sCode').value, name, msg)) { toast('تم الحفظ والاتصال ✓'); showView('settings'); }
@@ -2728,14 +2791,14 @@ function bindEvents() {
     const upd = () => { box.value = shareLink(nameIn.value.trim()); };
     nameIn.addEventListener('input', upd); upd();
     showModal('رابط جاهز لجهاز آخر', el('div', {},
-      el('p', { class: 'muted', style: 'margin-top:0', text: 'من يفتح هذا الرابط يتصل بالجدول فوراً دون كتابة أي شيء. اكتبي اسم من سيستخدمه، فيظهر في الترحيب وبجانب الدرجات.' }),
+      el('p', { class: 'muted', style: 'margin-top:0', text: 'من يفتح هذا الرابط يتصل بالجدول فوراً دون كتابة أي شيء. اكتب اسم من سيستخدمه، فيظهر في الترحيب وبجانب الدرجات.' }),
       el('label', { class: 'f', for: 'shName', text: 'اسم المستخدم (اختياري)' }), nameIn, box,
       el('p', { class: 'small', text: '🔒 الرابط فيه رمز الفريق: أرسله في رسالة خاصة فقط، ولا تنشره علناً.' })
     ), [
       { label: 'إغلاق' },
       { label: 'نسخ الرابط', primary: true, run: async () => {
         try { await navigator.clipboard.writeText(box.value); toast('نُسخ الرابط ✓'); }
-        catch (e) { box.select(); toast('حدّدي النص وانسخيه يدوياً', { error: true }); return true; }
+        catch (e) { box.select(); toast('حدّد النص وانسخه يدوياً', { error: true }); return true; }
       } }
     ]);
     setTimeout(() => nameIn.focus(), 30);
@@ -2775,7 +2838,7 @@ function bindEvents() {
     const keys = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('grades.')) keys.push(k); } } catch (e) {}
     const hasLocal = keys.some(k => k.startsWith('grades.local'));
     const pend = S.queue.length + pendingElsewhere();
-    const ok = await confirmDlg('مسح بيانات الجهاز', 'سيُمسح من هذا المتصفح: الإعدادات' + (hasLocal ? '، وبيانات الوضع المحلي (الطالبات والدرجات المحفوظة هنا فقط)' : '') + (pend ? '، و' + pend + ' تعديل لم يُرسل بعد' : '') + '.', 'مسح', true);
+    const ok = await confirmDlg('مسح بيانات الجهاز', 'سيُمسح من هذا المتصفح: الإعدادات' + (hasLocal ? '، وبيانات الوضع المحلي (الطلاب والدرجات المحفوظة هنا فقط)' : '') + (pend ? '، و' + pend + ' تعديل لم يُرسل بعد' : '') + '.', 'مسح', true);
     if (!ok) return;
     keys.forEach(LS.del);
     location.reload();
@@ -2788,151 +2851,26 @@ function bindEvents() {
   window.addEventListener('beforeunload', e => { if (S.queue.length && backend && backend.kind === 'remote') { e.preventDefault(); e.returnValue = ''; } });
 }
 
-// ====================== السعي السنوي ======================
-// السعي السنوي = (مجموع قبل نصف السنة + امتحان نصف السنة + بعد نصف السنة) ÷ 3 ، وكل جزء من 100
-function partTotal(s, fields, round) {
-  let sum = 0, filled = 0;
-  fields.forEach(f => { const v = s.g[f.key]; if (v !== undefined && v !== null && v !== '') { sum += Number(v); filled++; } });
-  const max = fields.reduce((a, f) => a + Number(f.max), 0) || 100;
-  return { total: roundBy(sum, round), filled, n: fields.length, complete: fields.length > 0 && filled === fields.length, max };
-}
-function personKey(s) {
-  const n = toLatinDigits(String(s.num || '')).trim();
-  return n ? 'n:' + n : 'a:' + normalizeAr(s.name || '');
-}
-/** يحمّل أجزاء السنة الحالية (الموجودة فقط؛ لا يُنشئ ملفاً جديداً) */
-async function loadAnnualParts() {
-  const [y] = String(prefs.term).split(':');
-  const yr = (S.years || []).find(x => x.id === y);
-  markTermMade(prefs.term);
-  const parts = {};
-  for (const p of PARTS) {
-    const t = y + ':' + p;
-    if (t === prefs.term) { parts[p] = { fields: S.fields, round: S.round, students: S.students }; continue; }
-    if (!yr || !yr['h' + p]) { parts[p] = null; continue; }
-    const r = await backend.load(t);
-    parts[p] = { fields: r.fields || [], round: r.round || '', students: r.students || [] };
-  }
-  return { yr, parts };
-}
-function buildAnnualRows(parts, yearRound) {
-  const map = new Map(), order = [];
-  // ترتيب القائمة: الجزء الحالي أولاً ثم بقية الأجزاء؛ والاسم والقاعة من أحدث جزء
-  const seq = [Number(String(prefs.term).split(':')[1]) || 1, ...PARTS].filter((p, i, a) => a.indexOf(p) === i);
-  seq.forEach(p => {
-    const P = parts[p]; if (!P) return;
-    P.students.forEach(s => {
-      const k = personKey(s);
-      if (!map.has(k)) { map.set(k, { num: s.num, name: s.name, section: s.section, t: {} }); order.push(k); }
-      map.get(k).t[p] = partTotal(s, P.fields, P.round);
-    });
-  });
-  return order.map(k => {
-    const r = map.get(k);
-    const got = PARTS.filter(p => r.t[p] && r.t[p].filled);
-    const allDone = PARTS.every(p => r.t[p] && r.t[p].complete);
-    const pcts = got.map(p => r.t[p].total / r.t[p].max * 100);
-    const avg = pcts.length ? roundBy(pcts.reduce((a, b) => a + b, 0) / (allDone ? 3 : pcts.length), yearRound) : null;
-    const pass = avg !== null && avg >= 50 - 1e-9;
-    r.avg = avg; r.done = allDone;
-    r.status = !got.length ? '' : !allDone ? 'inc' : pass ? 'pass' : 'fail';
-    r.band = allDone ? bandOf(avg, pass) : (got.length ? 'غير مكتمل (' + PARTS.filter(p => r.t[p] && r.t[p].complete).length + '/3)' : '');
-    return r;
-  });
-}
-const SHORT_PART = { 1: 'قبل', 2: 'نصف', 3: 'بعد' };
-async function openAnnual() {
-  if (!S.years) { toast('السنوات غير مدعومة في هذا الخادم — حدّثي Code.gs', { error: true }); return; }
-  setStatus('busy', 'جارٍ جمع أجزاء السنة…');
-  let data;
-  try { data = await loadAnnualParts(); } catch (e) { toast('تعذّر تحميل أجزاء السنة: ' + errText(e), { error: true }); setStatus(); return; }
-  setStatus();
-  const { yr, parts } = data;
-  const secSel = el('select', { 'aria-label': 'القاعة' });
-  const allSecs = [...new Set(PARTS.flatMap(p => parts[p] ? parts[p].students.map(s => s.section).filter(Boolean) : []))].sort((a, b) => String(a).localeCompare(String(b), 'ar', { numeric: true }));
-  secSel.replaceChildren(el('option', { value: '', text: 'كل القاعات' }), ...allSecs.map(x => el('option', { value: x, text: secLabel(x) })));
-  secSel.hidden = allSecs.length < 2;
-  const rndSel = el('select', { 'aria-label': 'تقريب السعي' },
-    el('option', { value: '', text: 'بدون تقريب (رقمان عشريان)' }), el('option', { value: 'int', text: 'لأقرب عدد صحيح' }), el('option', { value: 'ceil', text: 'للأعلى دائماً' }));
-  rndSel.value = prefs.annualRound || '';
-  const missing = PARTS.filter(p => !parts[p]).map(p => '«' + HALF_LABELS[p] + '»');
-  const info = el('p', { class: 'muted small', style: 'margin:6px 0' });
-  const wrap = el('div', { class: 'annual-wrap' });
-  let rows = [];
-  const fmt = x => x === null || x === undefined ? '—' : fmtGrade(x);
-  const draw = () => {
-    prefs.annualRound = rndSel.value; savePrefs();
-    rows = buildAnnualRows(parts, rndSel.value).filter(r => !secSel.value || r.section === secSel.value);
-    const head = el('tr', {}, el('th', { class: 'no', text: '#' }), el('th', { class: 'nm', text: 'الاسم' }), el('th', { class: 'sec', text: 'القاعة' }),
-      ...PARTS.map(p => el('th', { title: HALF_LABELS[p], text: SHORT_PART[p] })), el('th', { title: 'السعي السنوي', text: 'السعي' }), el('th', { text: 'التقدير' }));
-    const body = rows.map((r, i) => el('tr', { class: r.status },
-      el('td', { class: 'muted no', text: String(i + 1) }), el('td', { class: 'nm', title: r.name || '', text: r.name || r.num }), el('td', { class: 'sec', text: r.section ? secLabel(r.section) : '' }),
-      ...PARTS.map(p => { const t = r.t[p]; return el('td', { class: t && t.complete ? '' : 'miss', title: t && !t.complete && t.filled ? 'ناقص: ' + t.filled + '/' + t.n : '', text: t && t.filled ? fmt(t.total) + (t.complete ? '' : '*') : '—' }); }),
-      el('td', { class: 'yr' + (r.done ? '' : ' miss'), text: fmt(r.avg) }), el('td', { text: r.done ? r.band : r.band.replace(/^غير مكتمل \((\d)\/3\)$/, 'ناقص $1/3') })));
-    wrap.replaceChildren(el('table', { class: 'annual' }, el('thead', {}, head), el('tbody', {}, ...body)));
-    const done = rows.filter(r => r.done), passN = done.filter(r => r.status === 'pass').length;
-    info.textContent = stuCount(rows.length) + ' · مكتمل: ' + done.length + ' · ناجحات: ' + passN + ' · راسبات: ' + (done.length - passN) +
-      (missing.length ? ' — لم يُفتح بعد: ' + missing.join('، ') : '') + ' · (*) = جزء ناقص الدرجات';
-  };
-  secSel.onchange = draw; rndSel.onchange = draw;
-  const body = el('div', {},
-    el('p', { class: 'muted small', style: 'margin-top:0', text: 'السعي السنوي = (قبل نصف السنة + امتحان نصف السنة + بعد نصف السنة) ÷ 3. الأعمدة: «قبل» و«نصف» و«بعد» من 100 لكل منها. يكتمل عندما تكتمل درجات الأجزاء الثلاثة؛ وقبل ذلك يظهر المعدل «حتى الآن» باللون الباهت. تُطابَق الطالبة بين الأجزاء برقمها، أو باسمها إن لم يكن لها رقم.' }),
-    el('div', { class: 'row' }, secSel, rndSel), info, wrap);
-  draw();
-  showModal('📘 السعي السنوي — ' + (yr ? yr.name : ''), body, [
-    { label: 'إغلاق' },
-    { label: '⬇️ ملف Excel', primary: true, run: async () => { await exportAnnual(buildAnnualRows(parts, rndSel.value), yr, secSel.value); return true; } }
-  ]);
-}
-async function exportAnnual(all, yr, onlySec) {
-  try {
-    const X = await needXLSX();
-    const wb = X.utils.book_new();
-    wb.Workbook = { Views: [{ RTL: true }] };
-    const head = ['ت', 'الرقم', 'الاسم', 'القاعة', ...PARTS.map(p => HALF_LABELS[p] + ' (100)'), 'السعي السنوي (100)', 'التقدير'];
-    const used = new Set();
-    const add = (name, list) => {
-      const aoa = [head, ...list.map((r, i) => [i + 1, r.num || '', r.name || '', r.section ? secLabel(r.section) : '',
-        ...PARTS.map(p => r.t[p] && r.t[p].filled ? r.t[p].total : ''), r.avg === null ? '' : r.avg, r.band])];
-      aoa.forEach(row => row.forEach((c, j) => { if (typeof c === 'string' && /^[=+\-@]/.test(c)) row[j] = "'" + c; }));
-      const ws = X.utils.aoa_to_sheet(aoa);
-      ws['!cols'] = [{ wch: 5 }, { wch: 12 }, { wch: 30 }, { wch: 9 }, { wch: 16 }, { wch: 18 }, { wch: 16 }, { wch: 16 }, { wch: 16 }];
-      ws['!freeze'] = { xSplit: 0, ySplit: 1 };
-      let nm = String(name).replace(/[:\\/?*\[\]]/g, '-').slice(0, 31);
-      for (let k = 2; used.has(nm); k++) nm = String(name).slice(0, 27) + ' (' + k + ')';
-      used.add(nm); X.utils.book_append_sheet(wb, ws, nm);
-    };
-    if (onlySec) add(secLabel(onlySec), all.filter(r => r.section === onlySec));
-    else {
-      add('السعي السنوي', all);
-      [...new Set(all.map(r => r.section).filter(Boolean))].sort((a, b) => String(a).localeCompare(String(b), 'ar', { numeric: true }))
-        .forEach(x => add(secLabel(x), all.filter(r => r.section === x)));
-    }
-    const clean = x => String(x).replace(/[\\/:*?"<>|]/g, '').trim().replace(/\s+/g, '-');
-    X.writeFile(wb, 'السعي-السنوي' + (S.course ? '-' + clean(S.course) : '') + (yr ? '-' + clean(yr.name) : '') + '-' + new Date().toISOString().slice(0, 10) + '.xlsx');
-  } catch (e) { toast(errText(e), { error: true }); }
-}
-
 // ====================== شاشة البداية ======================
 const INTRO_PHRASES = [
-  { en: 'Hello, Miss Baraq!', ar: 'أهلاً ست براق 🌸' },
+  { en: 'Hey, great teacher!', ar: 'أهلاً يا أستاذتنا العظيمة 🌸', named: true },
   { en: "Drink coffee and let's work ☕", ar: 'اشربي قهوتكِ… ولنبدأ العمل.' },
   { en: 'But first, coffee.', ar: 'لكن أولاً… القهوة ☕' },
   { en: 'Coffee first, grades next.', ar: 'القهوة أولاً… ثم الدرجات.' },
   { en: 'Sip, smile, and grade.', ar: 'رشفة، ابتسامة، ثم نرصد 😊' },
-  { en: 'Keep calm and teach English.', ar: 'بهدوء… ونعلّم الإنكليزية.' },
-  { en: "You've got this, Miss!", ar: 'أنتِ قدّها يا ست! 💪' },
-  { en: 'Your students are lucky to have you.', ar: 'طالباتكِ محظوظات بكِ يا ست براق.' },
-  { en: 'A new language is a new life.', ar: 'لغة جديدة… حياة جديدة.' },
-  { en: 'Every language is a new window to the world.', ar: 'كل لغة… نافذة جديدة على العالم.' },
-  { en: 'Teaching English, one grade at a time.', ar: 'نعلّم الإنكليزية… درجةً بعد درجة.' },
-  { en: 'Practice makes perfect.', ar: 'بالتمرين… يصبح كل شيء أجمل.' },
-  { en: 'Monthly, daily… done!', ar: 'الشهري واليومي… وانتهينا!' },
-  { en: 'Spell success: T-E-A-C-H-E-R.', ar: 'النجاح يُكتب بحروف المعلّمة.' },
+  { en: 'Fresh coffee, fresh start.', ar: 'قهوة طازجة… وبداية جديدة.' },
+  { en: 'A little coffee, a lot of grades.', ar: 'قليل من القهوة… وكثير من الدرجات.' },
+  { en: 'Coffee in hand, magic in mind.', ar: 'القهوة في يدكِ… والإبداع في عقلكِ.' },
+  { en: "You've got this, Doctor!", ar: 'أنتِ قدّها يا دكتورة! 💪' },
   { en: "Let's do it with a smile.", ar: 'لنُنجزها بابتسامة 🌷' },
   { en: 'Make today beautiful.', ar: 'اجعلي يومكِ جميلاً 🌸' },
+  { en: 'Keep calm and finish the gradebook.', ar: 'بهدوء… ننهي الدفتر.' },
+  { en: 'Your students are lucky to have you.', ar: 'طلابكِ محظوظون بكِ يا دكتورة.' },
+  { en: "Let's make a new generation.", ar: 'لنصنع جيلاً جديداً.' },
   { en: 'Every grade tells a story.', ar: 'كل درجة تحكي قصة.' },
-  { en: "Today's girls, tomorrow's leaders.", ar: 'طالبات اليوم… قائدات الغد.' },
+  { en: 'You plant seeds, they grow forests.', ar: 'أنتِ تزرعين البذور… وهم يصبحون غابات.' },
+  { en: 'Teaching is the art of lighting minds.', ar: 'التعليم فنّ إضاءة العقول.' },
+  { en: "Today's students, tomorrow's leaders.", ar: 'طلاب اليوم… قادة الغد.' },
   { en: 'Your patience shapes the future.', ar: 'صبركِ يصنع المستقبل.' },
   { en: 'Great teachers inspire, not just grade.', ar: 'المعلّمة العظيمة تُلهم قبل أن تُقيّم.' },
   { en: 'One teacher can change a hundred lives.', ar: 'معلّمة واحدة قد تغيّر مئة حياة.' },
@@ -2945,9 +2883,9 @@ const INTRO_PHRASES = [
 ];
 function introGreeting() {
   const h = new Date().getHours();
-  if (h >= 4 && h < 12) return { en: 'Good morning, Miss! Coffee is ready ☕', ar: 'صباح الخير ست براق ☀️' };
-  if (h >= 12 && h < 18) return { en: 'Good afternoon, Miss Baraq!', ar: 'طاب يومكِ يا صانعة الأجيال 🌷' };
-  return { en: 'Good evening, Miss Baraq!', ar: 'مساء الخير ست براق 🌙' };
+  if (h >= 4 && h < 12) return { en: 'Good morning! Coffee is ready ☕', ar: 'صباح الخير يا صانعة الأجيال ☀️' };
+  if (h >= 12 && h < 18) return { en: 'Good afternoon, dear Doctor!', ar: 'طاب يومكِ يا صانعة الأجيال 🌷' };
+  return { en: 'Good evening, dear Doctor!', ar: 'مساء الخير يا صانعة الأجيال 🌙' };
 }
 /** عبارة مختلفة في كل مرة: لا تتكرر إحدى آخر 8 عبارات */
 function pickPhrase() {
@@ -2978,7 +2916,7 @@ const INTRO_HTML =
         '<div class="face cover">' + CORNER('c-tl') + CORNER('c-tr') + CORNER('c-bl') + CORNER('c-br') +
           '<div class="spine-band"></div>' +
           '<svg class="emblem" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" class="g2"/><circle cx="50" cy="50" r="40" class="g1" stroke-dasharray="2 3"/><path d="M24 64Q37 56 50 64Q63 56 76 64V42Q63 34 50 42Q37 34 24 42Z" class="g2"/><path d="M50 42V64" class="g1"/><path d="M30 48Q38 44 45 48M30 54Q38 50 45 54M55 48Q62 44 70 48M55 54Q62 50 70 54" class="g1"/><g class="orn"></g><path d="M34 74q16 8 32 0" class="g1"/><path d="M36 75q-5-6-1-11q4 5 1 11zM64 75q5-6 1-11q-4 5-1 11z" class="gl"/></svg>' +
-          '<div class="cover-title">سجلّ الدرجات</div><div class="cover-sub"></div><div class="cover-stars">✿ A · B · C ✿</div>' +
+          '<div class="cover-title">سجلّ الدرجات</div><div class="cover-sub"></div><div class="cover-stars">❀ ✿ ❀</div>' +
         '</div>' +
         '<div class="face back"><svg class="sheet sheet-names" viewBox="0 0 300 400" aria-hidden="true"></svg></div>' +
       '</div>' +
@@ -3039,20 +2977,20 @@ function buildNamesPage(svg) {
 }
 function buildGradesPage(svg) {
   rulePage(svg, '٢');
-  const cols = [240, 182, 124, 52];
-  ['إنشاء', 'شهري', 'يومي', 'المجموع'].forEach((l, j) => sv('text', { x: cols[j], y: 64, 'text-anchor': 'middle', class: 'hd sm' }, svg, l));
-  [211, 153, 90].forEach(x => sv('line', { x1: x, x2: x, y1: 48, y2: 352, class: 'cs' }, svg));
-  const pools = [[7, 8, 8, 9, 9, 10, 10], [44, 48, 50, 52, 55, 57, 58, 60], [22, 24, 25, 26, 27, 28, 30]];
+  const cols = [246, 206, 166, 126, 86, 38];
+  ['ميد', 'كوز', 'تقارير', 'مشروع', 'واجب', 'المجموع'].forEach((l, j) => sv('text', { x: cols[j], y: 64, 'text-anchor': 'middle', class: 'hd sm' }, svg, l));
+  [226, 186, 146, 106, 64].forEach(x => sv('line', { x1: x, x2: x, y1: 48, y2: 352, class: 'cs' }, svg));
+  const pool = [6.5, 7, 7.5, 8, 8.5, 9, 9, 9.5, 10, 10, 10];
   for (let i = 0; i < 9; i++) {
     const y = 98 + 30 * i, t = 2.15 + i * 0.3;
     let sum = 0;
-    for (let j = 0; j < 3; j++) {
-      const pool = pools[j], v = pool[Math.floor(Math.random() * pool.length)];
+    for (let j = 0; j < 5; j++) {
+      const v = pool[Math.floor(Math.random() * pool.length)];
       sum += v;
       animVars(sv('text', { x: cols[j], y, 'text-anchor': 'middle', class: 'num pop' }, svg, String(v)), { d: (t + j * 0.045) + 's' });
     }
-    animVars(sv('text', { x: cols[3], y, 'text-anchor': 'middle', class: 'num tot pop' }, svg, String(sum)), { d: (t + 0.26) + 's' });
-    const ring = sv('ellipse', { cx: cols[3], cy: y - 5, rx: 21, ry: 11, class: 'ring draw' }, svg);
+    animVars(sv('text', { x: cols[5], y, 'text-anchor': 'middle', class: 'num tot pop' }, svg, String(sum)), { d: (t + 0.26) + 's' });
+    const ring = sv('ellipse', { cx: cols[5], cy: y - 5, rx: 19, ry: 11, class: 'ring draw' }, svg);
     animVars(ring, { len: Math.ceil(ring.getTotalLength()) + 1, d: (t + 0.3) + 's', dur: '.25s' });
   }
   const st = sv('g', { class: 'stamp' }, svg);
@@ -3142,7 +3080,7 @@ function showIntro(force) {
   const tEl = root.querySelector('.t');
   root.querySelector('.a').textContent = p.ar;
   root.querySelector('.n').textContent = p.note ? '— ' + p.note : '';
-  root.querySelector('.cover-sub').textContent = 'دفتر ست براق';
+  root.querySelector('.cover-sub').textContent = prefs.lastCourse || 'دفتر الدكتورة';
   const chars = Array.from(p.en);
   if (reduce) tEl.textContent = p.en;
   else {
@@ -3206,7 +3144,7 @@ function init() {
     $('wUrl').value = fromHash.url; $('wCode').value = fromHash.code; $('wName').value = nm;
     showView('welcome');
     if (nm) connectRemote(fromHash.url, fromHash.code, nm, $('wMsg'));
-    else { $('wMsg').textContent = 'اكتبي اسمك ثم اضغطي «اتصال».'; $('wName').focus(); }
+    else { $('wMsg').textContent = 'اكتب اسمك ثم اضغط «اتصال».'; $('wName').focus(); }
   } else if (prefs.mode === 'remote' && prefs.url && prefs.code) {
     startBackend(new RemoteBackend(prefs.url, prefs.code));
   } else if (prefs.mode === 'local') {
@@ -3219,6 +3157,10 @@ function init() {
   schedulePoll();
 }
 init();
+</script>
+<script>
+// تثبيت البرنامج على الهاتف/الحاسبة (يعمل فقط من رابط http/https، لا من ملف مفتوح مباشرة)
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 </script>
 </body>
 </html>
