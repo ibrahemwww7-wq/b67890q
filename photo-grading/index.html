@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التصحيح بالصورة</title>
+<meta name="claude:search" content="أداة سهلة لتصحيح الأوراق الورقية بالتصوير: تصوّر المعلمة الإجابة النموذجية ثم أوراق الطلاب، فيقرأ Claude الاسم والإجابات ويقترح درجة كل سؤال، وتراجعها وتعتمدها بلمسة. تجمع الدرجات وتصدّرها إلى Excel. تشبه ماسحًا ضوئيًا للعلامات أو مصحّحًا آليًا.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool, calm, almost no reading needed
+   IDEA a teacher's tray of papers marked in red pen, three numbered steps
+   PICTURE the big camera target, then cards of read papers with large red totals
+   COLOUR white paper, black ink, red pen accent, ruled blue for structure
+   TYPE Reem Kufi headings + IBM Plex Sans Arabic text
+   LAYOUT one calm column up to 860px: steps strip, the active step large; phone the same */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#12151b);--ink:light-dark(#16181d,#ebe8e1);--mute:light-dark(#5d6470,#a2a8b3);--red:light-dark(#c8102e,#ff6b78);--blue:light-dark(#2f5d8a,#8fb3d9);--rule:light-dark(#d9e3ee,#2a3340);--pane:light-dark(#f4f7fa,#1a1f27);--ok:light-dark(#1f7a4d,#6fd3a0)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:18px max(4vw,16px) 60px}
+h1,h2{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,6vw,46px)}
+h1 b{color:var(--red)}
+h2{font-size:24px}
+.sub{color:var(--mute);font-size:15px;margin:4px 0 0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:18px 0 8px}
+.steps button{display:flex;align-items:center;gap:8px;border:0;border-top:4px solid var(--rule);border-radius:0;background:none;padding:8px 2px;color:var(--mute);font-weight:600;text-align:start;min-height:52px}
+.steps button i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--pane);color:var(--mute);font-family:"Reem Kufi",sans-serif}
+.steps button.on{border-top-color:var(--red);color:var(--ink)}
+.steps button.on i{background:var(--red);color:#fff}
+.steps button.done i{background:var(--ok);color:#fff}
+select,input,textarea,button{font:inherit;font-size:16px;color:var(--ink)}
+input,textarea,select{background:var(--bg);border:1px solid color-mix(in srgb,var(--blue) 45%,transparent);border-radius:8px;padding:8px 10px;min-height:44px}
+textarea{width:100%;min-height:52px;line-height:1.6}
+input:focus,textarea:focus,select:focus,button:focus-visible,label.cam:focus-within{outline:3px solid color-mix(in srgb,var(--red) 55%,transparent);outline-offset:2px}
+button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--blue);background:var(--bg);color:var(--blue);font-weight:600;cursor:pointer}
+button:hover{background:var(--pane)}
+button.main{background:var(--red);border-color:var(--red);color:#fff}
+button.sm{min-height:38px;padding:4px 12px;font-size:15px}
+button:disabled{opacity:.5;cursor:default}
+section{margin-top:14px}
+.lead{font-size:19px;margin:6px 0 14px}
+label.cam{display:grid;place-items:center;gap:8px;text-align:center;border:3px dashed color-mix(in srgb,var(--red) 60%,transparent);border-radius:18px;padding:clamp(26px,6vw,48px) 16px;background:color-mix(in srgb,var(--red) 5%,var(--bg));cursor:pointer;min-height:220px}
+label.cam:hover{background:color-mix(in srgb,var(--red) 9%,var(--bg))}
+label.cam svg{width:84px;height:84px;color:var(--red)}
+label.cam b{font-family:"Reem Kufi",sans-serif;font-size:clamp(24px,5vw,32px);color:var(--red);line-height:1.15}
+label.cam span{color:var(--mute);font-size:15px}
+label.cam input{position:absolute;opacity:0;width:1px;height:1px}
+.opt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0;font-size:15px;color:var(--mute)}
+.opt select{min-height:40px}
+.sum{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--pane);border-radius:12px;padding:12px 16px;margin-bottom:12px}
+.qed{display:grid;grid-template-columns:minmax(0,6em) 5em minmax(0,1fr) auto;gap:8px;align-items:start;padding:8px 0;border-bottom:1px solid var(--rule)}
+.qed input{width:100%}
+.card{border:1px solid var(--rule);border-radius:14px;padding:14px;margin:12px 0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;background:var(--bg)}
+.card.okd{border-color:color-mix(in srgb,var(--ok) 60%,transparent)}
+.card .ph{display:grid;gap:6px;align-content:start}
+.card .ph img{width:110px;height:140px;object-fit:cover;border-radius:8px;border:1px solid var(--rule)}
+.card .hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;justify-content:space-between}
+.card .hd input{flex:1 1 12em;font-weight:700;font-size:18px}
+.tot{font-family:"Reem Kufi",sans-serif;font-size:36px;color:var(--red);line-height:1;white-space:nowrap}
+.tot small{font-size:18px;color:var(--mute)}
+.st{color:var(--mute);font-size:15px}
+.st.err{color:var(--red)}
+.sq{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule)}
+.sq .why{grid-column:1/3;font-size:14px;color:var(--mute)}
+.step{display:flex;align-items:center;gap:4px}
+.step button{min-height:40px;width:40px;padding:0;font-size:20px;line-height:1}
+.step input{width:3.6em;text-align:center;font-weight:700;color:var(--red);font-size:18px;min-height:40px;padding:4px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid var(--rule);border-top-color:var(--red);border-radius:50%;animation:r 1s linear infinite;vertical-align:-3px}
+@keyframes r{to{transform:rotate(360deg)}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:12px;margin:8px 0 16px}
+.figs div{border-top:2px solid var(--ink);padding-top:6px}
+.figs b{display:block;font-family:"Reem Kufi",sans-serif;font-size:32px;line-height:1.1;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px;border-bottom:1px solid var(--rule);text-align:start;white-space:nowrap}
+th{background:var(--pane);font-weight:600}
+.num{text-align:center;font-variant-numeric:tabular-nums}
+td.low{color:var(--red);font-weight:700}
+.msg{min-height:1.5em;font-size:15px;color:var(--ok);margin-top:8px}
+.msg.err{color:var(--red)}
+.note{font-size:14px;color:var(--mute)}
+.ex{background:color-mix(in srgb,var(--blue) 10%,var(--bg));border-radius:10px;padding:10px 14px;font-size:15px;margin-top:10px}
+.hide{display:none!important}
+details{margin-top:18px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+@media(max-width:600px){.steps button{flex-direction:column;align-items:flex-start;gap:4px;font-size:14px}.card{grid-template-columns:minmax(0,1fr)}.card .ph{grid-auto-flow:column;justify-content:start}.card .ph img{width:84px;height:104px}.qed{grid-template-columns:minmax(0,1fr) 5em}.qed textarea,.qed button{grid-column:1/3}table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>صحِّحي <b>بالصورة</b></h1>
+  <p class="sub">صوّري الورقة، فيقرأ Claude الاسم والإجابات ويقترح الدرجات، وأنتِ تراجعين وتعتمدين.</p>
+
+  <nav class="steps" id="steps">
+    <button data-s="1"><i>١</i>الإجابة النموذجية</button>
+    <button data-s="2"><i>٢</i>صوّري الأوراق</button>
+    <button data-s="3"><i>٣</i>النتائج</button>
+  </nav>
+  <div id="exNote" class="ex hide">أنتِ ترين اختبارًا <b>مثالًا</b> بأسماء متخيَّلة. <button class="sm" id="startReal">ابدئي اختبارك الآن</button></div>
+
+  <section id="s1">
+    <p class="lead">صوّري ورقة الإجابة النموذجية (أو ورقة الأسئلة مع الإجابات)، فتُستخرج الأسئلة ودرجاتها وحدها.</p>
+    <label class="cam"><input type="file" id="keyFile" accept="image/*" multiple>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>
+      <b>صوّري الإجابة النموذجية</b><span>صفحة أو أكثر</span></label>
+    <div class="msg" id="keyMsg"></div>
+    <div class="opt"><label for="exName">اسم الاختبار</label><input id="exName" style="flex:1 1 14em"></div>
+    <h2 style="font-size:20px;margin-top:10px">الأسئلة <span class="note">(راجعيها، ويمكن كتابتها يدويًّا)</span></h2>
+    <div id="qs"></div>
+    <div class="acts"><button class="sm" id="addQ">+ سؤال</button></div>
+    <div class="acts"><button class="main" id="keyOk">تمّ، انتقلي إلى تصوير الأوراق ←</button></div>
+    <div class="msg" id="qMsg"></div>
+  </section>
+
+  <section id="s2" class="hide">
+    <div class="sum"><span id="keySum"></span><button class="sm" data-go="1">تعديل الإجابة</button></div>
+    <label class="cam"><input type="file" id="papFile" accept="image/*" capture="environment">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>
+      <b>صوّري ورقة طالب</b><span>تُفتح الكاميرا مباشرة</span></label>
+    <div class="acts" style="justify-content:center"><label class="sm" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--blue);border-radius:10px;color:var(--blue);font-weight:600;cursor:pointer">اختيار صور كثيرة من المعرض<input type="file" id="galFile" accept="image/*" multiple style="position:absolute;opacity:0;width:1px;height:1px"></label></div>
+    <div class="opt"><label for="pages">كل ورقة طالب تتكون من</label><select id="pages"><option>1</option><option>2</option><option>3</option><option>4</option></select><span>صفحة (تُصوَّر صفحاتها متتالية)</span></div>
+    <div class="msg" id="pendMsg"></div>
+    <div class="note">الصور لا تُحفظ، تُحفظ الدرجات بعد الاعتماد فقط. أبقي الصفحة مفتوحة حتى تُعتمد الأوراق.</div>
+    <div id="queue"></div>
+  </section>
+
+  <section id="s3" class="hide">
+    <div class="figs" id="figs"></div>
+    <div class="acts">
+      <button class="main" id="dl">تنزيل ملف Excel</button>
+      <button id="cp">نسخ الجدول</button>
+      <button id="more" data-go="2">تصوير أوراق أخرى</button>
+    </div>
+    <div class="msg" id="resMsg"></div>
+    <div class="scroll" style="margin-top:12px"><table id="tbl"></table></div>
+    <details><summary>اختبار آخر</summary>
+      <div class="opt"><label for="exSel">اختباراتك</label><select id="exSel"></select></div>
+      <div class="acts"><button id="newEx">+ اختبار جديد</button><button id="delEx">حذف هذا الاختبار</button></div>
+      <p class="note">تُحفظ النتائج في هذا المتصفح، وفي حسابك على Claude إن كنتِ مسجّلة الدخول. نزّلي ملف Excel بعد كل جلسة احتياطًا.</p>
+    </details>
+  </section>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const t=String(v??'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.').replace(',','.');return t===''?null:+t};
+const fmt=n=>n==null||isNaN(n)?'—':String(Math.round(n*100)/100);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const qn=n=>n===1?'سؤال واحد':n===2?'سؤالان':n<=10?n+' أسئلة':n+' سؤالًا';
+const say=(el,t,bad)=>{$(el).textContent=t;$(el).classList.toggle('err',!!bad)};
+const LS='photo-grading-v1';
+
+function sampleExam(){
+  const qs=[{l:'س1',max:4,key:'التقويم التكويني: تقويم مستمر أثناء التعلم لتحسينه، مثل الأسئلة الصفية'},{l:'س2',max:4,key:'الملاحظة: مشاهدة السلوك مباشرة. المقابلة: حوار موجّه بأسئلة'},{l:'س3',max:6,key:'ثلاث مزايا للاختبارات الموضوعية: الثبات، سرعة التصحيح، تغطية المحتوى'},{l:'س4',max:6,key:'خطوات بناء الاختبار: تحديد الأهداف، جدول المواصفات، كتابة الأسئلة، المراجعة'}];
+  const N=[['ريم الحربي',[4,3,5,4.5]],['سارة العتيبي',[3,2.5,4,3]],['نورة القحطاني',[2,1.5,3,2]],['لمى الشهري',[4,4,6,5.5]],['هيا الدوسري',[3.5,2,3,4]],['جود المطيري',[1,2,2.5,1.5]]];
+  return{id:'sample',sample:true,name:'اختبار قصير 1 (مثال)',qs,res:N.map(([name,sc])=>({id:uid(),name,sc})),upd:1};
+}
+let S;try{S=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){S=null}
+if(!S||!S.exams||!Object.keys(S.exams).length){const e=sampleExam();S={cur:e.id,exams:{[e.id]:e}}}
+if(!S.exams[S.cur])S.cur=Object.keys(S.exams)[0];
+const ex=()=>S.exams[S.cur];
+const maxSum=e=>e.qs.reduce((a,q)=>a+(+q.max||0),0);
+let pend=[],step=ex().res.length?3:ex().qs.length?2:1,draft=[],queue=[],busy=false,db=null,me=null,dirty=new Set(),saveT=null;
+
+function persist(id){
+  if(id&&S.exams[id])S.exams[id].upd=Date.now();
+  try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
+  if(id)dirty.add(id);clearTimeout(saveT);saveT=setTimeout(flush,1200);
+}
+async function flush(){
+  if(!db||!me)return;const col=db.collection('data/users/'+me);
+  for(const id of [...dirty]){dirty.delete(id);try{S.exams[id]?await col.doc(id).set({json:JSON.stringify(S.exams[id]),upd:S.exams[id].upd}):await col.doc(id).delete()}catch(e){}}
+}
+
+/* images */
+async function shrink(f){
+  const bm=await createImageBitmap(f),k=Math.min(1,1800/Math.max(bm.width,bm.height)),c=document.createElement('canvas');
+  c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+  return new Promise(r=>c.toBlob(r,'image/jpeg',.85));
+}
+async function ask(prompt,imgs){
+  const sample=await window.claude?.use?.('sample').catch(()=>null);
+  if(!sample)throw{code:'none'};
+  const r=await sample(prompt,{images:imgs,modelTier:'complex'});
+  const t=r.text||'',a=t.indexOf('{'),b=t.lastIndexOf('}');
+  return JSON.parse(a>=0?t.slice(a,b+1):'{}');
+}
+const errText=e=>e?.code==='none'?'القراءة بالصورة تعمل عند فتح الصفحة من claude.ai.':e?.code==='rate_limited'?'طلبات كثيرة، انتظري دقيقة ثم أعيدي.':e?.code==='not_granted'?'لم يُسمح بالاستعانة بـ Claude هنا.':'تعذّرت القراءة، جرّبي صورة أوضح.';
+
+/* step 1 */
+function drawQs(){
+  $('qs').innerHTML=draft.map((q,j)=>`<div class="qed"><input data-k="l" data-j="${j}" value="${esc(q.l)}" aria-label="اسم السؤال"><input data-k="max" data-j="${j}" inputmode="decimal" value="${esc(q.max??'')}" placeholder="الدرجة" aria-label="الدرجة العظمى"><textarea data-k="key" data-j="${j}" placeholder="الإجابة النموذجية أو نقاط التصحيح" aria-label="الإجابة النموذجية">${esc(q.key||'')}</textarea><button class="sm" data-del="${j}">حذف</button></div>`).join('')||'<p class="note">لا أسئلة بعد: صوّري الإجابة النموذجية أو أضيفي سؤالًا.</p>';
+}
+$('qs').addEventListener('input',ev=>{const t=ev.target;if(t.dataset.k)draft[+t.dataset.j][t.dataset.k]=t.value});
+$('qs').addEventListener('click',ev=>{const b=ev.target.closest('[data-del]');if(b){draft.splice(+b.dataset.del,1);drawQs()}});
+$('addQ').onclick=()=>{draft.push({l:'س'+(draft.length+1),max:'',key:''});drawQs()};
+$('keyFile').onchange=async ev=>{
+  const fs=[...ev.target.files];ev.target.value='';if(!fs.length)return;
+  $('keyMsg').innerHTML='<span class="spin"></span> جارٍ قراءة الإجابة النموذجية…';$('keyMsg').classList.remove('err');
+  try{
+    const imgs=await Promise.all(fs.map(shrink));
+    const j=await ask(`الصور المرفقة لورقة إجابة نموذجية أو ورقة أسئلة اختبار جامعي (عربية أو إنجليزية).
+استخرج كل سؤال: اسمه المختصر (مثل س1 أو س2-أ)، ودرجته العظمى إن كُتبت وإلا null، والإجابة النموذجية أو نقاط التصحيح باختصار واضح.
+إن كان للسؤال فروع بدرجات منفصلة فاجعل كل فرع سؤالًا مستقلًا.
+أجب بـ JSON فقط: {"name":"عنوان الاختبار إن وُجد","items":[{"l":"س1","max":4,"key":"..."}]}`,imgs);
+    const it=Array.isArray(j.items)?j.items:[];if(!it.length)throw{};
+    draft=it.map((x,k)=>({l:String(x.l||'س'+(k+1)).slice(0,20),max:x.max==null?'':String(num(x.max)??''),key:String(x.key||'')}));
+    if(j.name&&(!$('exName').value||ex().sample))$('exName').value=String(j.name).slice(0,80);
+    drawQs();say('keyMsg',`استُخرج ${qn(draft.length)}. راجعيها وأكملي أي درجة ناقصة.`);
+  }catch(e){say('keyMsg',errText(e),1)}
+};
+$('keyOk').onclick=()=>{
+  const qs=draft.map(q=>({l:String(q.l).trim()||'سؤال',max:num(q.max),key:String(q.key||'').trim()}));
+  if(!qs.length){say('qMsg','أضيفي سؤالًا واحدًا على الأقل.',1);return}
+  if(qs.some(q=>!(q.max>0))){say('qMsg','اكتبي الدرجة العظمى لكل سؤال.',1);return}
+  const e=ex();
+  if(e.res.length&&qs.length!==e.qs.length){e.res.forEach(r=>{r.sc=qs.map((q,j)=>r.sc[j]??null)})}
+  e.qs=qs;e.name=$('exName').value.trim()||e.name||'اختبار';persist(e.id);say('qMsg','');go(2);
+};
+
+/* step 2: queue */
+const onPap=async ev=>{
+  let fs=[...ev.target.files];ev.target.value='';if(!fs.length)return;
+  fs.sort((a,b)=>a.lastModified-b.lastModified||a.name.localeCompare(b.name));
+  const n=+$('pages').value;pend.push(...fs);
+  while(pend.length>=n){const grp=pend.splice(0,n);const it={id:uid(),files:grp,imgs:[],urls:grp.map(f=>URL.createObjectURL(f)),st:'wait',name:'',sc:[],why:[]};queue.push(it);addCard(it)}
+  $('pendMsg').textContent=pend.length?`صُوّرت الصفحة ${pend.length} من ${n} لهذه الورقة، صوّري الصفحة التالية.`:'';
+  pump();
+};
+$('pages').onchange=()=>{pend=[];$('pendMsg').textContent=''};$('papFile').onchange=onPap;$('galFile').onchange=onPap;
+async function pump(){
+  if(busy)return;const it=queue.find(q=>q.st==='wait');if(!it)return;
+  busy=true;it.st='busy';drawCard(it);
+  const e=ex();
+  try{
+    if(!it.imgs.length)it.imgs=await Promise.all(it.files.map(shrink));
+    const spec=e.qs.map((q,j)=>`${j+1}) ${q.l}، الدرجة العظمى ${q.max}${q.key?'، الإجابة النموذجية: '+q.key:''}`).join('\n');
+    const j=await ask(`أنت مساعد تصحيح لأستاذة جامعية. الصور صفحات ورقة طالب واحد مكتوبة بخط اليد.
+1) اقرأ اسم الطالب أو رقمه كما كُتب على الورقة (إن لم يوجد فاتركه فارغًا).
+2) الأسئلة:
+${spec}
+لكل سؤال اقرأ إجابة الطالب وقارنها بالإجابة النموذجية، واقترح درجة بين 0 والدرجة العظمى بخطوات 0.5. كن منصفًا: امنح درجة جزئية للإجابة الصحيحة جزئيًا. إن لم تجد إجابة السؤال فالدرجة 0 وسبب ذلك. إن تعذّرت القراءة فالدرجة null.
+أجب بـ JSON فقط: {"student":"...","items":[{"q":1,"score":3.5,"why":"سبب قصير جدًا"}]}`,it.imgs);
+    const items=Array.isArray(j.items)?j.items:[];
+    it.name=String(j.student||'').slice(0,80);
+    it.sc=e.qs.map((q,k)=>{const x=items.find(o=>+o.q===k+1)||items[k]||{};const v=num(x.score);return v==null||isNaN(v)?null:Math.min(q.max,Math.max(0,Math.round(v*2)/2))});
+    it.why=e.qs.map((q,k)=>{const x=items.find(o=>+o.q===k+1)||items[k]||{};return String(x.why||'')});
+    it.st='ready';
+  }catch(err){it.st='err';it.err=errText(err);if(err?.code==='rate_limited'){busy=false;drawCard(it);return}}
+  busy=false;drawCard(it);pump();
+}
+function addCard(it){const d=document.createElement('div');d.className='card';d.id='c'+it.id;$('queue').append(d);drawCard(it)}
+function drawCard(it){
+  const d=$('c'+it.id);if(!d)return;const e=ex(),m=maxSum(e);
+  d.classList.toggle('okd',it.st==='done');
+  const ph=`<div class="ph">${it.urls.map((u,i)=>`<img src="${u}" alt="صفحة ${i+1}">`).join('')}</div>`;
+  if(it.st==='wait'||it.st==='busy'){d.innerHTML=ph+`<div><div class="st">${it.st==='busy'?'<span class="spin"></span> جارٍ القراءة…':'في الانتظار…'}</div></div>`;return}
+  if(it.st==='err'){d.innerHTML=ph+`<div><div class="st err">${esc(it.err)}</div><div class="acts"><button class="sm" data-a="retry">إعادة المحاولة</button><button class="sm" data-a="drop">إزالة</button></div></div>`;return}
+  if(it.st==='done'){d.innerHTML=ph+`<div class="hd"><b>${esc(it.name)}</b><span class="tot">${fmt(it.sc.reduce((a,v)=>a+(v||0),0))}<small> / ${fmt(m)}</small></span><span class="st" style="color:var(--ok)">اعتُمدت ✓</span></div>`;return}
+  const dup=ex().res.some(r=>r.name&&r.name===it.name);
+  d.innerHTML=ph+`<div><div class="hd"><input data-a="name" value="${esc(it.name)}" placeholder="اسم الطالب" aria-label="اسم الطالب"><span class="tot" data-t>${fmt(it.sc.reduce((a,v)=>a+(v||0),0))}<small> / ${fmt(m)}</small></span></div>
+  <div class="st err" data-dup>${dup?'هذا الاسم مُصحَّح من قبل في هذا الاختبار.':''}</div>
+  ${e.qs.map((q,k)=>`<div class="sq"><span><b>${esc(q.l)}</b> <span class="note">من ${fmt(q.max)}</span></span><span class="step"><button data-a="dn" data-k="${k}" aria-label="أنقص">−</button><input data-a="sc" data-k="${k}" inputmode="decimal" value="${it.sc[k]??''}" aria-label="درجة ${esc(q.l)}"><button data-a="up" data-k="${k}" aria-label="زد">+</button></span>${it.why[k]?`<span class="why">${esc(it.why[k])}</span>`:''}</div>`).join('')}
+  <div class="acts"><button class="main" data-a="ok">اعتماد ✓</button><button class="sm" data-a="drop">تجاهل الورقة</button></div><div class="st err" data-m></div></div>`;
+}
+const itemOf=el=>queue.find(q=>'c'+q.id===el.closest('.card')?.id);
+function retot(it,d){d.querySelector('[data-t]').innerHTML=`${fmt(it.sc.reduce((a,v)=>a+(v||0),0))}<small> / ${fmt(maxSum(ex()))}</small>`}
+$('queue').addEventListener('click',ev=>{
+  const b=ev.target.closest('button[data-a]');if(!b)return;const it=itemOf(b),d=b.closest('.card'),a=b.dataset.a;if(!it)return;
+  if(a==='up'||a==='dn'){const k=+b.dataset.k,mx=ex().qs[k].max,v=Math.min(mx,Math.max(0,(it.sc[k]??0)+(a==='up'?.5:-.5)));it.sc[k]=v;d.querySelector(`input[data-k="${k}"]`).value=fmt(v);retot(it,d)}
+  else if(a==='retry'){it.st='wait';drawCard(it);pump()}
+  else if(a==='drop'){queue=queue.filter(q=>q!==it);d.remove()}
+  else if(a==='ok'){
+    const e=ex();if(it.sc.some(v=>v==null)){d.querySelector('[data-m]').textContent='أكملي درجة كل سؤال قبل الاعتماد.';return}
+    if(!it.name.trim()){d.querySelector('[data-m]').textContent='اكتبي اسم الطالب.';d.querySelector('[data-a=name]').focus();return}
+    if(e.sample){e.sample=false;e.res=[];e.name=e.name.replace(' (مثال)','')}
+    e.res.push({id:it.id,name:it.name.trim(),sc:[...it.sc]});persist(e.id);it.st='done';drawCard(it);$('exNote').classList.add('hide');stepsUI();
+  }
+});
+$('queue').addEventListener('input',ev=>{
+  const t=ev.target,it=itemOf(t);if(!it)return;const d=t.closest('.card');
+  if(t.dataset.a==='name'){it.name=t.value;d.querySelector('[data-dup]').textContent=ex().res.some(r=>r.name===t.value.trim())?'هذا الاسم مُصحَّح من قبل في هذا الاختبار.':''}
+  if(t.dataset.a==='sc'){const k=+t.dataset.k,v=num(t.value),mx=ex().qs[k].max;if(v==null||isNaN(v)||v<0||v>mx){it.sc[k]=null;t.style.borderColor='var(--red)'}else{it.sc[k]=v;t.style.borderColor=''}retot(it,d)}
+});
+
+/* step 3 */
+function rows(){const e=ex(),m=maxSum(e);return[['#','الطالب',...e.qs.map(q=>`${q.l} (${q.max})`),`المجموع (${m})`,'النسبة %'],...e.res.map((r,i)=>{const t=r.sc.reduce((a,v)=>a+(v||0),0);return[i+1,r.name,...r.sc.map(v=>v??''),t,Math.round(t/m*100)]})]}
+function drawRes(){
+  const e=ex(),m=maxSum(e),pc=e.res.map(r=>r.sc.reduce((a,v)=>a+(v||0),0)/m*100);
+  const avg=pc.length?pc.reduce((a,b)=>a+b,0)/pc.length:null;
+  const qa=e.qs.map((q,j)=>{const v=e.res.map(r=>r.sc[j]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length/q.max*100:null});
+  const hard=qa.map((v,j)=>[v,j]).filter(x=>x[0]!=null).sort((a,b)=>a[0]-b[0])[0];
+  $('figs').innerHTML=[[pc.length,'ورقة مصحّحة'],[avg==null?'—':Math.round(avg)+'%','المتوسط'],[pc.length?pc.filter(p=>p>=50).length:'—','ناجح (50% فأكثر)'],[hard?esc(e.qs[hard[1]].l):'—',hard?'أصعب سؤال، متوسطه '+Math.round(hard[0])+'%':'أصعب سؤال']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+  $('tbl').innerHTML=e.res.length?`<thead><tr><th class="num">#</th><th>الطالب</th>${e.qs.map(q=>`<th class="num">${esc(q.l)}</th>`).join('')}<th class="num">المجموع / ${fmt(m)}</th><th class="num">%</th><th></th></tr></thead><tbody>`+e.res.map((r,i)=>{const t=r.sc.reduce((a,v)=>a+(v||0),0),p=Math.round(t/m*100);return`<tr><td class="num">${i+1}</td><td>${esc(r.name)}</td>${r.sc.map(v=>`<td class="num">${fmt(v)}</td>`).join('')}<td class="num"><b>${fmt(t)}</b></td><td class="num${p<50?' low':''}">${p}</td><td><button class="sm" data-rm="${esc(r.id)}" aria-label="حذف ${esc(r.name)}">حذف</button></td></tr>`}).join('')+'</tbody>':'<tbody><tr><td class="note">لا نتائج بعد: صوّري أول ورقة.</td></tr></tbody>';
+  $('exSel').innerHTML=Object.values(S.exams).sort((a,b)=>b.upd-a.upd).map(x=>`<option value="${esc(x.id)}"${x.id===S.cur?' selected':''}>${esc(x.name)}</option>`).join('');
+}
+$('tbl').addEventListener('click',ev=>{const b=ev.target.closest('[data-rm]');if(!b)return;if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='تأكيد';return}const e=ex();e.res=e.res.filter(r=>r.id!==b.dataset.rm);persist(e.id);drawRes()});
+$('dl').onclick=async()=>{
+  const csv='﻿'+rows().map(r=>r.map(v=>{v=String(v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n');
+  const d=await window.claude?.use?.('downloads').catch(()=>null);if(!d){say('resMsg','التنزيل غير متاح هنا، استخدمي «نسخ الجدول».',1);return}
+  try{await d.save({filename:ex().name.replace(/[\\/:*?"<>|]/g,'-')+'.csv',data:csv});say('resMsg','تم التنزيل.')}catch(e){say('resMsg',e?.code==='declined'?'أُلغي التنزيل.':'تعذّر التنزيل، استخدمي «نسخ الجدول».',e?.code!=='declined')}
+};
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(rows().map(r=>r.join('\t')).join('\n'));say('resMsg','نُسخ الجدول، الصقيه في Excel.')}catch(e){say('resMsg','لم يسمح المتصفح بالنسخ.',1)}};
+function fresh(){const e={id:uid(),name:'اختبار جديد',qs:[],res:[],upd:Date.now()};S.exams[e.id]=e;S.cur=e.id;if(S.exams.sample)delete S.exams.sample;persist(e.id);queue=[];$('queue').innerHTML='';go(1)}
+$('newEx').onclick=fresh;$('startReal').onclick=fresh;
+$('exSel').onchange=ev=>{S.cur=ev.target.value;persist(null);queue=[];$('queue').innerHTML='';go(3)};
+$('delEx').onclick=()=>{const b=$('delEx');if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='اضغطي مرة أخرى للتأكيد';setTimeout(()=>{b.dataset.c='';b.textContent='حذف هذا الاختبار'},4000);return}
+  const id=S.cur;delete S.exams[id];dirty.add(id);b.dataset.c='';b.textContent='حذف هذا الاختبار';if(!Object.keys(S.exams).length){fresh();return}S.cur=Object.keys(S.exams)[0];persist(null);flush();go(3)};
+
+/* shell */
+function stepsUI(){const e=ex();document.querySelectorAll('#steps button').forEach(b=>{const s=+b.dataset.s;b.classList.toggle('on',s===step);b.classList.toggle('done',s!==step&&(s===1?e.qs.length>0:s===2?e.res.length>0:false))});$('exNote').classList.toggle('hide',!e.sample)}
+function go(s){
+  const e=ex();if(s>1&&!e.qs.length)s=1;step=s;
+  [1,2,3].forEach(k=>$('s'+k).classList.toggle('hide',k!==s));
+  if(s===1){draft=e.qs.map(q=>({...q,max:String(q.max)}));$('exName').value=e.name==='اختبار جديد'?'':e.name;drawQs()}
+  if(s===2)$('keySum').textContent=`${e.name} · ${qn(e.qs.length)} · المجموع ${fmt(maxSum(e))}`;
+  if(s===3)drawRes();
+  stepsUI();
+}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)go(+b.dataset.go)});
+$('steps').addEventListener('click',ev=>{const b=ev.target.closest('[data-s]');if(b)go(+b.dataset.s)});
+go(step);
+
+(async()=>{try{
+  const d=await window.claude?.use?.('db'),u=await window.claude?.use?.('user');if(!d||!u)return;const id=await u.id();if(!id)return;db=d;me=id;
+  const snap=await d.collection('data/users/'+id).get();if(snap.metadata?.fromCache&&!snap.docs.length)return;
+  let ch=false;
+  for(const s of snap.docs){try{const x=JSON.parse(s.data().json),mine=S.exams[x.id];if(!mine||(x.upd||0)>(mine.upd||0)){S.exams[x.id]=x;ch=true}else if(mine.upd>(x.upd||0))dirty.add(x.id)}catch(e){}}
+  Object.values(S.exams).forEach(x=>{if(!x.sample&&!snap.docs.some(s=>s.id===x.id))dirty.add(x.id)});
+  if(ch){if(S.exams.sample&&Object.keys(S.exams).length>1){delete S.exams.sample;S.cur=Object.values(S.exams).sort((a,b)=>b.upd-a.upd)[0].id}try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}if(!queue.length)go(ex().res.length?3:ex().qs.length?2:1)}
+  flush();
+}catch(e){}})();
+}
+</script>
+</body>
+</html>
