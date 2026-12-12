@@ -4,31 +4,46 @@
 <meta charset="utf-8">
 <title>Third Intermediate – Monthly Exam</title>
 <style>
-  @page { size: A4; margin: 12mm 15mm 10mm 15mm; }
+  @page { size: A4; margin: 0; }
   * { box-sizing: border-box; }
-  body { font-family: "Times New Roman", "Liberation Serif", Times, serif; font-size: 12pt; line-height: 1.28; margin: 0; color: #000; }
-  .header { display: flex; justify-content: space-between; font-weight: bold; font-style: italic; font-size: 14pt; text-decoration: underline; border-bottom: 1.5px solid #000; padding-bottom: 1px; margin-bottom: 6px; }
-  .q { font-weight: bold; font-style: italic; display: flex; justify-content: space-between; margin: 7px 0 2px; }
-  ol { margin: 0; padding-left: 34px; }
-  ol li { margin: 0; }
-  ol.paren { list-style: none; counter-reset: n; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Times New Roman", "Liberation Serif", Times, serif; font-size: 11pt; line-height: 1.17; color: #000; }
+  .page { width: 210mm; height: 297mm; padding: 8mm 13mm 6mm 13mm; display: flex; flex-direction: column; overflow: hidden; }
+
+  .header { display: flex; justify-content: space-between; font-weight: bold; font-style: italic; font-size: 14pt; text-decoration: underline; margin-bottom: 3px; }
+  .q { font-weight: bold; font-style: italic; display: flex; justify-content: space-between; align-items: baseline; margin: 4px 0 1px; }
+  .q .m { white-space: nowrap; padding-left: 8px; }
+
+  ol.paren { list-style: none; counter-reset: n; margin: 0; padding-left: 30px; }
   ol.paren > li { counter-increment: n; position: relative; }
-  ol.paren > li::before { content: counter(n) ") "; position: absolute; left: -22px; }
-  .passage-box { border: 1px dashed #777; height: 52mm; margin: 3px 0 4px; }
+  ol.paren > li::before { content: counter(n) ") "; position: absolute; left: -20px; }
+  ol.two { columns: 2; column-gap: 8mm; }
+  ol.two > li { break-inside: avoid; }
+
+  .passage-box { flex: 1 1 auto; border: 1px dashed #888; margin: 2px 0 2px; min-height: 50mm; }
+
+  .match { padding-left: 14px; margin: 1px 0; }
+  .match b { font-style: italic; display: inline-block; width: 58px; }
+  .match span { display: inline-block; margin-right: 18px; }
+  .words { text-align: center; font-size: 13pt; margin: 1px 0 2px; }
+  .words i { font-weight: bold; }
+  .sentence { text-align: center; margin: 2px 0; font-size: 12.5pt; }
   .tf { font-weight: bold; font-style: italic; }
-  .footer { text-align: right; font-family: "Monotype Corsiva", "URW Chancery L", cursive; font-style: italic; color: #2f5496; font-size: 16pt; margin-top: 4px; }
+
+  .footer { text-align: right; font-family: "Monotype Corsiva", "URW Chancery L", "Liberation Serif", serif; font-style: italic; color: #2f5496; font-size: 15pt; margin-top: 2px; }
 </style>
 </head>
 <body>
+<div class="page">
 
 <div class="header"><span>Third Intermediate</span><span>Monthly Exam</span><span>December 2026</span></div>
 
-<!-- Q1 -->
-<div class="q"><span>Q1\ A) Read the text carefully, then answer the questions:</span><span>(10 m.)</span></div>
+<!-- ================= Q1 ================= -->
+<div class="q"><span>Q1\ A) Read the text carefully, then answer the questions:</span><span class="m">(10 m.)</span></div>
 <div class="passage-box"></div>
 
-<div class="q"><span>B) Answer the following questions using the information from your text-book:</span><span></span></div>
-<ol class="paren">
+<div class="q"><span>B) Answer the following questions using the information from your text-book:</span></div>
+<ol class="paren two">
   <li>What did the Bedouin live on before falconry?</li>
   <li>Why haven’t too many birds been killed?</li>
   <li>Which animal is faster than any other living thing?</li>
@@ -36,8 +51,63 @@
   <li>When did the Bedouin learn to catch falcons?</li>
 </ol>
 
-<!-- Q2 / Q3 / Q4 will be added here -->
+<!-- ================= Q2 ================= -->
+<div class="q"><span>Q2\ A) Do as required:</span><span class="m">(5 m.)</span></div>
+<ol class="paren">
+  <li>If I (find) a baby bird, I would leave it. (correct)</li>
+  <li>be / Iraq / jackals / seen / in / can. (order the sentence)</li>
+  <li>An elephant is bigger than a giraffe. (rewrite the sentence using: as … as)</li>
+  <li>A camel can’t (race) without a rider. (correct – passive)</li>
+  <li>I hate spiders. (Disagree)</li>
+</ol>
+
+<div class="q"><span>B) Choose the correct answer:</span><span class="m">(5 m.)</span></div>
+<ol class="paren">
+  <li>---------- I get the cheapest? (Would / Shall)</li>
+  <li>My favourite stories are comedies. ---------- (So do I / So am I)</li>
+  <li>At Eid, we give presents to (us / our) friends.</li>
+  <li>If it rains, we (will stay / would stay) at home.</li>
+  <li>Hilla is greener than ---------- be. (used to / it used to)</li>
+</ol>
+
+<!-- ================= Q3 ================= -->
+<div class="q"><span>Q3\ A) Match the words in list (A) with the suitable words in list (B):</span><span class="m">(5 m.)</span></div>
+<div class="match"><b>List (A):</b><span>1) spend</span><span>2) have</span><span>3) borrow</span><span>4) go</span><span>5) write</span></div>
+<div class="match"><b>List (B):</b><span>a) a letter</span><span>b) the morning</span><span>c) to the cinema</span><span>d) a picnic</span><span>e) a book</span></div>
+
+<div class="q"><span>B) Choose the words from the list below to complete the sentences:</span><span class="m">(5 m.)</span></div>
+<div class="words"><i>[</i> show &nbsp;–&nbsp; horror &nbsp;–&nbsp; clumsy &nbsp;–&nbsp; review &nbsp;–&nbsp; profit <i>]</i></div>
+<ol class="paren">
+  <li>Always having silly accidents --------------.</li>
+  <li>A business’s money after expenses --------------.</li>
+  <li>Your opinion and facts about a book, film or play --------------.</li>
+  <li>To exhibit or display --------------.</li>
+  <li>A scary book, film or play --------------.</li>
+</ol>
+
+<div class="q"><span>C) Re-write the following sentence using capital letters and punctuation marks:</span><span class="m">(5 m.)</span></div>
+<div class="sentence">reem cant go with her sister nadia to arbil next week</div>
+
+<!-- ================= Q4 ================= -->
+<div class="q"><span>Q4\ A) Answer the following questions (Story time):</span><span class="m">(10 m.)</span></div>
+<ol class="paren">
+  <li>Why did the merchant give his riches to his sons?</li>
+  <li>What did the merchant give to his three sons?</li>
+  <li>What challenge did Karam overcome?</li>
+  <li>Why was Karam lucky after his accident?</li>
+  <li>Karam did well academically when he returned to school. <span class="tf">(T \ F)</span></li>
+</ol>
+
+<div class="q"><span>B) Write the missing words:</span><span class="m">(5 m.)</span></div>
+<ol class="paren two">
+  <li>cold , colder ; useful , ------------.</li>
+  <li>The opposite of safe is ------------.</li>
+  <li>play , played ; think , ------------.</li>
+  <li>go , gone ; build , ------------.</li>
+  <li>book , books ; city , ------------.</li>
+</ol>
 
 <div class="footer">Best wishes</div>
+</div>
 </body>
 </html>
