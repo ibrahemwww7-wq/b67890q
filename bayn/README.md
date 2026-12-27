@@ -22,4 +22,4 @@
 - يستطيع صاحب الحساب أن يستدل على أوقات الوصول من سجل التنفيذ ومن سجل إصدارات الجدول.
 - لا تتحقق المنصة من أن الكاتب من الدفعة. كل من معه الرابط يستطيع الإرسال، والمراجعة هي الحاجز.
 
-الخطوط: Alexandria و IBM Plex Sans Arabic، وكلاهما برخصة SIL OFL 1.1 (`fonts/OFL-alexandria.txt` و `fonts/OFL-plex.txt`).
+الخطوط: Changa للعناوين و Tajawal للنصوص، وكلاهما برخصة SIL OFL 1.1 (`fonts/OFL-changa.txt` و `fonts/OFL-tajawal.txt`).

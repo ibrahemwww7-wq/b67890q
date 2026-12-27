@@ -3,26 +3,28 @@
 <head>
 <meta charset="utf-8">
 <title>بين الأطباء</title>
-<meta name="claude:search" content="بين الأطباء: منصة حوار مكتوب بلا أسماء لأطباء دفعة واحدة. يقرأ الزائر مشاركات زملائه حول موضوع الأسبوع، ويكتب مشاركته أو رده، ثم تمر على مراجعة قبل نشرها. فيها ميثاق للنقد وواجهة للمراجع. لوحة نقاش مجهولة أو منتدى صغير، بألوان ليلية غامقة، وسماعة طبية حمراء تحيط بسؤال الأسبوع، ورموز السجل الطبي الإنجليزية على المشاركات.">
+<meta name="claude:search" content="بين الأطباء: منصة حوار مكتوب بلا أسماء لأطباء دفعة واحدة. يقرأ الزائر مشاركات زملائه حول موضوع الأسبوع، ويكتب مشاركته أو رده، ثم تمر على مراجعة قبل نشرها. فيها ميثاق للنقد وواجهة للمراجع. لوحة نقاش مجهولة أو منتدى صغير، بأصفر مشمس وبترولي، وسماعة طبية تحيط بسؤال الأسبوع، ورموز السجل الطبي الإنجليزية على المشاركات.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="حوار أطباء دفعة 25، طب البصرة. بلا أسماء.">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#0b1022">
+<meta name="theme-color" content="#ffcb45">
 <style>
-@font-face{font-family:Alexandria;src:url(fonts/alexandria-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:Alexandria;src:url(fonts/alexandria-arabic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+60C,U+61B,U+61F,U+621-63A,U+640-656,U+660-671,U+67E,U+686,U+698,U+6A4,U+6A9,U+6AF,U+6CC}
-@font-face{font-family:"Plex Arabic";src:url(fonts/plex-latin.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Plex Arabic";src:url(fonts/plex-arabic.woff2) format("woff2");font-display:swap;unicode-range:U+60C,U+61B,U+61F,U+621-63A,U+640-656,U+660-671,U+67E,U+686,U+698,U+6A4,U+6A9,U+6AF,U+6CC}
-/* لوحة غامقة واحدة في كل الأوضاع: حبر ليلي، وأحمر أنبوب السماعة، وأزرق ثلجي للإنجليزية */
-:root{color-scheme:dark;
-  --bg:#0b1022;--panel:#151c3a;--raise:#232d57;--ink:#eff3ff;--soft:#aab6d8;--line:#303c70;
-  --red:#d3233d;--tube:#e2364f;--shine:#ff98a5;--wine:#560d23;--ice:#b9ddff;--err:#ffa3ad;
-  --opinion:#8fd0ff;--witness:#7ce3cb;--heard:#ffc48a;--question:#cdbbff;
-  --head:Alexandria,Tahoma,"Segoe UI",sans-serif;--side:18px}
+@font-face{font-family:Changa;src:url(fonts/changa-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Changa;src:url(fonts/changa-arabic.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+60C,U+61B,U+61F,U+621-63A,U+640-656,U+660-671,U+67E,U+686,U+698,U+6A4,U+6A9,U+6AF,U+6CC}
+@font-face{font-family:Tajawal;src:url(fonts/tajawal-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Tajawal;src:url(fonts/tajawal-arabic.woff2) format("woff2");font-display:swap;unicode-range:U+60C,U+61B,U+61F,U+621-63A,U+640-656,U+660-671,U+67E,U+686,U+698,U+6A4,U+6A9,U+6AF,U+6CC}
+/* «جولة الصباح»: لوحة فاتحة واحدة في كل الأوضاع. أصفر الشمس للرأس، وبترولي للسماعة والأزرار والميثاق */
+:root{color-scheme:light;
+  --bg:#fffdf5;--hero:#ffcb45;--hink:#0c2f39;--hsoft:#3d4227;--hice:#0d4a5a;
+  --panel:#fff;--raise:#fff0c6;--ink:#0c2f39;--soft:#51605f;--line:#f1dfae;
+  --tube:#0e5a6b;--shine:#9ad5df;--btn:#0e5a6b;--band:#0c3f4c;--bandice:#ffdc82;--ice:#0d5d70;--err:#b3261e;
+  --opinion:#0a5a9c;--witness:#0a6b58;--heard:#944200;--question:#6236b8;
+  --s1:#8fa0c0;--s2:#6b7da3;--s3:#46567c;
+  --head:Changa,Tahoma,"Segoe UI",sans-serif;--side:18px}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:16px;background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.75 "Plex Arabic",Tahoma,"Segoe UI",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.7 Tajawal,Tahoma,"Segoe UI",sans-serif;overflow-x:clip}
 .in{max-width:760px;margin-inline:auto;padding-inline:var(--side)}
 h1,h2,h3,p{margin:0}
 h1,h2,h3,b,legend,label.f,summary,button{font-family:var(--head);font-weight:600}
@@ -35,12 +37,12 @@ a{color:var(--ice)}
 button,textarea,input{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border:0;border-radius:12px;padding:8px 18px;background:var(--raise);color:var(--ink);font:500 15px/1.5 var(--head)}
 button:disabled{opacity:.55;cursor:default}
-button.go{background:var(--red);color:#fff;font-weight:600}
+button.go{background:var(--btn);color:#fff;font-weight:600}
 button.main{background:var(--ice);color:var(--bg);font-weight:600}
 button.text{background:none;color:var(--ice);padding-inline:0;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
-@media(hover:hover){button:not(:disabled):hover{filter:brightness(1.14)}}
+@media(hover:hover){button:not(:disabled):hover{filter:brightness(.95)}button.go:not(:disabled):hover,button.main:not(:disabled):hover{filter:brightness(1.15)}}
 :focus-visible{outline:3px solid var(--ice);outline-offset:3px}
-textarea,input[type=text],input[type=password]{width:100%;background:var(--bg);border:1.5px solid #6675ad;border-radius:12px;padding:12px 14px;font-size:16px}
+textarea,input[type=text],input[type=password]{width:100%;background:var(--bg);border:1.5px solid #7d8f8e;border-radius:12px;padding:12px 14px;font-size:16px}
 textarea{min-height:150px;resize:vertical;line-height:1.75}
 ::placeholder{color:var(--soft);opacity:1}
 input[type=checkbox]{width:20px;height:20px;accent-color:var(--ice)}
@@ -53,12 +55,14 @@ label.f{display:block;font-size:15px;margin-bottom:6px}
 #demo a{padding-block:10px;flex:none}
 
 /* السماعة: رأسها فوق السؤال، وأنبوبها إطار السؤال، وقرصها تحته */
-#read header{padding-block:16px 0;position:relative}
-.batch{font-size:14px;color:var(--soft)}
+#read header{padding-block:16px 1px;background:var(--hero)}
+.lift{position:relative;isolation:isolate}
+.lift::before{content:"";position:absolute;z-index:-1;top:-1px;left:50%;translate:-50%;width:100vw;height:97px;background:var(--hero)}
+.batch{font-size:14px;color:var(--hsoft)}
 .batch .en{color:inherit;font-weight:400}
-.mark{width:fit-content;font-size:clamp(36px,11vw,82px);font-weight:800;line-height:1.35;margin-top:clamp(18px,6vw,34px);white-space:nowrap}
-.mark .en{display:block;font-size:.715em;line-height:1.2;direction:ltr;text-align:justify;text-align-last:justify}
-.sub{color:var(--soft);margin-block:12px 26px}
+.mark{width:fit-content;font-size:clamp(45px,13.7vw,102px);font-weight:700;color:var(--hink);line-height:1.35;margin-top:clamp(18px,6vw,34px);white-space:nowrap}
+.mark .en{display:block;color:var(--hice);font-size:.671em;line-height:1.2;direction:ltr;text-align:justify;text-align-last:justify}
+.sub{color:var(--hsoft);margin-block:12px 26px}
 .ask{position:relative;background:var(--panel);border:10px solid var(--tube);border-radius:38px;padding:18px 18px 20px}
 .ask::before{content:"";position:absolute;inset:-8px;border:2px solid var(--shine);border-radius:36px;opacity:.75;pointer-events:none}
 .ask svg{position:absolute;pointer-events:none;overflow:visible}
@@ -73,10 +77,10 @@ label.f{display:block;font-size:15px;margin-bottom:6px}
 .safe b,.safe .en{display:block;font-size:17px;text-align:right}
 
 .tabs{display:flex;gap:8px;overflow-x:auto;padding-block:14px 4px;scrollbar-width:none}
-.tabs button{flex:none;font-size:14px;padding-inline:15px;background:var(--panel)}
-.tabs button[aria-pressed=true]{background:var(--ice);color:var(--bg);font-weight:600}
+.tabs button{flex:none;font-size:14px;padding-inline:15px;background:var(--panel);border:1.5px solid var(--line)}
+.tabs button[aria-pressed=true]{background:var(--ice);border-color:var(--ice);color:var(--bg);font-weight:600}
 .opinion{--c:var(--opinion)}.witness{--c:var(--witness)}.heard{--c:var(--heard)}.question{--c:var(--question)}
-article,.card{background:var(--panel);border-radius:22px;padding:16px 18px 8px;margin-top:14px}
+article,.card{background:var(--panel);border:1.5px solid var(--line);border-radius:22px;padding:16px 18px 8px;margin-top:14px}
 .meta{display:flex;justify-content:space-between;gap:12px;font-size:14px;line-height:1.6;color:var(--soft)}
 .meta b{display:block;color:var(--c,var(--ink));font-size:17px}
 .note{flex:none;text-align:left;font-family:var(--head);color:var(--c);line-height:1.6;font-size:13px}
@@ -85,7 +89,7 @@ article,.card{background:var(--panel);border-radius:22px;padding:16px 18px 8px;m
 .gone{color:var(--soft);margin-block:6px}
 .replies{margin-block:12px 6px;display:grid;gap:8px}
 .replies>div{background:var(--raise);border-radius:6px 16px 16px 16px;padding:12px 16px}
-.replies .meta{color:#c0cae8}
+.replies .meta{color:var(--soft)}
 .replies .note strong{font-size:22px}
 .replies .body{margin-block:6px 0;font-size:16px}
 .since{display:flex;align-items:center;gap:12px;margin-top:22px;color:var(--soft);font-size:14px}
@@ -99,20 +103,20 @@ summary::after{content:"";width:8px;height:8px;border:solid;border-width:0 2px 2
 #mine ul{margin:0;padding:0;list-style:none}
 #mine li{padding-block:4px}
 
-.pulse{height:74px;margin-top:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='74' fill='none' stroke='%23e2364f' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M0 48h62q10-15 20 0h16l7 7 13-49 14 64 9-22h18q14-21 28 0h73'/%3E%3C/svg%3E") center/260px 74px repeat-x}
-.about{background:var(--wine);padding-block:34px 110px}
+.pulse{height:74px;margin-top:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='74' fill='none' stroke='%230e5a6b' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M0 48h62q10-15 20 0h16l7 7 13-49 14 64 9-22h18q14-21 28 0h73'/%3E%3C/svg%3E") center/260px 74px repeat-x}
+.about{background:var(--band);color:#fff;padding-block:34px 110px}
 .about .big{display:block;direction:ltr;text-align:left;color:#fff;font-size:clamp(34px,10vw,66px);line-height:1.12;margin-block:22px 20px}
-.about .sign .en,.about .end .en{color:#ffc9d0}
+.about .sign .en,.about .end .en{color:var(--bandice)}
 .about ol{margin:0;padding-inline-start:26px}
-.about li{padding-block:7px}.about li::marker{color:#ffc9d0;font-family:var(--head);font-weight:600}
+.about li{padding-block:7px}.about li::marker{color:var(--bandice);font-family:var(--head);font-weight:600}
 .about .end{margin-top:24px;padding-top:20px;border-top:1px solid #ffffff3d}
 .about .end .en{display:block;direction:ltr;text-align:left;font-size:16px;margin-top:4px}
 #bar{position:fixed;inset-inline:0;bottom:0;padding:10px var(--side) calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
 #bar button{display:block;width:100%;max-width:724px;margin-inline:auto;min-height:52px;border-radius:18px;font-size:17px}
 
-#review header{background:var(--panel)}
+#review header{background:var(--hero);color:var(--hink)}
 dialog{width:min(640px,100%);max-width:100%;max-height:100dvh;border:0;padding:0;background:var(--panel);color:var(--ink);border-radius:28px;overflow-y:auto}
-dialog::backdrop{background:#04071299}
+dialog::backdrop{background:#0c2f39b3}
 dialog form{padding:18px 18px 24px;display:grid;gap:16px}
 dialog .top{display:flex;align-items:center;gap:12px}
 dialog .top .sign{flex:1;font-size:19px}
@@ -144,17 +148,17 @@ fieldset{border:0;margin:0;padding:0}legend{font-size:15px;padding:0;margin-bott
     <h1 class="mark">بين الأطباء<span class="en" lang="en">Among Doctors</span></h1>
     <p class="sub">نكتب بلا أسماء،<br>ونقرأ بعضنا.</p>
   </div></header>
-  <div class="in">
+  <div class="in lift">
     <section class="ask">
       <svg id="ears" viewBox="0 0 150 208" fill="none" stroke-linecap="round" aria-hidden="true">
-        <defs><linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f8ff"/><stop offset=".5" stop-color="#a8b6d6"/><stop offset="1" stop-color="#6b7aa6"/></linearGradient></defs>
-        <path stroke="#7a89b4" stroke-width="5" d="M50 106q25-20 50 0"/>
+        <defs><linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--s1)"/><stop offset=".5" stop-color="var(--s2)"/><stop offset="1" stop-color="var(--s3)"/></linearGradient></defs>
+        <path stroke="var(--s3)" stroke-width="5" d="M50 106q25-20 50 0"/>
         <g id="arm">
           <path stroke="url(#steel)" stroke-width="8" d="M37 23C10 40 8 84 52 124"/>
           <path stroke="#fff" stroke-opacity=".7" stroke-width="2" d="M31 27C12 44 11 80 46 114"/>
           <path stroke="var(--tube)" stroke-width="15" d="M48 119C64 134 75 146 75 172V201"/>
           <path stroke="var(--shine)" stroke-width="2.6" stroke-opacity=".75" d="M46 125C60 138 70 150 70 174V203"/>
-          <ellipse cx="42" cy="19" rx="12" ry="8.500" transform="rotate(-28 42 19)" fill="#dbe7ff"/>
+          <ellipse cx="42" cy="19" rx="12" ry="8.500" transform="rotate(-28 42 19)" fill="var(--s1)"/>
           <ellipse cx="40" cy="16.500" rx="6" ry="2.500" transform="rotate(-28 40 16.500)" fill="#fff"/>
         </g>
         <use href="#arm" transform="matrix(-1 0 0 1 150 0)"/>
@@ -172,7 +176,7 @@ fieldset{border:0;margin:0;padding:0}legend{font-size:15px;padding:0;margin-bott
         <circle cx="54" cy="76" r="46" fill="url(#rim)"/>
         <circle cx="54" cy="76" r="37" fill="#3a4672"/>
         <circle cx="54" cy="76" r="34" fill="url(#face)"/>
-        <path stroke="var(--red)" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round" d="M28 78h11l4-5 5 5 6-20 8 34 5-14h13"/>
+        <path stroke="var(--tube)" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round" d="M28 78h11l4-5 5 5 6-20 8 34 5-14h13"/>
       </svg>
     </section>
     <p class="safe"><b>مشاركتك سرية</b>لا نطلب اسمك ولا رقمك.<span class="en" lang="en" dir="ltr">Confidential</span></p>
@@ -202,7 +206,7 @@ fieldset{border:0;margin:0;padding:0}legend{font-size:15px;padding:0;margin-bott
 </main>
 
 <main id="review" hidden>
-  <header><div class="in" style="padding-block:20px 22px"><h1 style="font-size:30px">المراجعة</h1><p class="sub"><a href="#home" style="color:#fff">العودة إلى المنصة</a></p></div></header>
+  <header><div class="in" style="padding-block:20px 22px"><h1 style="font-size:30px">المراجعة</h1><p class="sub"><a href="#home" style="color:inherit">العودة إلى المنصة</a></p></div></header>
   <div class="in">
     <form class="panel" id="login">
       <label class="f" for="key">مفتاح المراجعة</label>
