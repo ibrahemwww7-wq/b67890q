@@ -358,7 +358,7 @@ body:has(#review:not([hidden])) #toast{bottom:calc(16px + env(safe-area-inset-bo
   <p class="warn" id="warn" role="status" hidden></p>
   <details id="rules"><summary>ميثاق الحوار بخمس نقاط</summary></details>
   <p class="soft">مشاركتك سرية، وما تعبّر عن رأي المنصة.</p>
-  <div class="sendbar"><p class="warn" id="err" role="alert" hidden></p><button class="go" id="send">دزّها للمراجعة</button></div>
+  <div class="sendbar"><p class="warn" id="err" role="alert" hidden></p><button class="go" id="send">دزّها</button></div>
 </form>
 <div id="sent" hidden>
   <svg viewBox="0 0 260 74" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M-60 48h122q10-15 20 0h16l7 7 13-49 14 64 9-22h18q14-21 28 0h133"/></svg>
@@ -618,7 +618,7 @@ $('form').onsubmit = async e => {
     $('form').reset(); $('form').hidden = true; $('sent').hidden = false; $('sHead').focus();
     if (feed) drawMine();
   } catch (code) { oops(say(code)); }
-  $('send').disabled = false; $('send').textContent = 'دزّها للمراجعة';
+  $('send').disabled = false; $('send').textContent = 'دزّها';
 };
 new IntersectionObserver(([x]) => $('bar').hidden = x.isIntersecting || x.boundingClientRect.top > 0).observe($('write1'));
 
