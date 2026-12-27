@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>بين الأطباء</title>
-<meta name="claude:search" content="بين الأطباء: منصة حوار مكتوب بلا أسماء لأطباء دفعة واحدة. يقرأ الزائر مشاركات زملائه حول موضوع الأسبوع، ويكتب مشاركته أو رده، ثم تمر على مراجعة قبل نشرها. فيها ميثاق للنقد وواجهة للمراجع. لوحة نقاش مجهولة أو منتدى صغير، بأصفر مشمس وبترولي، وسماعة طبية تحيط بسؤال الأسبوع، ورموز السجل الطبي الإنجليزية على المشاركات.">
+<meta name="claude:search" content="بين الأطباء: منصة حوار مكتوب بلا أسماء لأطباء دفعة واحدة. يقرأ الزائر مشاركات زملائه حول الموضوع الرائج، ويكتب مشاركته أو رده، ثم تمر على مراجعة قبل نشرها. فيها ميثاق للنقد ولوحة إدارة للموافقة والرفض وتغيير الموضوع. لوحة نقاش مجهولة أو منتدى صغير، بأصفر مشمس وبترولي، وسماعة طبية تحيط بسؤال الموضوع الرائج، ورموز السجل الطبي الإنجليزية على المشاركات.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="حوار أطباء دفعة 25، طب البصرة. بلا أسماء.">
 <meta name="referrer" content="no-referrer">
@@ -24,7 +24,7 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:16px;background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.7 Tajawal,Tahoma,"Segoe UI",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.7 Tajawal,Changa,Tahoma,"Segoe UI",sans-serif;overflow-x:clip}
 .in{max-width:760px;margin-inline:auto;padding-inline:var(--side)}
 h1,h2,h3,p{margin:0}
 h1,h2,h3,b,legend,label.f,summary,button{font-family:var(--head);font-weight:600}
@@ -62,7 +62,7 @@ label.f{display:block;font-size:15px;margin-bottom:6px}
 .batch .en{color:inherit;font-weight:400}
 .mark{width:fit-content;font-size:clamp(45px,13.7vw,102px);font-weight:700;color:var(--hink);line-height:1.35;margin-top:clamp(18px,6vw,34px);white-space:nowrap}
 .mark .en{display:block;color:var(--hice);font-size:.671em;line-height:1.2;direction:ltr;text-align:justify;text-align-last:justify}
-.sub{color:var(--hsoft);margin-block:12px 26px}
+.sub{font:500 21px/1.5 var(--head);color:var(--hink);margin-block:12px 26px}
 .ask{position:relative;background:var(--panel);border:10px solid var(--tube);border-radius:38px;padding:18px 18px 20px}
 .ask::before{content:"";position:absolute;inset:-8px;border:2px solid var(--shine);border-radius:36px;opacity:.75;pointer-events:none}
 .ask svg{position:absolute;pointer-events:none;overflow:visible}
@@ -70,7 +70,6 @@ label.f{display:block;font-size:15px;margin-bottom:6px}
 #chest{left:14px;top:calc(100% + 1px);width:132px;height:auto}
 .ask .sign{font-family:var(--head);font-weight:600;font-size:clamp(13px,3.8vw,15px)}
 .ask .sign .en{font-weight:400}
-#tTitle{font-size:16px;color:var(--soft);line-height:1.6;margin-top:8px}
 .ask h2{font-size:clamp(23px,6.3vw,34px);font-weight:700;line-height:1.5;margin-block:6px 18px;text-wrap:balance}
 .ask .go{width:100%;min-height:54px;border-radius:18px;font-size:17px}
 .safe{min-height:134px;padding:22px 0 0 158px;font-size:16px;line-height:1.65}
@@ -114,7 +113,44 @@ summary::after{content:"";width:8px;height:8px;border:solid;border-width:0 2px 2
 #bar{position:fixed;inset-inline:0;bottom:0;padding:10px var(--side) calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
 #bar button{display:block;width:100%;max-width:724px;margin-inline:auto;min-height:52px;border-radius:18px;font-size:17px}
 
-#review header{background:var(--hero);color:var(--hink)}
+.sub .en{display:block;text-align:right;font-size:17px;color:var(--hice)}
+/* لوحة الإدارة: رأس بترولي يميّزها عن صفحة الأطباء، وأقسامها أربعة أرقام كبيرة */
+#review{padding-bottom:40px}
+#review .in,body:has(#review:not([hidden])) #demo .in{max-width:1040px}
+#review header{background:var(--band);color:#fff;padding-block:18px 0}
+#review h1{font-size:clamp(25px,7vw,34px);line-height:1.4}
+#review header .en,#review header a{color:var(--bandice)}
+#review header a{display:inline-block;padding-block:8px;font-size:16px}
+#tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+#tiles button{border-radius:16px 16px 0 0;padding:10px 4px 12px;background:#ffffff1c;color:#fff;font-size:14px;line-height:1.4}
+#tiles b{display:block;font-size:30px;line-height:1.25;font-weight:700}
+#tiles button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+#tiles .hot:not([aria-pressed=true]){background:var(--hero);color:var(--hink)}
+#desk>section{padding-top:24px}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.bar+p{margin-top:8px}
+.box{display:grid;gap:16px;background:var(--panel);border:1.5px solid var(--line);border-radius:22px;padding:20px 18px}
+#login{max-width:460px;margin:26px auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:14px;margin-top:16px;align-items:start}
+.cards .card{margin:0}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.act button{min-height:52px;font-weight:600;font-size:16px}
+.act.one{grid-template-columns:auto;justify-content:start}
+button.no{background:var(--panel);color:var(--err);box-shadow:inset 0 0 0 2px var(--err)}
+.flag{background:#fde4e1;color:#8f1c16;border-radius:12px;padding:8px 14px;margin-top:8px;font-size:16px}
+.why{display:grid;gap:8px;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.why button{text-align:start}
+.done{text-align:center;padding:40px 16px;background:var(--raise);border-radius:22px;grid-column:1/-1}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:16px;align-items:start}
+.see .ask{margin-top:8px}.see .ask h2{margin-bottom:4px;overflow-wrap:anywhere}
+.tt{font-size:16px;color:var(--soft);line-height:1.6;margin-top:8px;overflow-wrap:anywhere}
+#topicForm textarea{min-height:104px}
+#older{margin-top:28px}#older ul,.out{list-style:none;margin:8px 0 0;padding:0}
+#older li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-block:12px;border-top:1px solid var(--line)}
+#older li>span{flex:1 1 220px}
+.out li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding-block:10px}
+.out i{grid-column:1/-1;height:12px;border-radius:6px;background:var(--tube)}
+.leave{margin-top:36px;border-top:1px solid var(--line);padding-top:12px}
 dialog{width:min(640px,100%);max-width:100%;max-height:100dvh;border:0;padding:0;background:var(--panel);color:var(--ink);border-radius:28px;overflow-y:auto}
 dialog::backdrop{background:#0c2f39b3}
 dialog form{padding:18px 18px 24px;display:grid;gap:16px}
@@ -132,21 +168,18 @@ fieldset{border:0;margin:0;padding:0}legend{font-size:15px;padding:0;margin-bott
 .warn{color:var(--err);font-size:15px}
 #toTxt{background:var(--raise);border-radius:12px;padding:10px 14px;font-size:15px;max-height:100px;overflow:auto;white-space:pre-wrap}
 .card{padding-bottom:16px}
-.panel{padding-block:30px;display:grid;gap:14px}
-.panel+.panel{border-top:1px solid var(--line)}
-.why{display:grid;gap:8px;margin-top:12px}.why button{text-align:start}
 #toast{position:fixed;inset-inline:16px;bottom:92px;margin-inline:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ice);color:var(--bg);padding:8px 20px;border-radius:16px;z-index:9;display:flex;gap:16px;align-items:center}
 #toast button{color:inherit}
 </style>
 </head>
 <body>
-<div id="demo" hidden><div class="in"><span>نسخة للتجربة، والمشاركات أمثلة</span><a id="swap" href="#review">واجهة المراجعة</a></div></div>
+<div id="demo" hidden><div class="in"><span>نسخة تجربة، والمشاركات أمثلة</span><a id="swap" href="#admin">لوحة الإدارة</a></div></div>
 
 <main id="read">
   <header><div class="in">
     <p class="sign batch"><span>طب البصرة، دفعة 25</span><span class="en" lang="en" dir="ltr">Basra Medicine, 2025</span></p>
     <h1 class="mark">بين الأطباء<span class="en" lang="en">Among Doctors</span></h1>
-    <p class="sub">نكتب بلا أسماء،<br>ونقرأ بعضنا.</p>
+    <p class="sub">وعي متنامٍ<span class="en" lang="en" dir="ltr">Growing awareness</span></p>
   </div></header>
   <div class="in lift">
     <section class="ask">
@@ -163,8 +196,8 @@ fieldset{border:0;margin:0;padding:0}legend{font-size:15px;padding:0;margin-bott
         </g>
         <use href="#arm" transform="matrix(-1 0 0 1 150 0)"/>
       </svg>
-      <p class="sign"><span id="tWhen">موضوع الأسبوع</span><span class="en" id="tEn" lang="en" dir="ltr">Case of the week</span></p>
-      <p id="tTitle"></p>
+      <p class="sign"><span id="tWhen">الموضوع الرائج</span><span class="en" id="tEn" lang="en" dir="ltr">Trending topic</span></p>
+      <p class="tt" id="tTitle"></p>
       <h2 id="tQ"></h2>
       <button class="go" id="write1" type="button">اكتب مشاركتك</button>
       <svg id="chest" viewBox="0 0 132 128" fill="none" aria-hidden="true">
@@ -179,78 +212,95 @@ fieldset{border:0;margin:0;padding:0}legend{font-size:15px;padding:0;margin-bott
         <path stroke="var(--tube)" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round" d="M28 78h11l4-5 5 5 6-20 8 34 5-14h13"/>
       </svg>
     </section>
-    <p class="safe"><b>مشاركتك سرية</b>لا نطلب اسمك ولا رقمك.<span class="en" lang="en" dir="ltr">Confidential</span></p>
+    <p class="safe"><b>مشاركتك سرية</b>ما نطلب اسمك ولا رقمك.<span class="en" lang="en" dir="ltr">Confidential</span></p>
     <details id="mine" hidden>
       <summary id="mineHead"></summary>
       <ul id="mineList"></ul>
-      <button class="text" id="forget" type="button">امسح هذه القائمة من جهازي</button>
+      <button class="text" id="forget" type="button">امسح هاي القائمة من جهازي</button>
     </details>
     <nav class="tabs" id="topics" aria-label="المواضيع" hidden></nav>
     <nav class="tabs" id="filter" aria-label="نوع المشاركة"></nav>
-    <div id="list" aria-live="polite"><p class="empty soft">تُحمَّل المشاركات…</p></div>
+    <div id="list" aria-live="polite"><p class="empty soft">دنحمّل المشاركات…</p></div>
   </div>
   <div class="pulse" aria-hidden="true"></div>
   <div class="about" id="charter"><div class="in">
     <h2 class="sign">ميثاق الحوار<span class="en" lang="en" dir="ltr">House rules</span></h2>
     <span class="en big" lang="en">First, do no harm.</span>
     <ol>
-      <li>ننقد العمل والصفة الرسمية، لا الشخص. نكتب «إدارة المستشفى أخّرت الجدول»، ولا نكتب اسم المدير ولا شيئًا عن حياته.</li>
-      <li>المرشح يُذكر اسمه عند مناقشة برنامجه أو عمله المعلن فقط.</li>
-      <li>نفرّق بين ما شاهدناه وما سمعناه، ونذكر المصدر إن وُجد.</li>
-      <li>لا نكتب ما يدل على مريض: لا اسمًا ولا تاريخًا ولا تفصيلًا يُعرف به.</li>
-      <li>نرد على الفكرة بحجة، ولا نحاول أن نعرف من كتبها.</li>
+      <li>ننتقد الشغل والصفة الرسمية، مو الشخص. نكتب «إدارة المستشفى أخّرت الجدول»، وما نكتب اسم المدير ولا أي شي عن حياته.</li>
+      <li>المرشح ينذكر اسمه بس لمن نناقش برنامجه أو شغله المعلن.</li>
+      <li>نفرّق بين اللي شفناه واللي سمعناه، ونذكر المصدر إذا موجود.</li>
+      <li>ما نكتب أي شي يدل على مريض: لا اسم ولا تاريخ ولا تفصيل ينعرف بيه.</li>
+      <li>نرد على الفكرة بحجة، وما نحاول نعرف منو كتبها.</li>
     </ol>
-    <p class="end">المشاركة لا تعبّر عن رأي المنصة، بل عن رأي كاتبها.<span class="en" lang="en">Views are the authors’ own.</span></p>
+    <p class="end">المشاركة ما تعبّر عن رأي المنصة، تعبّر عن رأي كاتبها.<span class="en" lang="en">Views are the authors’ own.</span></p>
   </div></div>
   <div id="bar" hidden><button class="go" id="write2" type="button">اكتب مشاركتك</button></div>
 </main>
 
 <main id="review" hidden>
-  <header><div class="in" style="padding-block:20px 22px"><h1 style="font-size:30px">المراجعة</h1><p class="sub"><a href="#home" style="color:inherit">العودة إلى المنصة</a></p></div></header>
+  <header><div class="in">
+    <h1 class="sign">لوحة الإدارة<span class="en" lang="en" dir="ltr">Admin desk</span></h1>
+    <p><a href="#home">ارجع للمنصة</a></p>
+    <nav id="tiles" aria-label="أقسام اللوحة" hidden></nav>
+  </div></header>
   <div class="in">
-    <form class="panel" id="login">
-      <label class="f" for="key">مفتاح المراجعة</label>
+    <form class="box" id="login">
+      <label class="f" for="key">مفتاح الإدارة</label>
       <input type="password" id="key" dir="ltr" autocomplete="current-password" required>
       <label class="row"><input type="checkbox" id="keep"> تذكّر المفتاح على هذا الجهاز</label>
-      <div><button class="main" id="enter">ادخل</button></div>
+      <button class="main" id="enter">ادخل</button>
       <p class="warn" id="loginErr" role="alert"></p>
     </form>
     <div id="desk" hidden>
-      <section class="panel">
-        <div class="row" style="justify-content:space-between"><h2 id="qHead">بانتظار المراجعة</h2><button type="button" id="reload">حدّث القائمة</button></div>
-        <p class="soft">الترتيب عشوائي حتى لا يدل على وقت الإرسال. راجع على دفعات، فالنشر الفوري يقرّب معرفة الكاتب.</p>
-        <div id="queue"></div>
+      <section id="p-queue">
+        <div class="bar"><h2 id="qHead">تنتظر موافقتك</h2><button type="button" id="reload">حدّث القائمة</button></div>
+        <p class="soft">الترتيب عشوائي حتى ما يبيّن وقت الإرسال. راجع كل كم مشاركة سوه، لأن النشر الفوري يقرّب معرفة الكاتب.</p>
+        <div class="cards" id="queue"></div>
       </section>
-      <section class="panel">
-        <h2>المنشور</h2>
-        <p class="soft">تستطيع أن ترفع مشاركة بعد نشرها إذا ظهر أنها تخالف الميثاق.</p>
-        <div id="pub"></div>
+      <section id="p-pub" hidden>
+        <h2>المنشورة</h2>
+        <p class="soft">إذا طلعت مشاركة منشورة تخالف الميثاق، تكدر تشيلها من هنا.</p>
+        <div class="cards" id="pub"></div>
       </section>
-      <form class="panel" id="topicForm">
-        <h2>موضوع الأسبوع</h2>
-        <div><label class="f" for="tt">العنوان</label><input type="text" id="tt" maxlength="120" required></div>
-        <div><label class="f" for="tq">السؤال</label><input type="text" id="tq" maxlength="200" required></div>
-        <label class="row"><input type="checkbox" id="tn"> موضوع جديد، ويبقى السابق للقراءة</label>
-        <div><button class="main" id="tSave">احفظ الموضوع</button></div>
-      </form>
-      <section class="panel"><div><button type="button" class="text" id="logout">اخرج وامسح المفتاح من هذا الجهاز</button></div></section>
+      <section id="p-out" hidden>
+        <h2>المرفوضة</h2>
+        <p class="soft">نصوصها انمسحت، ويبقى السبب بس. الكاتب يشوف سبب مشاركته من جهازه.</p>
+        <div id="out"></div>
+      </section>
+      <section id="p-topic" hidden>
+        <h2>الموضوع الرائج</h2>
+        <p class="soft">هذا أول شي يشوفه الأطباء، والمشاركات الجديدة تنكتب عليه.</p>
+        <div class="two">
+          <form class="box" id="topicForm">
+            <div><label class="f" for="tt">العنوان</label><input type="text" id="tt" maxlength="120" required></div>
+            <div><label class="f" for="tq">السؤال</label><textarea id="tq" maxlength="200" rows="3" required></textarea></div>
+            <label class="row"><input type="checkbox" id="tn"> موضوع جديد، والحالي يبقى للقراءة</label>
+            <button class="main" id="tSave">احفظ التعديل</button>
+          </form>
+          <div class="see"><p class="soft">هيج يشوفه الأطباء</p>
+            <div class="ask"><p class="sign">الموضوع الرائج<span class="en" lang="en" dir="ltr">Trending topic</span></p><p class="tt" id="sTitle"></p><h2 id="sQ"></h2></div></div>
+        </div>
+        <div id="older" hidden><h3>مواضيع سابقة</h3><ul id="olderList"></ul></div>
+      </section>
+      <p class="leave"><button type="button" class="text" id="logout">اطلع وامسح المفتاح من هذا الجهاز</button></p>
     </div>
   </div>
 </main>
 
 <dialog id="dlg" aria-labelledby="dHead"><form id="form">
-  <div class="top"><h2 class="sign"><span id="dHead">مشاركة جديدة</span><span class="en" id="dEn" lang="en" dir="ltr">New note</span></h2><button type="button" id="close">أغلق</button></div>
+  <div class="top"><h2 class="sign"><span id="dHead">مشاركة جديدة</span><span class="en" id="dEn" lang="en" dir="ltr">New note</span></h2><button type="button" id="close">سدّها</button></div>
   <p id="toTxt" hidden></p>
-  <fieldset><legend>ما نوع ما تكتبه؟</legend><div class="kinds" id="kinds"></div></fieldset>
+  <fieldset><legend>شنو نوع مشاركتك؟</legend><div class="kinds" id="kinds"></div></fieldset>
   <div>
     <label class="f" for="txt">النص</label>
-    <textarea id="txt" maxlength="1000" required aria-describedby="hint" placeholder="اكتب فكرتك بوضوح، ومعها دليلها إن وُجد"></textarea>
-    <div class="row soft" style="justify-content:space-between;align-items:start"><span id="hint" style="flex:1">انقد العمل لا الشخص، واحذف أي تفصيل قد يدل عليك أو على مريض.</span><span id="left" dir="ltr">0 / 1000</span></div>
+    <textarea id="txt" maxlength="1000" required aria-describedby="hint" placeholder="اكتب فكرتك بوضوح، ووياها الدليل إذا موجود"></textarea>
+    <div class="row soft" style="justify-content:space-between;align-items:start"><span id="hint" style="flex:1">انتقد الشغل مو الشخص، واحذف أي تفصيل ممكن يدل عليك أو على مريض.</span><span id="left" dir="ltr">0 / 1000</span></div>
   </div>
   <p class="warn" id="warn" role="status" hidden></p>
   <p class="warn" id="err" role="alert" hidden></p>
-  <p class="soft">مشاركتك سرية، ولا تعبّر عن رأي المنصة.</p>
-  <button class="go" id="send">أرسل إلى المراجعة</button>
+  <p class="soft">مشاركتك سرية، وما تعبّر عن رأي المنصة.</p>
+  <button class="go" id="send">دزّها للمراجعة</button>
 </form></dialog>
 <div id="toast" role="status" hidden></div>
 
@@ -259,18 +309,18 @@ fieldset{border:0;margin:0;padding:0}legend{font-size:15px;padding:0;margin-bott
 /* رابط خادم Apps Script المنتهي بـ /exec. إذا بقي فارغًا تعمل الصفحة نسخةً للتجربة داخل المتصفح. */
 const API = '';
 
-const KINDS = { opinion: 'رأي', witness: 'شاهدتُ بنفسي', heard: 'سمعتُ', question: 'سؤال' };
+const KINDS = { opinion: 'رأي', witness: 'شفتها بعيني', heard: 'سمعتها', question: 'سؤال' };
 /* رموز السجل الطبي: الرأي انطباع، والمشاهدة فحص، والمسموع تاريخ مرضي، والسؤال استفهام */
 const NOTES = { opinion: ['Imp.', 'Impression'], witness: ['O/E', 'On examination'], heard: ['Hx', 'History'], question: ['?', 'Query'] };
 const REASONS = {
-  personal: 'تتناول الشخص لا عمله', patient: 'فيها ما يدل على مريض', claim: 'اتهام بلا دليل أو مصدر',
-  insult: 'فيها إساءة', identity: 'تكشف هوية كاتبها أو زميل', offtopic: 'خارج الموضوع أو مكررة'
+  personal: 'عن الشخص مو عن شغله', patient: 'بيها شي يدل على مريض', claim: 'اتهام بلا دليل ولا مصدر',
+  insult: 'بيها إساءة', identity: 'تكشف كاتبها أو زميل', offtopic: 'برّه الموضوع أو مكررة'
 };
 const ERRORS = {
-  short: 'النص قصير جدًا. اكتب جملة واحدة على الأقل.', long: 'النص أطول من 1000 حرف. اختصره ثم أرسله.',
-  busy: 'المنصة مشغولة الآن. نصّك محفوظ هنا، فأعد الإرسال بعد دقيقة.', full: 'قائمة المراجعة ممتلئة. نصّك محفوظ هنا، فأعد الإرسال لاحقًا.',
-  gone: 'لم تعد هذه المشاركة متاحة. حدّث الصفحة.', bad_key: 'المفتاح غير صحيح.',
-  net: 'تعذّر الاتصال. تأكد من الإنترنت ثم حاول مرة أخرى.', other: 'حدث خطأ في الخادم. حاول مرة أخرى بعد قليل.'
+  short: 'النص كلش قصير. اكتب جملة وحدة على الأقل.', long: 'النص أطول من 1000 حرف. اختصره ودزّه.',
+  busy: 'المنصة مشغولة هسه. نصّك محفوظ هنا، جرّب بعد دقيقة.', full: 'قائمة المراجعة متروسة. نصّك محفوظ هنا، جرّب بعدين.',
+  gone: 'هاي المشاركة ما عادت موجودة. حدّث الصفحة.', bad_key: 'المفتاح مو صحيح.',
+  net: 'ما كدرنا نتصل. تأكد من الإنترنت وجرّب مرة ثانية.', other: 'صار خطأ بالخادم. جرّب مرة ثانية بعد شوية.'
 };
 const $ = id => document.getElementById(id);
 const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
@@ -278,7 +328,7 @@ const store = (area, k, v) => { try { if (v === undefined) return JSON.parse(are
 const local = () => localStorage, session = () => sessionStorage;
 const say = code => ERRORS[code] || ERRORS.other;
 const count = (n, one, two, few, many) => n === 1 ? one : n === 2 ? two : n % 100 >= 3 && n % 100 <= 10 ? `${n} ${few}` : `${n} ${many}`;
-const posts_ = n => count(n, 'مشاركة واحدة', 'مشاركتان', 'مشاركات', 'مشاركة');
+const posts_ = n => count(n, 'مشاركة وحدة', 'مشاركتين', 'مشاركات', 'مشاركة');
 const day = s => { const [y, m, d] = String(s).split('-').map(Number); return y ? new Date(y, m - 1, d).toLocaleDateString('ar-IQ-u-nu-latn', { day: 'numeric', month: 'long' }) : ''; };
 let toastT;
 const toast = (t, ...more) => { $('toast').replaceChildren(t, ...more); $('toast').hidden = false; clearTimeout(toastT); toastT = setTimeout(() => $('toast').hidden = true, 6000); };
@@ -299,18 +349,22 @@ async function remote(q) {
 
 /* ---------- نسخة التجربة: خادم صغير داخل المتصفح ---------- */
 const sample = () => ({
-  topics: [{ id: 't1', title: 'انتخابات رئيس فرع نقابة الأطباء في البصرة', question: 'ما أهم ما تنتظره من رئاسة فرع البصرة في دورتها القادمة؟' }],
+  topics: [
+    { id: 't1', title: 'جداول الخفارات', question: 'شلون نرتب الخفارات حتى تصير عادلة للكل؟' },
+    { id: 't2', title: 'انتخابات رئيس فرع نقابة الأطباء بالبصرة', question: 'شنو أهم شي تنتظره من رئاسة فرع البصرة بدورتها الجاية؟' }
+  ],
   rows: [
-    { id: 'e1', n: 1, kind: 'opinion', status: 'published', text: 'أتمنى أن يُعلَن موعد الانتخابات وشروط التصويت قبل وقت كافٍ، حتى يستعد من لم يكمل هويته.' },
-    { id: 'e2', n: 2, kind: 'question', status: 'published', text: 'هل يحق التصويت لمن لم يباشر بعد؟' },
-    { id: 'e3', parent: 'e2', kind: 'opinion', status: 'published', text: 'الجواب عند الفرع نفسه. من عنده كتاب رسمي فليذكر رقمه وتاريخه حتى نعتمد عليه.' },
-    { id: 'e4', n: 3, kind: 'witness', status: 'published', text: 'في ردهتنا يُعلَّق جدول الخفارات قبل بداية الشهر، وهذا قلّل الخلاف كثيرًا. أقترح أن تتبنى النقابة هذه الفكرة.' },
-    { id: 'e5', kind: 'opinion', status: 'pending', text: 'أقترح أن نوجّه إلى كل المرشحين الأسئلة نفسها، وننشر أجوبتهم كما وصلت.' },
-    { id: 'e6', kind: 'heard', status: 'pending', text: 'مدير أحد المستشفيات عنده مشاكل عائلية، ومن يريد التفاصيل يتصل على 0770 000 0000.' },
-    { id: 'e7', parent: 'e4', kind: 'question', status: 'pending', text: 'وهل يُعدَّل الجدول إذا مرض أحد الزملاء؟' }
-  ].map(r => ({ topic: 't1', parent: '', day: r.status === 'published' ? '2026-12-27' : '', reason: '', ...r }))
+    { id: 'e0', n: 1, topic: 't1', kind: 'opinion', status: 'published', text: 'أقترح ينكتب الجدول بالاتفاق ويتعلّق قبل بداية الشهر.' },
+    { id: 'e1', n: 2, kind: 'opinion', status: 'published', text: 'أتمنى يعلنون موعد الانتخابات وشروط التصويت قبلها بوقت كافي، حتى يلحق اللي بعده ما مكمّل هويته.' },
+    { id: 'e2', n: 3, kind: 'question', status: 'published', text: 'اللي بعده ما مباشر، يحق له يصوّت؟' },
+    { id: 'e3', parent: 'e2', kind: 'opinion', status: 'published', text: 'الجواب يم الفرع نفسه. اللي عنده كتاب رسمي يذكر رقمه وتاريخه حتى نعتمد عليه.' },
+    { id: 'e4', n: 4, kind: 'witness', status: 'published', text: 'بردهتنا يعلّقون جدول الخفارات قبل بداية الشهر، وهالشي قلّل الخلاف هواي. أقترح النقابة تتبنى الفكرة.' },
+    { id: 'e5', kind: 'opinion', status: 'pending', text: 'أقترح نوجّه لكل المرشحين نفس الأسئلة، وننشر أجوبتهم مثل ما وصلت.' },
+    { id: 'e6', kind: 'heard', status: 'pending', text: 'مدير واحد من المستشفيات عنده مشاكل عائلية، واللي يريد التفاصيل يتصل على 0770 000 0000.' },
+    { id: 'e7', parent: 'e4', kind: 'question', status: 'pending', text: 'وإذا تمرّض واحد من الزملاء، يتعدّل الجدول؟' }
+  ].map(r => ({ topic: 't2', parent: '', day: r.status === 'published' ? '2026-12-27' : '', reason: '', ...r }))
 });
-let mem = store(local, 'bayn-demo') || sample();
+let mem = store(local, 'bayn-demo-2') || sample();
 async function demo(q) {
   const find = id => mem.rows.find(r => r.id === id);
   const d = new Date(), today = [d.getFullYear(), d.getMonth() + 1, d.getDate()].join('-');
@@ -329,10 +383,11 @@ async function demo(q) {
     if (q.publish) Object.assign(r, { status: 'published', day: today, n: r.parent ? '' : Math.max(0, ...mem.rows.map(x => x.n || 0)) + 1 });
     else Object.assign(r, { status: 'removed', reason: q.reason, text: '' });
   } else if (q.a === 'topic') {
-    const t = { title: q.title, question: q.question };
-    if (q.isNew) mem.topics.push({ id: 't' + (mem.topics.length + 1), ...t }); else Object.assign(mem.topics.at(-1), t);
+    const t = { title: q.title, question: q.question }, i = mem.topics.findIndex(x => x.id === q.pick);
+    if (i >= 0) mem.topics.push(...mem.topics.splice(i, 1));
+    else if (q.isNew) mem.topics.push({ id: 't' + (mem.topics.length + 1), ...t }); else Object.assign(mem.topics.at(-1), t);
   }
-  store(local, 'bayn-demo', mem);
+  store(local, 'bayn-demo-2', mem);
   return JSON.parse(JSON.stringify(out));
 }
 const call = API ? remote : demo;
@@ -346,7 +401,7 @@ async function load() {
   try { feed = await call({ a: 'feed' }); }
   catch (code) {
     if (feed) return toast(say(code));
-    $('list').replaceChildren(el('div', { className: 'empty' }, el('p', { textContent: say(code) }), el('p', {}, el('button', { type: 'button', textContent: 'حاول مرة أخرى', onclick: load }))));
+    $('list').replaceChildren(el('div', { className: 'empty' }, el('p', { textContent: say(code) }), el('p', {}, el('button', { type: 'button', textContent: 'جرّب مرة ثانية', onclick: load }))));
     return;
   }
   const last = feed.topics.at(-1);
@@ -364,8 +419,8 @@ const body = p => el('p', { className: 'body', dir: 'auto', textContent: p.text 
 
 function draw() {
   const t = feed.topics.find(x => x.id === topic), last = feed.topics.at(-1), open = t === last;
-  $('tWhen').textContent = open ? 'موضوع الأسبوع' : 'موضوع سابق';
-  $('tEn').textContent = open ? 'Case of the week' : 'Earlier case';
+  $('tWhen').textContent = open ? 'الموضوع الرائج' : 'موضوع سابق';
+  $('tEn').textContent = open ? 'Trending topic' : 'Earlier topic';
   $('tTitle').textContent = t.title;
   $('tQ').textContent = t.question;
   $('write1').hidden = !open;
@@ -385,11 +440,11 @@ function draw() {
   const show = top.filter(p => !kind || p.kind === kind).sort((a, b) => b.n - a.n);
   const old = seen && !kind ? show.findIndex(p => p.n <= seen) : -1;
   $('list').replaceChildren(
-    ...show.flatMap((p, i) => [...(old > 0 && i === old ? [el('p', { className: 'since' }, 'ما فوق الخط جديد منذ زيارتك السابقة')] : []), el('article', { className: p.kind }, meta(p), body(p), ...replies(p.id),
-      ...(open ? [el('button', { type: 'button', className: 'text', textContent: 'ردّ على هذه المشاركة', onclick: () => compose(p) })] : []))]),
-    ...(kind ? [] : orphans.map(id => el('article', {}, el('p', { className: 'gone', textContent: 'رُفعت هذه المشاركة بعد نشرها، وبقيت الردود عليها.' }), ...replies(id)))));
+    ...show.flatMap((p, i) => [...(old > 0 && i === old ? [el('p', { className: 'since' }, 'اللي فوك الخط جديد من آخر زيارة إلك')] : []), el('article', { className: p.kind }, meta(p), body(p), ...replies(p.id),
+      ...(open ? [el('button', { type: 'button', className: 'text', textContent: 'ردّ عليها', onclick: () => compose(p) })] : []))]),
+    ...(kind ? [] : orphans.map(id => el('article', {}, el('p', { className: 'gone', textContent: 'هاي المشاركة انشالت بعد ما انتشرت، وبقت الردود عليها.' }), ...replies(id)))));
   if (!top.length && !orphans.length) $('list').replaceChildren(el('div', { className: 'empty' },
-    el('h3', { textContent: 'لم تُنشر مشاركات بعد' }), el('p', { className: 'soft', textContent: 'ابدأ الحوار بمشاركتك، وستظهر هنا بعد المراجعة.' })));
+    el('h3', { textContent: 'ماكو مشاركات منشورة بعد' }), el('p', { className: 'soft', textContent: 'ابدأ إنت، ومشاركتك تطلع هنا بعد المراجعة.' })));
 
   store(local, seenKey, Math.max(seen, ...feed.posts.map(p => Number(p.n) || 0)));
   drawMine();
@@ -403,18 +458,18 @@ function drawMine() {
   $('mineHead').textContent = `مشاركاتك من هذا الجهاز (${mine.length})`;
   $('mineList').replaceChildren(...mine.map(m => {
     const p = feed.posts.find(x => x.id === m.id), r = feed.removed.find(x => x.id === m.id);
-    const state = p ? (p.n ? `نُشرت برقم ${p.n}` : 'نُشر ردّك') : r ? `لم تُنشر: ${REASONS[r.reason] || ''}. تستطيع أن تعيد صياغتها.` : 'بانتظار المراجعة';
+    const state = p ? (p.n ? `انتشرت برقم ${p.n}` : 'انتشر ردّك') : r ? `ما انتشرت: ${REASONS[r.reason] || ''}. تكدر تعيد صياغتها.` : 'تنتظر المراجعة';
     return el('li', {}, el('span', { textContent: `«${m.start}» ` }), el('span', { className: 'soft', textContent: state }));
   }));
 }
-$('forget').onclick = () => { store(local, mineKey, null); drawMine(); toast('مُسحت القائمة من جهازك.'); };
+$('forget').onclick = () => { store(local, mineKey, null); drawMine(); toast('انمسحت القائمة من جهازك.'); };
 
 /* ---------- الكتابة ---------- */
 $('kinds').append(...Object.entries(KINDS).map(([k, v]) => el('label', { className: k }, el('input', { type: 'radio', name: 'kind', value: k, required: true, id: 'k-' + k }), el('span', { textContent: v }), en(NOTES[k][0]))));
 const plain = s => s.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
 function flags(s) {
   const f = [], t = plain(s);
-  if (/(?:\d[\s\-.]?){9,}/.test(t)) f.push('رقم هاتف أو رقم طويل');
+  if (/(?:\d[\s\-.]?){9,}/.test(t)) f.push('رقم تلفون أو رقم طويل');
   if (/\S+@\S+\.\S+/.test(t)) f.push('بريد إلكتروني');
   if (/https?:\/\/|www\.|t\.me\//i.test(t)) f.push('رابط');
   return f;
@@ -423,7 +478,7 @@ function check() {
   const s = $('txt').value, f = flags(s);
   $('left').textContent = `${s.length} / 1000`;
   $('warn').hidden = !f.length;
-  $('warn').textContent = f.length ? `انتبه، في النص ${f.join(' و')}. احذفه إن كان يدل على شخص.` : '';
+  $('warn').textContent = f.length ? `انتبه، بالنص ${f.join(' و')}. احذفه إذا يدل على شخص.` : '';
 }
 const draftKey = () => 'bayn-draft-' + (replyTo ? replyTo.id : 'new'); // لكل ردّ مسودته، فلا يُرسل في غير موضعه
 function compose(p) {
@@ -442,7 +497,7 @@ $('txt').oninput = () => { check(); store(session, draftKey(), $('txt').value); 
 $('form').onsubmit = async e => {
   e.preventDefault();
   const text = $('txt').value.trim();
-  $('send').disabled = true; $('send').textContent = 'يُرسل…'; $('err').hidden = true;
+  $('send').disabled = true; $('send').textContent = 'دتوصل…'; $('err').hidden = true;
   try {
     const r = await call({ a: 'post', text, kind: new FormData(e.target).get('kind'), parent: replyTo ? replyTo.id : '', topic: feed ? feed.topics.at(-1).id : '' });
     const mine = store(local, mineKey) || [];
@@ -450,46 +505,79 @@ $('form').onsubmit = async e => {
     store(session, draftKey(), null);
     $('form').reset(); $('dlg').close();
     if (feed) drawMine();
-    toast('وصلت مشاركتك، وستظهر بعد المراجعة.');
+    toast('وصلت مشاركتك، وتطلع بعد المراجعة.');
   } catch (code) { $('err').textContent = say(code); $('err').hidden = false; }
-  $('send').disabled = false; $('send').textContent = 'أرسل إلى المراجعة';
+  $('send').disabled = false; $('send').textContent = 'دزّها للمراجعة';
 };
 new IntersectionObserver(([x]) => $('bar').hidden = x.isIntersecting || $('write1').hidden).observe($('write1'));
 
 /* ---------- المراجعة ---------- */
 let key = API ? store(local, 'bayn-key') || store(session, 'bayn-key') || '' : 'demo';
-let queue = [];
+let queue = [], view = 'queue', shown = {}; // shown: ما عُرض في نموذج الموضوع، لئلا يضيع تعديل لم يُحفظ
 async function desk() {
-  $('login').hidden = !!key; $('desk').hidden = !key;
+  $('login').hidden = !!key; $('desk').hidden = $('tiles').hidden = !key;
   if (!key) return;
   try {
     [{ pending: queue }] = await Promise.all([call({ a: 'queue', key }), load()]);
     if (!feed) throw 'net';
   } catch (code) {
-    if (code === 'bad_key') { key = ''; store(local, 'bayn-key', null); store(session, 'bayn-key', null); $('login').hidden = false; $('desk').hidden = true; $('loginErr').textContent = say(code); }
+    if (code === 'bad_key') { key = ''; store(local, 'bayn-key', null); store(session, 'bayn-key', null); $('login').hidden = false; $('desk').hidden = $('tiles').hidden = true; $('loginErr').textContent = say(code); }
     else toast(say(code));
     return;
   }
   drawDesk();
-  const t = feed.topics.at(-1);
-  if (!$('topicForm').contains(document.activeElement)) { $('tt').value = t.title; $('tq').value = t.question; }
 }
 function drawDesk() {
-  $('qHead').textContent = queue.length ? `بانتظار المراجعة: ${posts_(queue.length)}` : 'لا مشاركات بانتظار المراجعة';
-  $('queue').replaceChildren(...queue.map(p => card(p, true)));
+  const reasons = Object.entries(feed.reasons || {}).sort((a, b) => b[1] - a[1]), out = reasons.reduce((n, [, c]) => n + c, 0);
+  const tile = (id, n, label) => {
+    const b = el('button', { type: 'button', id: 'to-' + id, className: id === 'queue' && n ? 'hot' : '', onclick: () => { view = id; drawDesk(); $('to-' + id).focus(); } }, el('b', { textContent: n }), label);
+    b.setAttribute('aria-pressed', view === id);
+    return b;
+  };
+  $('tiles').replaceChildren(tile('queue', queue.length, 'تنتظرك'), tile('pub', feed.posts.length, 'منشورة'), tile('out', out, 'مرفوضة'), tile('topic', feed.topics.length, 'المواضيع'));
+  for (const id of ['queue', 'pub', 'out', 'topic']) $('p-' + id).hidden = view !== id;
+
+  $('qHead').textContent = queue.length ? `تنتظر موافقتك: ${posts_(queue.length)}` : 'خلّصت كل المشاركات';
+  $('queue').replaceChildren(...(queue.length ? queue.map(p => card(p, true)) : [el('p', { className: 'done', textContent: 'ماكو شي ينتظرك هسه.' })]));
   const pub = [...feed.posts].reverse();
-  $('pub').replaceChildren(...(pub.length ? pub.map(p => card(p, false)) : [el('p', { textContent: 'لم تُنشر مشاركات بعد.' })]));
+  $('pub').replaceChildren(...(pub.length ? pub.map(p => card(p, false)) : [el('p', { className: 'done', textContent: 'ماكو مشاركات منشورة بعد.' })]));
+  $('out').replaceChildren(out ? el('ul', { className: 'out' }, ...reasons.map(([k, c]) => el('li', {}, el('span', { textContent: REASONS[k] || k }), el('b', { textContent: c }), el('i', { style: `width:${c / reasons[0][1] * 100}%` }))))
+    : el('p', { className: 'done', textContent: 'ما رفضت أي مشاركة لحد هسه.' }));
+
+  const t = feed.topics.at(-1), old = feed.topics.slice(0, -1).reverse();
+  if (!$('tn').checked && (!shown.id || ($('tt').value === shown.title && $('tq').value === shown.question))) fillTopic(t);
+  $('older').hidden = !old.length;
+  $('olderList').replaceChildren(...old.map(x => el('li', {}, el('span', {}, el('b', { textContent: x.title }), el('br'), x.question),
+    el('button', { type: 'button', textContent: 'رجّعه رائج', onclick: e => saveTopic({ pick: x.id }, e.target, 'رجع الموضوع رائج.') }))));
 }
+function fillTopic(t) { shown = t; $('tt').value = t.title; $('tq').value = t.question; preview(); }
+function preview() {
+  $('sTitle').textContent = $('tt').value || 'العنوان'; $('sQ').textContent = $('tq').value || 'السؤال';
+  $('tSave').textContent = $('tn').checked ? 'انشر الموضوع الجديد' : 'احفظ التعديل';
+}
+async function saveTopic(q, button, done) {
+  button.disabled = true;
+  try { await call({ a: 'topic', key, ...q }); topic = null; $('tn').checked = false; shown = {}; await load(); drawDesk(); toast(done); }
+  catch (code) { toast(say(code)); }
+  button.disabled = false;
+}
+$('tt').oninput = $('tq').oninput = preview;
+$('tn').onchange = () => {
+  const same = $('tt').value === shown.title && $('tq').value === shown.question;
+  if ($('tn').checked && same) { $('tt').value = $('tq').value = ''; $('tt').focus(); }
+  else if (!$('tn').checked && !$('tt').value && !$('tq').value) fillTopic(shown);
+  preview();
+};
 /* يُنفَّذ عدم النشر بعد ست ثوانٍ، ليبقى التراجع ممكنًا قبل محو النص. */
 let dropT, drop_ = null;
 function commitDrop() { clearTimeout(dropT); const f = drop_; drop_ = null; if (f) return f(); }
 function card(p, waiting) {
   const c = el('div', { className: 'card' }), parent = p.parent && feed.posts.find(x => x.id === p.parent), f = flags(p.text);
   c.append(meta(p));
-  if (p.parent) c.append(el('p', { className: 'soft', textContent: parent ? `ردّ على مشاركة ${parent.n}: «${parent.text.slice(0, 90)}${parent.text.length > 90 ? '…' : ''}»` : 'ردّ على مشاركة رُفعت' }));
+  if (p.parent) c.append(el('p', { className: 'soft', textContent: parent ? `ردّ على مشاركة ${parent.n}: «${parent.text.slice(0, 90)}${parent.text.length > 90 ? '…' : ''}»` : 'ردّ على مشاركة انشالت' }));
   c.append(body(p));
-  if (f.length) c.append(el('p', { className: 'warn', textContent: `في النص: ${f.join('، ')}` }));
-  const act = el('div', { className: 'row', style: 'margin-top:10px' });
+  if (f.length) c.append(el('p', { className: 'flag', textContent: `انتبه، بالنص: ${f.join('، ')}` }));
+  const act = el('div', { className: waiting ? 'act' : 'act one' });
   const send = async q => {
     c.querySelectorAll('button').forEach(b => b.disabled = true);
     try {
@@ -497,7 +585,7 @@ function card(p, waiting) {
       await call({ a: 'decide', key, id: p.id, ...q });
       queue = queue.filter(x => x.id !== p.id);
       await load(); drawDesk();
-      if (q.publish) toast('نُشرت المشاركة.');
+      if (q.publish) toast('انتشرت المشاركة.');
     } catch (code) { toast(say(code)); c.querySelectorAll('button').forEach(b => b.disabled = false); c.hidden = false; }
   };
   const drop = reason => {
@@ -507,14 +595,14 @@ function card(p, waiting) {
       clearTimeout(dropT); drop_ = null; c.hidden = false; why.remove(); act.hidden = false; $('toast').hidden = true;
     } });
     const why = c.querySelector('.why');
-    toast('لن تُنشر، وسيرى الكاتب السبب.', undo);
+    toast('انرفضت، والكاتب راح يشوف السبب.', undo);
     drop_ = () => send({ publish: false, reason });
     dropT = setTimeout(commitDrop, 6000);
   };
-  if (waiting) act.append(el('button', { type: 'button', className: 'main', textContent: 'انشرها كما هي', onclick: () => send({ publish: true }) }));
-  act.append(el('button', { type: 'button', textContent: waiting ? 'لا تُنشر' : 'ارفعها', onclick: () => {
+  if (waiting) act.append(el('button', { type: 'button', className: 'main', textContent: 'أوافق، انشرها', onclick: () => send({ publish: true }) }));
+  act.append(el('button', { type: 'button', className: 'no', textContent: waiting ? 'أرفضها' : 'شيلها', onclick: () => {
     act.hidden = true;
-    const why = el('div', { className: 'why' }, el('p', { textContent: 'اختر السبب. سيُمحى النص بعد ثوانٍ، ولا يمكن استرجاعه بعدها.' }),
+    const why = el('div', { className: 'why' }, el('p', { textContent: 'ليش؟ اختار السبب. النص ينمسح بعد 6 ثواني وما يرجع.' }),
       ...Object.entries(REASONS).map(([k, v]) => el('button', { type: 'button', textContent: v, onclick: () => drop(k) })),
       el('div', {}, el('button', { type: 'button', className: 'text', textContent: 'تراجع', onclick: () => { why.remove(); act.hidden = false; } })));
     c.append(why);
@@ -526,22 +614,21 @@ $('login').onsubmit = e => {
   e.preventDefault(); key = $('key').value.trim(); $('loginErr').textContent = '';
   store($('keep').checked ? local : session, 'bayn-key', key); $('key').value = ''; desk();
 };
-$('logout').onclick = () => { key = API ? '' : 'demo'; store(local, 'bayn-key', null); store(session, 'bayn-key', null); queue = []; $('queue').replaceChildren(); location.hash = 'home'; };
+$('logout').onclick = () => { key = API ? '' : 'demo'; store(local, 'bayn-key', null); store(session, 'bayn-key', null); queue = []; shown = {}; $('tn').checked = false; $('queue').replaceChildren(); location.hash = 'home'; };
 $('reload').onclick = async () => { await commitDrop(); desk(); };
-$('topicForm').onsubmit = async e => {
-  e.preventDefault(); $('tSave').disabled = true;
-  try { await call({ a: 'topic', key, title: $('tt').value.trim(), question: $('tq').value.trim(), isNew: $('tn').checked }); $('tn').checked = false; topic = null; await load(); toast('حُفظ الموضوع.'); }
-  catch (code) { toast(say(code)); }
-  $('tSave').disabled = false;
+$('topicForm').onsubmit = e => {
+  e.preventDefault();
+  const isNew = $('tn').checked;
+  saveTopic({ title: $('tt').value.trim(), question: $('tq').value.trim(), isNew }, $('tSave'), isNew ? 'صار الموضوع الجديد رائج.' : 'انحفظ التعديل.');
 };
 
 /* ---------- التنقل ---------- */
 async function route() {
   await commitDrop();
-  const r = location.hash === '#review';
+  const r = ['#admin', '#review'].includes(location.hash);
   $('toast').hidden = true;
   $('read').hidden = r; $('review').hidden = !r;
-  $('swap').textContent = r ? 'واجهة الطبيب' : 'واجهة المراجعة'; $('swap').href = r ? '#home' : '#review';
+  $('swap').textContent = r ? 'صفحة الأطباء' : 'لوحة الإدارة'; $('swap').href = r ? '#home' : '#admin';
   if (r) { scrollTo(0, 0); desk(); } else load();
 }
 $('demo').hidden = !!API;

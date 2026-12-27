@@ -5,7 +5,7 @@
  * ولا يحفظ وقت وصول المشاركة: يُحفظ يوم النشر فقط. ونص المشاركة التي لا تُنشر يُمحى من الجدول،
  * لكن سجل إصدارات الجدول وسجل التنفيذ في Google قد يحتفظان بأثر منه أو بوقته.
  *
- * التشغيل أول مرة: نفّذ الدالة setup ثم افتح سجل التنفيذ لترى مفتاح المراجعة.
+ * التشغيل أول مرة: نفّذ الدالة setup ثم افتح سجل التنفيذ لترى مفتاح الإدارة.
  */
 const COLS = ['id', 'n', 'parent', 'topic', 'kind', 'text', 'status', 'reason', 'day'];
 const KINDS = ['opinion', 'witness', 'heard', 'question'];
@@ -16,8 +16,8 @@ const MAX_PENDING = 300;
 const MAX_PER_MINUTE = 30;
 const FIRST_TOPIC = {
   id: 't1',
-  title: 'انتخابات رئيس فرع نقابة الأطباء في البصرة',
-  question: 'ما أهم ما تنتظره من رئاسة فرع البصرة في دورتها القادمة؟'
+  title: 'انتخابات رئيس فرع نقابة الأطباء بالبصرة',
+  question: 'شنو أهم شي تنتظره من رئاسة فرع البصرة بدورتها الجاية؟'
 };
 
 function setup() {
@@ -29,7 +29,7 @@ function setup() {
   }
   if (!p.getProperty('TOPICS')) p.setProperty('TOPICS', JSON.stringify([FIRST_TOPIC]));
   if (!p.getProperty('KEY')) p.setProperty('KEY', newKey_());
-  console.log('مفتاح المراجعة (لا ترسله لأحد): ' + p.getProperty('KEY'));
+  console.log('مفتاح الإدارة (لا ترسله لأحد): ' + p.getProperty('KEY'));
 }
 
 /** نفّذها إذا شككت أن المفتاح وصل إلى غيرك: يبطل القديم ويظهر الجديد في السجل. */
@@ -171,7 +171,9 @@ function write_(sheet, r, change) {
   })]);
 }
 
+/** الموضوع الرائج هو الأخير في القائمة. pick يعيد موضوعًا سابقًا إلى الصدارة. */
 function topic_(q) {
+  if (q.pick) return pick_(q.pick);
   const title = clean_(q.title, 120), question = clean_(q.question, 200);
   if (!title || !question) fail_('short');
   const topics = topics_();
@@ -179,4 +181,12 @@ function topic_(q) {
   else Object.assign(topics[topics.length - 1], { title: title, question: question });
   PropertiesService.getScriptProperties().setProperty('TOPICS', JSON.stringify(topics));
   return { topics: topics };
+}
+
+function pick_(id) {
+  const topics = topics_(), chosen = topics.filter(function (t) { return t.id === id; })[0];
+  if (!chosen) fail_('gone');
+  const next = topics.filter(function (t) { return t !== chosen; }).concat(chosen);
+  PropertiesService.getScriptProperties().setProperty('TOPICS', JSON.stringify(next));
+  return { topics: next };
 }
