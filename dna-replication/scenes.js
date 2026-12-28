@@ -127,7 +127,7 @@ const Scenes = (() => {
     const X = 100, c = t % 18, xf = lerp(-X - 5, X + 110, clamp((c - 3.5) / 9)); 
     split(S, 46, 21, xf, C.old1, C.neo, C.neo2, -X, X, 0); split(S, -46, 21, xf, C.neo, C.old2, C.neo2, -X, X, 1.2); drift(S, t, [0, 0, -30, 330, 240, 120], 26);
     if (c < 4.5) { S.label('a', new V3(20, 52, 8), lab('نسخة من الجولة الأولى', 'Generation 1'), 0, -60); }
-    if (c > 12) { S.label('a', new V3(-30, 25 - 0, 8), lab('قديم + جديد', ''), 100, 0); S.label('b', new V3(30, 67, 8), lab('جديد بالكامل', 'Both strands new'), 0, -50); S.label('c', new V3(30, -67, 8), lab('قديم + جديد', ''), 0, 50); }
+    if (c > 12) { S.label('a', new V3(-30, 25 - 0, 8), lab('قديم + جديد', 'Old + new'), 100, 0); S.label('b', new V3(30, 67, 8), lab('جديد بالكامل', 'Both strands new'), 0, -50); S.label('c', new V3(30, -67, 8), lab('قديم + جديد', 'Old + new'), 0, 50); }
   }
 
   /* ================= origin of replication ================= */

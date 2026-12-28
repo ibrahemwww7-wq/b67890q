@@ -179,13 +179,14 @@ const Engine = (() => {
       this.input(); this.ray=new THREE.Raycaster();
       this.ro=new ResizeObserver(()=>this.resize()); this.ro.observe(host); this.resize();
     }
-    resize(){ const w=this.host.clientWidth||2,h=this.host.clientHeight||2; this.w=w; this.h=h; const small=Math.min(w,h)<560||navigator.maxTouchPoints>2; const dpr=Math.min(devicePixelRatio||1, small?1.5:2, Math.sqrt(3.4e6/(w*h))); this.r.setPixelRatio(dpr); this.r.setSize(w,h,false); const W=Math.round(w*dpr),H=Math.round(h*dpr); this.rt.setSize(W,H); this.ao.setSize(W>>1,H>>1); this.U.uPx.value.set(1/W,1/H); this.U.uApx.value.set(2/W,2/H); this.cam.aspect=w/h; this.svg.setAttribute('viewBox',`0 0 ${w} ${h}`); }
-    fit(){ return Math.max(1, 1.55/this.cam.aspect); }
+    resize(){ const w=this.host.clientWidth||2,h=this.host.clientHeight||2; this.w=w; this.h=h; const dpr=Math.min(devicePixelRatio||1, 2, Math.sqrt(3.4e6/(w*h)))*(this.q||1); this.r.setPixelRatio(dpr); this.r.setSize(w,h,false); const W=Math.round(w*dpr),H=Math.round(h*dpr); this.rt.setSize(W,H); this.ao.setSize(W>>1,H>>1); this.U.uPx.value.set(1/W,1/H); this.U.uApx.value.set(2/W,2/H); this.cam.aspect=w/h; this.svg.setAttribute('viewBox',`0 0 ${w} ${h}`); }
+    fit(){ const a=this.cam.aspect; return Math.max(1, (a<1?(this.asp||1.55):1.55)/a); }
+    tune(dt){ const n=this.tn=(this.tn||0)+1; this.ts=(this.ts||0)+dt; if(n<45) return; const avg=this.ts/n; this.tn=this.ts=0; if(avg>.042&&(this.q||1)>.55){ this.q=(this.q||1)*.8; this.resize(); } } // slower devices get fewer pixels
     look(c,instant){ this.goal.t.set(...c.t); this.goal.yaw=c.yaw??0; this.goal.pitch=c.pitch??.12; this.goal.dist=c.dist; this.touched=false; if(instant){ this.view.t.copy(this.goal.t); Object.assign(this.view,{yaw:this.goal.yaw,pitch:this.goal.pitch,dist:this.goal.dist}); } }
     input(){
       const el=this.r.domElement, P=new Map(); let moved=0, pd=0, pc=null; el.style.touchAction='none'; el.tabIndex=0; el.setAttribute('role','img'); this.el=el;
       const pan=(dx,dy)=>{ const g=this.goal,k=g.dist*this.fit()*.54/this.h, r=new V3(1,0,0).applyQuaternion(this.cam.quaternion),u=new V3(0,1,0).applyQuaternion(this.cam.quaternion); g.t.addScaledVector(r,-dx*k).addScaledVector(u,dy*k); };
-      el.addEventListener('pointerdown',e=>{ el.setPointerCapture(e.pointerId); P.set(e.pointerId,[e.clientX,e.clientY]); moved=0; pd=0; });
+      el.addEventListener('pointerdown',e=>{ this.onTouch&&this.onTouch(); el.setPointerCapture(e.pointerId); P.set(e.pointerId,[e.clientX,e.clientY]); moved=0; pd=0; });
       el.addEventListener('pointermove',e=>{ const p=P.get(e.pointerId); if(!p) return; const dx=e.clientX-p[0],dy=e.clientY-p[1]; moved+=Math.abs(dx)+Math.abs(dy); p[0]=e.clientX;p[1]=e.clientY;
         if(moved<4) return; this.touched=true; const g=this.goal;
         if(P.size===2){ const [a,b]=[...P.values()], d=Math.hypot(a[0]-b[0],a[1]-b[1]), c=[(a[0]+b[0])/2,(a[1]+b[1])/2]; if(pd){ g.dist=Math.min(4000,Math.max(8,g.dist*pd/d)); pan(c[0]-pc[0],c[1]-pc[1]); } pd=d; pc=c; }
@@ -213,7 +214,7 @@ const Engine = (() => {
     place(){
       const L=[]; for(const [key,l] of this.labels){ let on=l.used&&this.showLabels; if(on){ const p=l.p.clone().project(this.cam); l.ax=(p.x*.5+.5)*this.w; l.ay=(.5-p.y*.5)*this.h; on=p.z<1&&l.ax>-10&&l.ax<this.w+10&&l.ay>-10&&l.ay<this.h+10; } l.d.style.display=on?'':'none'; l.ln.style.display=l.c.style.display=on?'':'none'; if(!on){ l.x=null; continue; }
         if(!l.w){ l.w=l.d.offsetWidth; l.hh=l.d.offsetHeight; } const s=Math.min(1,this.w/820); l.tx=Math.max(6+l.w/2,Math.min(this.w-6-l.w/2,l.ax+l.dx*s)); l.ty=Math.max((this.top||56)+l.hh/2,Math.min(this.h-(this.pad||60)-l.hh/2,l.ay+l.dy*s)); L.push(l); }
-      const lo=(this.top||56), hi=this.h-(this.pad||60), dense=this.w<560&&L.length>5; if(dense!==this.dense){ this.dense=dense; this.host.classList.toggle('dense',dense); for(const l of this.labels.values()) l.w=0; }
+      const lo=(this.top||56), hi=this.h-(this.pad||60), dense=(this.w<560&&L.length>4)||this.h<420; if(dense!==this.dense){ this.dense=dense; this.host.classList.toggle('dense',dense); for(const l of this.labels.values()) l.w=0; }
       for(let it=0;it<14;it++){ for(const l of L) l.ty=Math.max(lo+l.hh/2,Math.min(hi-l.hh/2,l.ty)); for(let i=0;i<L.length;i++) for(let j=i+1;j<L.length;j++){ const a=L[i],b=L[j], ox=(a.w+b.w)/2+6-Math.abs(a.tx-b.tx), oy=(a.hh+b.hh)/2+4-Math.abs(a.ty-b.ty); if(ox>0&&oy>0){ const s=(a.ty<=b.ty?-1:1)*oy/2; a.ty+=s; b.ty-=s; } } }
       for(const l of L){ if(l.x==null){ l.x=l.tx; l.y=l.ty; } else { l.x+=(l.tx-l.x)*.22; l.y+=(l.ty-l.y)*.22; } l.d.style.transform=`translate(${(l.x-l.w/2).toFixed(1)}px,${(l.y-l.hh/2).toFixed(1)}px)`;
         const ex=Math.max(l.x-l.w/2,Math.min(l.x+l.w/2,l.ax)), ey=Math.max(l.y-l.hh/2,Math.min(l.y+l.hh/2,l.ay)); l.ln.setAttribute('x1',l.ax);l.ln.setAttribute('y1',l.ay);l.ln.setAttribute('x2',ex);l.ln.setAttribute('y2',ey); l.c.setAttribute('cx',l.ax);l.c.setAttribute('cy',l.ay); }

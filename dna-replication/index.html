@@ -25,7 +25,7 @@ bdi,[dir=ltr]{unicode-bidi:isolate}
 header{grid-column:1/-1;background:var(--petrol);color:#eef6f4;display:flex;align-items:center;gap:8px 18px;padding:8px 18px;flex-wrap:wrap}
 header h1{font-size:19px;font-weight:600;margin-inline-end:auto}
 header button{background:none;border:0;border-radius:8px;min-height:44px;padding:0 12px;color:#d5e8e5}header button:hover{background:#1c555b;color:#fff}
-.panel{grid-row:2;overflow-y:auto;padding:0 22px 28px;scrollbar-width:thin}
+.panel{background:var(--bg);grid-row:2;overflow-y:auto;padding:0 22px 28px;scrollbar-width:thin}
 .stage{grid-row:2;position:relative;overflow:hidden;background:#0a2529;user-select:none;-webkit-user-select:none}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}.stage canvas:active{cursor:grabbing}
 .stage svg.leads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.leads line{stroke:#fff;stroke-opacity:.65;stroke-width:1.2}.leads circle{fill:#fff}
@@ -47,7 +47,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
 .opts{display:flex;flex-wrap:wrap;gap:6px 10px;width:100%;align-items:center;font-size:15px}.opts label{display:flex;align-items:center;gap:8px;flex:0 1 230px}.opts label span{flex:none}.opts[hidden]{display:none}
 .info{position:absolute;inset-inline-start:14px;top:96px;width:min(300px,calc(100% - 28px));background:#f7fbfa;color:#0e2a2e;border-radius:12px;padding:12px 16px 14px;box-shadow:0 8px 30px #0007;font-size:15px;line-height:1.6}.info[hidden]{display:none}.info h3{font-size:18px;padding-inline-end:36px}.info p{margin:4px 0 0}.info button{position:absolute;inset-inline-end:4px;top:4px;width:44px;height:44px;border:0;background:none;font-size:22px}
 .steps{position:sticky;top:0;background:var(--bg);z-index:2;padding:12px 0 8px;display:flex;gap:8px;align-items:center}
-.steps select{flex:1;min-height:44px;border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:0 10px;font-size:16px}
+.pick{flex:1;position:relative;border:1px solid var(--line);border-radius:9px;min-height:46px;padding:4px 12px;padding-inline-end:34px;display:grid;align-content:center;line-height:1.3;font-size:15.5px}.pick span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pick span+span{font-size:12.5px;color:var(--soft);text-align:right}.steps .pick svg{display:block;position:absolute;inset-inline-end:10px;top:0;bottom:0;margin:auto;width:16px;height:16px}.pick:focus-within{outline:3px solid #ff7d5c;outline-offset:2px}.steps select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;min-height:44px;border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:0 10px;font-size:16px}
 .steps button,.panel .btn{min-height:44px;min-width:44px;border:0;border-radius:9px;background:var(--field);padding:0 14px}
 .panel h2{font-size:clamp(25px,2.4vw,32px);font-weight:600;margin-top:10px}.panel .en{display:block;direction:ltr;text-align:right;color:var(--soft);font-size:16px}
 .idea{font-size:19px;line-height:1.75;margin:14px 0 6px}
@@ -55,6 +55,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
 .panel ul{margin:0;padding-inline-start:20px}.panel li{margin:6px 0}
 .say{direction:ltr;text-align:left;background:var(--field);border-radius:10px;padding:10px 14px;margin:6px 0 0;font-size:16.5px;line-height:1.55}
 .word{margin:4px 0 0}.word b.w{font-family:Readex,sans-serif;font-size:18px;direction:ltr;unicode-bidi:isolate}.word p{margin:4px 0}
+.g{white-space:nowrap;font-size:.88em;font-weight:400;color:var(--soft)}.q .g,.o .g,.dh .g,.btn .g{color:inherit;opacity:.85}.cap .g{color:#bfe0dc;font-size:.82em}.info .g{color:#3f5c60}
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.seg button{min-height:44px;min-width:46px;border:1px solid var(--line);border-radius:9px;background:none;font-weight:600}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .next{display:flex;gap:10px;margin-top:24px}.next button{flex:1}.next .go{background:#ff7d5c;color:#2a0d05;font-weight:600}
 .tubes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px;text-align:center;font-size:14px;line-height:1.5}.tube{height:104px;border-radius:4px 4px 26px 26px;background:var(--field);position:relative;margin-bottom:6px;overflow:hidden}.tube u{position:absolute;inset-inline:0;height:9px;text-decoration:none}
@@ -68,23 +69,46 @@ table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.55}th,t
 .score{font:600 20px Readex,sans-serif;margin:16px 0 0}
 .load{position:absolute;inset:0;display:grid;place-items:center;color:#cfe6e3;font-size:18px;pointer-events:none;padding:30px;text-align:center}
 body.lecture .panel,body.lecture header{display:none}body.lecture .app{grid-template-columns:minmax(0,1fr)}body.lecture .cap{font-size:clamp(20px,2.6vw,34px)}body.lecture .tag{font-size:18px}body.lecture .tag i{font-size:15px}
-@media(max-width:820px){html,body{height:auto}.app{display:flex;flex-direction:column;height:auto}.panel{order:3}.stage{order:2;flex:none}.stage.dense .tag i{display:none}header{padding:4px 12px}header h1{font-size:17px;flex:1 1 100%;padding-top:6px}header button{padding:0 9px;font-size:15px}.stage{position:sticky;top:0;height:58svh;min-height:350px;z-index:4}.panel{overflow:visible;padding:0 16px 32px}.steps{position:static}.cap{font-size:15.5px;padding:8px 12px 22px;line-height:1.5}.tag{font-size:13px;padding:2px 7px 3px}.tag i{font-size:13px}.tag.end{font-size:18px}.bar{padding:18px 8px 6px;gap:5px}.bar button{padding:0 10px}.info{top:70px}body.lecture .stage{height:100svh}body.lecture .cap{font-size:17px}body.lecture .tag{font-size:14px}}
+.menu,.more,.hint,.steps svg{display:none}.steps svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}.stage.dense .tag i{font-size:11px;line-height:1.15}.stage.dense .tag{font-size:13px;padding:2px 7px 3px}.stage.dense .tag.end{font-size:18px}
+/* landscape phones and small windows: two compact columns */
+@media(max-width:820px),(max-height:520px){.app{grid-template-columns:minmax(250px,36vw) minmax(0,1fr)}.panel{padding:0 14px 20px}.idea{font-size:17px}}
+@media(max-height:520px){header{padding:0 12px;flex-wrap:nowrap}header h1{font-size:16px}header button{white-space:nowrap}.steps .tx{display:none}.steps svg{display:block}.steps button{padding:0 12px}header.on [data-sheet]{min-height:44px;top:calc(48px + var(--i)*44px)}.panel h2{font-size:21px;margin-top:4px}.steps{padding:6px 0}.cap{font-size:15px;padding:8px 14px 20px}.bar{padding:16px 10px 6px;flex-wrap:nowrap}.bar .opts:not([hidden]){position:absolute;inset-inline:10px;bottom:56px;width:auto;background:#0f3338;border-radius:12px;padding:8px 12px}.tag{font-size:13px;padding:2px 7px 3px}.info{top:54px}}
+@media(max-height:520px),(max-width:820px) and (orientation:portrait){header{position:relative;z-index:6}.menu{display:block}header [data-sheet]{display:none}header.on [data-sheet]{display:block;position:absolute;inset-inline-end:8px;top:calc(52px + var(--i)*48px);width:210px;min-height:48px;border-radius:0;background:#f7fbfa;color:#0e2a2e;text-align:start;font-size:16px;box-shadow:0 10px 24px #0006}header.on [data-sheet="compare"]{border-radius:12px 12px 0 0}header.on [data-sheet="about"]{border-radius:0 0 12px 12px}.sw{display:none}.bar button{white-space:nowrap}}
+/* portrait phones: the model fills the screen, the text is a sheet that opens from below */
+@media(max-width:820px) and (orientation:portrait){
+.app{--sheet:172px;position:fixed;inset:0;height:100dvh;display:block}.app.open{--sheet:62dvh}
+header{height:48px;padding:0 6px 0 14px;padding-inline:14px 6px;flex-wrap:nowrap;position:relative;z-index:6}header h1{font-size:17px;white-space:nowrap}
+
+.stage{position:absolute;inset:48px 0 var(--sheet)}
+.panel{position:absolute;inset:auto 0 0;height:var(--sheet);padding:0 16px;overflow:hidden;z-index:4;border-radius:16px 16px 0 0;box-shadow:0 -6px 24px #0005}.app.open .panel{overflow-y:auto;overscroll-behavior:contain;padding-bottom:24px}
+.stage{bottom:calc(var(--sheet) - 16px)}
+.steps{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 8px;padding:0 0 6px}.more{display:flex;grid-column:1/-1;justify-content:center;align-items:center;gap:8px;min-height:44px;background:none!important;font-weight:600;color:var(--hot);touch-action:none}.steps .more svg{display:block;width:18px;height:18px}.app.open .more svg{transform:rotate(180deg)}
+.app:not(.open) .panel>:not(.steps):not(.idea){display:none}.panel h2{font-size:24px;margin-top:6px}.idea{font-size:16.5px;line-height:1.65;margin:4px 0}.app:not(.open) .idea{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.app.open .idea{font-size:18px;margin-top:10px}
+.app.open :is(.cap,.bar){display:none}
+.cap{font-size:16px;padding:8px 14px 24px;line-height:1.55}.bar{flex-wrap:nowrap;padding:22px 10px 22px;gap:8px}.bar button{padding:0 11px;flex:none}.sw{display:none}
+.bar .opts:not([hidden]){position:absolute;inset-inline:10px;bottom:74px;width:auto;background:#0f3338;border-radius:14px;padding:12px;gap:10px;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 8px 28px #0008}.opts label{grid-column:1/-1}
+.hint{display:block;position:absolute;inset-inline:0;bottom:84px;margin:auto;width:max-content;max-width:90%;background:#f7fbfaee;color:#0e2a2e;border-radius:22px;padding:7px 18px;font-size:15px;pointer-events:none}.hint[hidden]{display:none}
+.info{top:auto;bottom:80px;inset-inline:12px;width:auto}
+dialog{width:100vw;max-width:100vw;height:calc(100dvh - 40px);max-height:none;margin:auto 0 0;border-radius:18px 18px 0 0}.dh{padding:4px 16px}.db{padding:14px 16px 30px}
+body.lecture .app .stage{inset:0}body.lecture #speed{display:none}body.lecture .bar{padding-bottom:12px}body.lecture .cap{font-size:19px;padding-top:14px}body.lecture .tag{font-size:14px}}
+@media(max-width:820px) and (min-width:521px) and (orientation:portrait){.app{--sheet:178px}.idea{font-size:18px}}
 </style>
 </head>
 <body>
-<div class="app">
-<header><h1>تضاعف الحمض النووي DNA</h1>
-<button data-sheet="compare">DNA وRNA</button><button data-sheet="enzymes">جدول الإنزيمات</button><button data-sheet="clinic">المختبر والعيادة</button><button data-sheet="quiz">اختبار</button><button data-sheet="about">المصادر</button></header>
+<div class="app" id="app">
+<header id="top"><h1>تضاعف الحمض النووي DNA</h1>
+<button class="menu" id="menu" aria-expanded="false">القائمة</button><button style="--i:0" data-sheet="compare">DNA وRNA</button><button style="--i:1" data-sheet="enzymes">جدول الإنزيمات</button><button style="--i:2" data-sheet="clinic">المختبر والعيادة</button><button style="--i:3" data-sheet="quiz">اختبار</button><button style="--i:4" data-sheet="about">المصادر</button></header>
 <main class="panel" id="panel"></main>
 <section class="stage" id="stage" aria-label="النموذج ثلاثي الأبعاد">
 <svg class="leads" aria-hidden="true"></svg><div class="labels" aria-hidden="true"></div>
 <div class="load" id="load">يُحمَّل النموذج الجزيئي…</div>
 <div class="cap" id="cap" aria-live="polite"></div>
 <div class="info" id="info" hidden></div>
+<div class="hint" id="hint">أدِر بإصبع، وقرّب بإصبعين</div>
 <div class="bar">
 <button class="go" id="play" aria-label="تشغيل أو إيقاف"></button>
 <div class="track"><input type="range" id="time" min="0" max="1" step="0.001" value="0" aria-label="موضع الحركة"><div id="ticks"></div></div>
-<button id="speed" aria-label="سرعة الحركة">السرعة ×1</button>
+<button id="speed" aria-label="سرعة الحركة"><span class="sw">السرعة </span><span id="sv">×1</span></button>
 <button id="more" aria-pressed="false" aria-expanded="false">خيارات</button>
 <button id="lecture" aria-pressed="false">وضع المحاضرة</button>
 <div class="opts" id="opts" hidden>
@@ -141,6 +165,7 @@ body.lecture .panel,body.lecture header{display:none}body.lecture .app{grid-temp
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])'))c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex]?.textContent||''}).observe(document,{childList:true,subtree:true});
 </script>
 <script src="content.js"></script>
+<script src="glossary.js"></script>
 <script src="three.min.js"></script>
 <script src="molecules.js"></script>
 <script src="engine.js"></script>
